@@ -110,7 +110,7 @@ dialog li{margin-bottom:6px}dialog ul{padding-left:20px}
 <button class="btn" id="host">Host a table</button><button class="btn" id="deal">Start the game</button> <button class="ghost" id="leave">Leave the table</button> <button class="ghost" data-close>Back</button></dialog>
 <dialog id="help" aria-labelledby="ht"><h2 id="ht">How to play</h2>
 <p>Finish with the lowest score. You have six cards in three columns of two, and begin each hole by turning up any two.</p>
-<ul><li><strong>On your turn</strong>, take the top card of the stock or the discard pile.</li><li><strong>Swap it</strong> for any of your six cards. The old card goes on the discard pile, and you can't peek first.</li><li><strong>Or discard it</strong>, but only if it came from the stock.</li><li><strong>Make column pairs.</strong> Two cards of the same rank, one above the other, score 0. That includes a pair of twos.</li><li><strong>The hole ends</strong> once a player's six cards are all face up. Normally everyone else gets one last turn first.</li></ul>
+<ul><li><strong>On your turn</strong>, take the top card of the stock or the discard pile.</li><li><strong>Or just look:</strong> instead of taking a card, turn up one of your face-down cards. It stays face up and your turn ends.</li><li><strong>Swap it</strong> for any of your six cards. The old card goes on the discard pile, and you can't peek first.</li><li><strong>Or discard it</strong>, but only if it came from the stock.</li><li><strong>Make column pairs.</strong> Two cards of the same rank, one above the other, score 0. That includes a pair of twos.</li><li><strong>The hole ends</strong> once a player's six cards are all face up. Normally everyone else gets one last turn first.</li></ul>
 <table><thead><tr><th>King</th><th>Ace</th><th>Two</th><th>3–10</th><th>Jack, Queen</th></tr></thead><tbody><tr><td>0</td><td>1</td><td>−2</td><td>Face</td><td>10</td></tr></tbody></table>
 <p class="note">With jokers in play, a joker is −2 and a two is +2.</p>
 <p class="note">Keyboard: S takes from the stock, D uses the discard pile, 1 to 6 pick your cards, C asks the caddie.</p>
@@ -149,7 +149,7 @@ function play(G,m){
   const p=G.players[G.turn],c=p.cards[m.i];
   if(m.k==='flip'){
     if(!c||c.up)return false;
-    if(G.phase==='flipone'){c.up=true;endTurn(G);return true}
+    if(G.phase==='flipone'||G.phase==='draw'){c.up=true;endTurn(G);return true}
     if(G.phase!=='flip')return false;
     c.up=true;
     if(p.cards.filter(x=>x.up).length===2){G.turn=(G.turn+1)%G.o.n;if(G.players[G.turn].cards.some(x=>x.up))G.phase='draw'}
@@ -219,7 +219,7 @@ function face(c,{id,can,extra='',tag='button',say}={}){
 function seat(p,k,big){
   const act=big&&human()&&k===G.turn,t=tip&&act?tip:null;
   const cards=p.cards.map((c,i)=>{const z=c.up&&p.cards[(i+3)%6].up&&c.r===p.cards[(i+3)%6].r;
-    const can=act&&(G.phase==='place'||(['flip','flipone'].includes(G.phase)&&!c.up));
+    const can=act&&(G.phase==='place'||(['flip','flipone','draw'].includes(G.phase)&&!c.up));
     return face(c,{id:`c-${k}-${i}`,can,tag:big?'button':'span',say:`Card ${i+1}, `,extra:(z?'zero ':'')+(t&&t.i===i?'tip':'')})}).join('');
   const cols=big?`<div class="cols">${[0,1,2].map(i=>{const a=p.cards[i],b=p.cards[i+3];return`<span>${a.up&&b.up?(a.r===b.r?'Pair, 0':neg(col(a.r,b.r,G.o))):'&nbsp;'}</span>`}).join('')}</div>`:'';
   return `<div class="seat ${k===G.turn&&!['over','done'].includes(G.phase)?'on':''}"><div class="name"><span>${esc(nm(k))}${away(k)?' <span class="off">away</span>':''}</span><span title="Points showing">${neg(shown(p.cards,G.o))}</span></div><div class="grid">${cards}</div>${cols}</div>`}
@@ -236,7 +236,7 @@ function message(){
   if(p.cpu||playing()&&G.turn!==N.seat)return lap+(G.phase==='flip'?pn+' turns up two cards.':G.held?pn+(G.from==='disc'?' takes the discard.':' draws from the stock.'):p.cpu?pn+' is thinking.':`Waiting for ${pn} to play.`);
   if(tip)return tip.text;
   const n=p.cards.filter(c=>c.up).length;
-  return who+lap+({flip:n?'Turn up one more card.':'Turn up any two of your cards.',draw:'Take a card from the stock or the discard pile.',flipone:'Now turn up one of your cards.',place:G.from==='stock'?'Swap it for one of your cards, or discard it.':'Swap it for one of your cards, or put it back.'})[G.phase]}
+  return who+lap+({flip:n?'Turn up one more card.':'Turn up any two of your cards.',draw:p.cards.every(c=>c.up)?'Take a card from the stock or the discard pile.':'Take a card from a pile, or turn up one of yours to end your turn.',flipone:'Now turn up one of your cards.',place:G.from==='stock'?'Swap it for one of your cards, or discard it.':'Swap it for one of your cards, or put it back.'})[G.phase]}
 
 function card(){
   const h=G.o.holes,parts=h===18?[[0,9,'Out'],[9,18,'In']]:[[0,h,'Total']];
