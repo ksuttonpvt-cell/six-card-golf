@@ -8,6 +8,7 @@ if errorlevel 1 (
   pause
   exit /b
 )
+set OPEN_CONTROL=1
 node server.js
 echo.
 echo The server has stopped.

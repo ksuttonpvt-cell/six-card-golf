@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Server control</title><link rel="icon" href="/icon-192.png">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0c2116);--ink:light-dark(#10291b,#e9f3ea);--line:light-dark(#c9d6cc,#2b4a38);--soft:light-dark(#eaf3e6,#143222)}
+*{box-sizing:border-box;min-width:0}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 Barlow,system-ui,sans-serif}
+h1,h2,button{font-family:"Barlow Condensed","Arial Narrow",sans-serif}h1{font-size:36px;line-height:1.05;margin:0}h2{font-size:26px;line-height:1.1;margin:0 0 10px}
+header{background:#1d6038;color:#fff;padding:22px max(20px,4vw);display:flex;flex-wrap:wrap;gap:8px 34px;align-items:center}header.off{background:#a3241a}
+header p{margin:0;font-weight:600}header p:first-of-type{margin-left:auto}
+main{padding:24px max(20px,4vw) 40px;display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:32px;max-width:1240px;margin:auto}
+@media(max-width:760px){main{grid-template-columns:minmax(0,1fr)}header p:first-of-type{margin-left:0}}
+button{font-size:17px;font-weight:600;min-height:44px;padding:0 16px;border:0;border-radius:8px;background:#10291b;color:#fff;cursor:pointer}button.no{background:#a3241a}button.plain{background:none;color:inherit;box-shadow:inset 0 0 0 2px currentColor}
+button:focus-visible{outline:3px solid #ffd34d;outline-offset:2px}
+.row{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 14px;padding:10px 0;border-top:1px solid var(--line)}.row b{overflow-wrap:anywhere}
+.table{background:var(--soft);border-radius:12px;padding:16px;margin-bottom:12px}.table h3{margin:0;font-size:19px}.table .top{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:start;gap:10px}
+.table p{margin:2px 0 0}.who{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0 0;padding:0;list-style:none}.who li{border:1px solid var(--line);background:var(--bg);border-radius:16px;padding:3px 11px;font-weight:600}.who li.off{text-decoration:line-through;opacity:.65}
+.acts{display:flex;gap:8px}ol{list-style:none;margin:0;padding:0}ol li{padding:7px 0;border-top:1px solid var(--line);display:flex;gap:12px}ol time{flex:none;width:76px;opacity:.75;font-variant-numeric:tabular-nums}
+.note{font-size:14px}section{margin-bottom:28px}
+</style></head><body>
+<header id="top"><h1 id="state">Starting…</h1><p id="up"></p><p id="people"></p></header>
+<main><div><section><h2>Tables</h2><div id="tables"></div></section></div>
+<div><section><h2>Addresses</h2><div id="addr"></div><p class="note" id="far"></p></section>
+<section><h2>Activity</h2><ol id="log"></ol></section></div></main>
+<script>
+{
+const $=i=>document.getElementById(i),el=(t,x,c)=>{const e=document.createElement(t);if(x!=null)e.textContent=x;if(c)e.className=c;return e};
+const span=s=>s<60?'under a minute':s<3600?Math.floor(s/60)+' min':`${Math.floor(s/3600)} h ${Math.floor(s%3600/60)} min`;
+let sig='',asking='',last=null;
+const redraw=()=>{sig='';if(last)draw(last)};
+function copy(text,b){navigator.clipboard.writeText(text).then(()=>{b.textContent='Copied';setTimeout(()=>b.textContent='Copy',1500)}).catch(()=>{b.textContent='Select it above'})}
+function address(label,url){const r=el('div',null,'row'),d=el('div'),b=el('button','Copy','plain');d.append(el('div',label),el('b',url));b.onclick=()=>copy(url,b);r.append(d,b);return r}
+function table(t){
+  const d=el('div',null,'table'),top=el('div',null,'top'),l=el('div'),acts=el('div',null,'acts');
+  l.append(el('h3',t.stuck?'Table with no host':`${t.host}'s ${t.game} table`),el('p',t.stuck?'The host has gone. These players are waiting.':t.playing?`Playing${t.round?`, ${t.game==='Six-card golf'?'hole':'round'} ${t.round}`:''}`:'Waiting to start'));
+  if(asking===t.code){const y=el('button','Yes, close it','no'),n=el('button','Keep it','plain');y.onclick=async()=>{asking='';await fetch('/control/close?c='+t.code,{method:'POST',headers:{'X-Control':'1'}}).catch(()=>{});sig='';tick()};n.onclick=()=>{asking='';redraw()};acts.append(y,n)}
+  else{const b=el('button','Close table','plain');b.onclick=()=>{asking=t.code;redraw()};acts.append(b)}
+  top.append(l,acts);const who=el('ul',null,'who');for(const p of t.players)who.append(el('li',p.name+(p.on?'':' (away)'),p.on?'':'off'));d.append(top,who);return d}
+function draw(s){
+  last=s;  $('top').className='';$('state').textContent='Server is running';$('up').textContent='Up for '+span(s.up);$('people').textContent=`${s.people} ${s.people===1?'person':'people'} connected`;
+  const now=JSON.stringify([s.tables,s.wifi,s.log,asking]);if(now===sig)return;sig=now; // leave buttons alone unless something changed
+  $('tables').replaceChildren(...(s.tables.length?s.tables.map(table):[el('p','No tables are open. When someone hosts a game, it shows up here with everyone who has joined.')]));
+  $('addr').replaceChildren(address('This computer',s.local),...s.wifi.map(a=>address('Others on your Wi-Fi',a)));
+  $('far').textContent=`For friends elsewhere, forward TCP port ${s.port} on your router to this computer. Then give them http:// followed by your public IP address and :${s.port}.`;
+  $('log').replaceChildren(...(s.log.length?s.log.map(x=>{const li=el('li');li.append(el('time',new Date(x.at).toLocaleTimeString([],{hour:'numeric',minute:'2-digit'})),el('span',x.text));return li}):[el('li','Nothing yet.')]))}
+async function tick(){try{const r=await fetch('/control/status');if(!r.ok)throw 0;draw(await r.json())}catch{$('top').className='off';$('state').textContent='Server has stopped';$('up').textContent='Start it again and this page will reconnect.';$('people').textContent='';sig=''}}
+tick();setInterval(tick,2000);
+}
+</script></body></html>

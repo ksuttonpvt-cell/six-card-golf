@@ -65,6 +65,7 @@ td{font:700 16px/1 Kalam,cursive;color:#29425e}
 td.sum{background:#1d603818;color:var(--ink)}
 td em{font-style:normal;display:inline-grid;place-items:center;min-width:24px;height:24px;border:2px solid var(--flag);border-radius:12px;padding:3px 2px 0}
 .note{font-size:14px;margin:0 auto}
+#upd{background:#ffd34d;color:#10291b}
 #online.has{background:var(--flag);color:#fff}
 .rows{list-style:none;padding:0!important;margin:0 0 12px}.rows li{display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:52px;margin:0;border-top:1px solid #10291b2b}.rows .btn{margin:0}
 .quiet{background:none!important;color:inherit;box-shadow:inset 0 0 0 2px currentColor}
@@ -98,14 +99,14 @@ select,input[type=text]{font:16px Barlow,sans-serif;min-height:44px;padding:0 10
 input[type=checkbox]{width:24px;height:24px;accent-color:#1d6038;flex:none}
 dialog li{margin-bottom:6px}dialog ul{padding-left:20px}
 [hidden]{display:none!important}
-@media(max-width:520px){header{padding:2px 6px 2px 16px;gap:0}h1{font-size:21px;text-transform:capitalize}#new span{display:none}body:not(.home) h1{display:none}#games{margin-right:auto}header button{font-size:17px}#net input{width:160px}header button{padding:0 9px}#hole{font-size:14px;margin:0}
+@media(max-width:520px){header{padding:2px 6px 2px 16px;gap:0}h1{font-size:21px;text-transform:capitalize}#new span{display:none}#upd:not([hidden])~#rules{display:none}body:not(.home) h1{display:none}#games{margin-right:auto}header button{font-size:17px}#net input{width:160px}header button{padding:0 9px}#hole{font-size:14px;margin:0}
 #table{padding:8px 12px 14px}#others{gap:4px}#others:not(.many) .grid{font-size:clamp(7.4px,2.25vw,11px)}#others .seat{padding:4px 3px 5px}#others:not(.many) .name{font-size:17px}#others.many{gap:4px 2px}#others.many .seat{padding:3px 2px 4px}
 #green{padding:14px 40px 10px}#msg{margin-bottom:6px;padding-inline:14px}#pin{right:10px;top:-8px;width:22px}
 #score{font-size:13px}#score th:first-child{width:64px;padding-left:4px}#score .t{width:36px}#score table{font-size:13px}#score td{font-size:14px}#score em{min-width:20px;height:22px;border-width:1.5px;padding-inline:0}}
 @media(min-width:1040px){#others.many{gap:6px}#others.many .grid{font-size:8.4px}html,body{height:100%}body{display:grid;grid-template-rows:auto 1fr}main{grid-template-columns:1fr 390px}aside{padding-top:26px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style></head><body>
-<header><h1 id="title">Card games</h1><button id="games">Games</button><span id="hole"></span><button id="online">Online</button><button id="rules">Rules</button><button id="new">New<span> game</span></button></header>
+<header><h1 id="title">Card games</h1><button id="games">Games</button><span id="hole"></span><button id="upd" hidden>Update</button><button id="online">Online</button><button id="rules">Rules</button><button id="new">New<span> game</span></button></header>
 <section id="home" aria-label="Choose a game">
 <div class="pick golf"><svg viewBox="0 0 600 420" preserveAspectRatio="xMaxYMid slice" aria-hidden="true"><path d="M-20 440C120 300 300 330 420 240S560 80 640 40V440Z" fill="var(--g2)"/><ellipse cx="300" cy="300" rx="230" ry="74" fill="var(--g3)"/><path d="M-20 60C80 20 170 70 150 150S40 230 -20 210Z" fill="#3f9ccb" stroke="#f0d9a0" stroke-width="7"/><ellipse cx="520" cy="350" rx="58" ry="24" fill="#f0d9a0"/><ellipse cx="452" cy="286" rx="13" ry="5" fill="#10291b"/><path d="M452 286V96" stroke="#fff" stroke-width="6"/><path d="M455 98C480 84 496 116 526 100V146C496 162 480 130 455 144Z" fill="#e5322d"/></svg>
 <div class="fan" id="fan-golf"></div><h2>Six-card golf</h2><p>Swap cards, make pairs and finish with the lowest score. Up to 8 players.</p><div><button class="btn" id="go-golf">Play now</button><button class="btn quiet" id="set-golf">Set up a game</button></div></div>
@@ -770,7 +771,7 @@ function home(on){
   atHome=on;document.body.classList.toggle('home',on);
   for(const g of GAMES){const s=solos[g],going=s&&(g==='golf'?s.phase!=='done'&&(s.hole>0||s.turns>0||s.players.some(p=>p.cards.some(c=>c.up))):s.round>1||s.turns>0||s.o.classic&&s.players.some(p=>!p.cpu&&p.ready));$('go-'+g).textContent=going?'Continue':'Play now'}
   try{on?sessionStorage.removeItem('view'):sessionStorage.view=kind()}catch{}
-  if(on){$('title').textContent='Card games';if(!playing())clearTimeout(timer)}else render()}
+  if(on){updateIdle();$('title').textContent='Card games';if(!playing())clearTimeout(timer)}else render()}
 function enter(g){if(N&&N.G){home(false);return}
   if(!solos[g])solos[g]=(isI(g)?idNew:newGame)({...defs(g)});
   G=solos[g];tip=null;home(false);course();render();scrollTo(0,0)}
@@ -782,6 +783,12 @@ const BOOT=Date.now();
 // On the game's own server, a table is a link: /t/<code>. The server passes messages between its players.
 const LINK=!!window.GOLF_LINK;let CODE='';
 const code8=()=>[...crypto.getRandomValues(new Uint8Array(8))].map(x=>'abcdefghjkmnpqrstuvwxyz23456789'[x%31]).join('');
+// The server says which version it has. Update quietly on the start screen; otherwise show a button and let people finish.
+let fresh='';
+function newVersion(v){fresh=v;$('upd').hidden=false;updateIdle()}
+function updateIdle(){let tried='';try{tried=sessionStorage.triedVer}catch{return}
+  if(!fresh||tried===fresh||!atHome||N||document.querySelector('dialog[open]'))return;
+  sessionStorage.triedVer=fresh;location.reload()}
 function linkRoom(){
   let key=load('golfKey');if(typeof key!=='string'){key=[...crypto.getRandomValues(new Uint8Array(16))].map(x=>x.toString(16).padStart(2,'0')).join('');store('golfKey',key)}
   let list=[],me='',mine={},busy=false,dirty=false,cb=()=>{},drop,still;
@@ -793,6 +800,8 @@ function linkRoom(){
       if(d.me!==me){me=d.me;dirty=true;send()}
       list=d.peers.map(p=>({...p,sameTab:p.peer===me}));cb()};
     es.addEventListener('still',()=>still());
+    es.addEventListener('ver',e=>{if(e.data!==window.GOLF_VER)newVersion(e.data)});
+    es.addEventListener('close',()=>{if(N)quit('This table was closed by whoever runs the server.')});
     es.onerror=()=>{if(!drop)drop=setTimeout(()=>{list=list.filter(p=>p.sameTab);cb()},3000);
       if(es.readyState===2)setTimeout(open,2000)}};
   open();
@@ -915,7 +924,7 @@ function sync(){
 $('table').addEventListener('click',e=>{const b=e.target.closest('button.card,[id^="i-"]');if(b&&!b.disabled)pick(b.id)});
 $('tip').onclick=askTip;$('next').onclick=next;
 $('rules').onclick=()=>{for(const g of GAMES)$('h-'+g).hidden=g!==kind();$('ht').textContent='How to play '+(kind()==='golf'?'golf':GN[kind()]);$('help').showModal();$('help').scrollTop=0};
-$('games').onclick=()=>home(true);
+$('games').onclick=()=>home(true);$('upd').onclick=()=>location.reload();
 for(const g of GAMES){$('go-'+g).onclick=()=>enter(g);$('set-'+g).onclick=()=>N?openNet():setup(null,g)}
 $('fan-golf').innerHTML=[[13,3],[7,1],[7,2],[2,0]].map(([r,s])=>face({r,s},{tag:'span'})).join('');$('fan-idiot').innerHTML=[[7,1],[7,2],[7,3],[7,0]].map(([r,s])=>face({r,s},{tag:'span'})).join('');$('fan-eights').innerHTML=[[8,1],[8,0],[12,3],[2,2]].map(([r,s])=>face({r,s},{tag:'span'})).join('');$('fan-president').innerHTML=[[11,0],[13,3],[1,0],[2,1]].map(([r,s])=>face({r,s},{tag:'span'})).join('');$('fan-pyramid').innerHTML=[[2,1],[4,0],[10,3],[1,2]].map(([r,s])=>face({r,s},{tag:'span'})).join('');
 $('online').onclick=openNet;$('host').onclick=()=>{named();$('net').close();setup('net')};$('deal').onclick=dealNet;$('link').onfocus=()=>$('link').select();
