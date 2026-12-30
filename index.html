@@ -155,7 +155,7 @@ dialog li{margin-bottom:6px}dialog ul{padding-left:20px}
 <li><strong>Can't play?</strong> Pick up the whole pile. You don't draw again until you're back below seven. You can also pick up by choice.</li>
 <li><strong>Jump in!</strong> If the pile's top cards and yours make four of a kind, you can play yours at once, even out of turn. It blows up the pile and you go next.</li></ul>
 <table><thead><tr><th>Card</th><th>What it does</th></tr></thead><tbody><tr><td>2</td><td>Skips the next player. Two 2s skip two.</td></tr><tr><td>4</td><td>Reverses direction. With two players left, it skips.</td></tr><tr><td>10</td><td>Blows up the pile, and you go again.</td></tr><tr><td>4 alike</td><td>Four of a kind in a row on the pile blows it up too.</td></tr></tbody></table>
-<ul><li><strong>2s, 4s and 10s</strong> can be played on anything, and anything can be played on a 2 or a 4.</li><li><strong>You can't go out on an ace, 2, 4 or 10.</strong> If one of those is all you have left, you pick up the pile instead, or pass if there isn't one.</li><li><strong>Classic deal:</strong> a setup choice. Three cards face down, three face up and three in hand. Play your hand first, then the face-up cards, then the face-down ones without looking.</li></ul></div>
+<ul><li><strong>2s, 4s and 10s</strong> can be played on anything. A 2 or a 4 doesn't change what has to be beaten: if there's an ace under it, the next player still has to beat the ace.</li><li><strong>You can't go out on an ace, 2, 4 or 10.</strong> If one of those is all you have left, you pick up the pile instead, or pass if there isn't one.</li><li><strong>Classic deal:</strong> a setup choice. Three cards face down, three face up and three in hand. Play your hand first, then the face-up cards, then the face-down ones without looking.</li></ul></div>
 <button class="btn" data-close>Back to the game</button></dialog>
 <script>
 // ---- Rules engine and computer player (no page access) ----
@@ -251,7 +251,8 @@ function think(G,skill){
 </script>
 <script>
 // ---- Idiot: rules engine and computer player (no page access) ----
-// 2 skips, 4 reverses, 10 blows up the pile. Those three play on anything, and anything plays on them. Four of a kind in a row blows it up too.
+// 2 skips, 4 reverses, 10 blows up the pile. Those three play on anything, but they don't change what has to be beaten:
+// the next ordinary card must still match or beat the last ordinary card underneath. Four of a kind in a row blows it up too.
 // Nobody can go out on an ace, 2, 4 or 10.
 // Seven cards each, drawing back up to seven until the deck is gone. The classic deal is three down, three up, three in hand.
 const IDEF={game:'idiot',mode:'cpu',n:4,skill:'hard',decks:1,jump:true,classic:false,names:[]},IMAX=12;
@@ -260,7 +261,9 @@ const idDecks=(n,classic)=>classic?(n>8?3:n>4?2:1):n>10?3:n>5?2:1;
 const idTot=p=>p.hand.length+p.up.length+p.down.length;
 const idZone=p=>p.hand.length?'hand':p.up.length?'up':p.down.length?'down':'';
 const idTop=G=>G.pile[G.pile.length-1];
-const idBeats=(G,r)=>!G.pile.length||SPEC(r)||SPEC(idTop(G).r)||HI(r)>=HI(idTop(G).r);
+// The last ordinary card on the pile, which is the one to beat. 0 means nothing to beat.
+function idNeed(G){for(let i=G.pile.length-1;i>=0;i--)if(!SPEC(G.pile[i].r))return G.pile[i].r;return 0}
+const idBeats=(G,r)=>{const need=idNeed(G);return SPEC(r)||!need||HI(r)>=HI(need)};
 // How many cards in a row at the top of the pile share a rank.
 function idRun(G){let n=0;const t=idTop(G);if(t)for(let i=G.pile.length-1;i>=0&&G.pile[i].r===t.r;i--)n++;return{r:t?t.r:0,n}}
 function idNew(o){
@@ -503,7 +506,7 @@ function messageI(v){
   if(z==='down')return `${last}${who} your turn. Turn over one of your face-down cards.`;
   if(idOpts(G,v).length)return `${last}${who} your turn.`;
   const bar=p[z].filter(c=>idBeats(G,c.r));
-  return last+(bar.length?`You can't go out on ${P1(bar[0].r)}.`:`Nothing you have beats ${P1(idTop(G).r)}.`)+(G.pile.length?' Pick up the pile.':' Pass this turn.')}
+  return last+(bar.length?`You can't go out on ${P1(bar[0].r)}.`:`Nothing you have beats ${P1(idNeed(G))}.`)+(G.pile.length?' Pick up the pile.':' Pass this turn.')}
 // Small public view of a player: three table slots, and how many cards they hold.
 function seatI(p,k){
   const s=G.o.classic?[0,1,2].map(i=>face(p.up[i]||(p.down[i]?{up:false}:null),{tag:'span',extra:p.up[i]&&p.down[i]?'over':''})).join(''):`<span class="heap">${p.hand.slice(0,7).map(()=>face({up:false},{tag:'span'})).join('')||face(null,{tag:'span'})}</span>`,over=G.phase==='over',bad=over&&k===G.order[G.order.length-1];
@@ -537,7 +540,7 @@ function renderI(){
   const tail=G.pile.slice(-4),so=opts.find(o=>o.r===UI.sel),two=G.players.filter(q=>!q.place).length<3;
   $('piles').hidden=false;
   $('piles').innerHTML=`<div>${face(G.stock.length?{up:false}:null,{tag:'span'})}Draw pile, ${G.stock.length}</div><div id="pile"><span class="heap">${tail.length?tail.map((c,i)=>face(c.r?c:{up:false},{tag:'span',id:i===tail.length-1?'top':''})).join(''):face(null,{tag:'span',id:'top'})}</span>Pile, ${G.pile.length}</div>`;
-  $('dir').textContent=over||two||G.phase==='swap'?'':G.dir>0?'Play goes to the left ↻':'Play goes to the right ↺';
+  const need=idNeed(G);$('dir').textContent=over||G.phase==='swap'?'':(!need?'Play anything.':need===1?'Only an ace or a special can go on this.':`Play ${P1(need)} or higher, or a special.`)+(two?'':G.dir>0?' Goes left ↻':' Goes right ↺');
   let a='';
   if(act&&!hide){
     if(G.phase==='swap')a='<button class="btn" id="i-ready">Ready</button>';
@@ -603,12 +606,12 @@ const seal=async(pk,text)=>{try{const iv=crypto.getRandomValues(new Uint8Array(1
 const unseal=async(pk,x)=>{try{const u=unb(x);return new TextDecoder().decode(await crypto.subtle.decrypt({name:'AES-GCM',iv:u.slice(0,12)},await lockFor(pk),u.slice(12)))}catch{return null}};
 const cc=c=>String.fromCharCode(48+(c.r-1)*4+c.s),ccs=a=>a.map(cc).join('');
 const unc=(s,max)=>{if(typeof s!=='string'||s.length>max)throw 0;return[...s].map(ch=>{const n=ch.charCodeAt(0)-48;if(n<0||n>51)throw 0;return{r:(n>>2)+1,s:n&3}})};
-const idPack=G=>({rd:G.round,a:G.phase,u:G.turn,q:G.dir,k:G.stock.length,l:ccs(G.pile.slice(-8)),ln:G.pile.length,b:G.gone,o:G.order,w:G.turns,x:G.passes,d:G.o.decks,y:[+!!G.o.classic,+(G.o.jump!==false)],ev:G.ev,p:G.players.map(p=>({n:p.name,c:+p.cpu,h:p.hand.length,u:ccs(p.up),d:p.down.length,r:+p.ready,f:p.place,w:p.wins,i:p.idiot}))});
+const idPack=G=>({rd:G.round,a:G.phase,u:G.turn,q:G.dir,k:G.stock.length,l:ccs(G.pile.slice(-8)),ln:G.pile.length,g:idNeed(G),b:G.gone,o:G.order,w:G.turns,x:G.passes,d:G.o.decks,y:[+!!G.o.classic,+(G.o.jump!==false)],ev:G.ev,p:G.players.map(p=>({n:p.name,c:+p.cpu,h:p.hand.length,u:ccs(p.up),d:p.down.length,r:+p.ready,f:p.place,w:p.wins,i:p.idiot}))});
 function idUnpack(m,seat,hand){try{
   const int=(x,a,b)=>{if(!Number.isInteger(x)||x<a||x>b)throw 0;return x},n=int(m.p.length,2,IMAX),pile=unc(m.l,8),ln=int(m.ln,pile.length,208),e=m.ev;
   const seats=a=>{if(!Array.isArray(a)||a.length>n)throw 0;return a.map(x=>int(x,0,n-1))};
   if(!['swap','play','over'].includes(m.a)||m.q!==1&&m.q!==-1)throw 0;const order=seats(m.o);if(m.a==='over'&&order.length!==n)throw 0;
-  return{game:'idiot',o:{...IDEF,mode:'net',n,decks:int(m.d,1,4),classic:!!m.y?.[0],jump:m.y?.[1]!==0},round:int(m.rd,1,1e6),phase:m.a,turn:int(m.u,0,n-1),dir:m.q,stock:Array(int(m.k,0,208)).fill(0),pile:[...Array(ln-pile.length).fill({r:0,s:0}),...pile],gone:int(m.b,0,208),order,turns:int(m.w,0,1e6),passes:int(m.x,0,99),
+  return{game:'idiot',o:{...IDEF,mode:'net',n,decks:int(m.d,1,4),classic:!!m.y?.[0],jump:m.y?.[1]!==0},round:int(m.rd,1,1e6),phase:m.a,turn:int(m.u,0,n-1),dir:m.q,stock:Array(int(m.k,0,208)).fill(0),pile:[...Array(ln-pile.length).fill({r:int(m.g,0,13)||2,s:0}),...pile],gone:int(m.b,0,208),order,turns:int(m.w,0,1e6),passes:int(m.x,0,99),
    ev:e?{k:int(e.k,0,n-1),t:['play','take','flip','pass','jump'].includes(e.t)?e.t:'pass',r:int(e.r??1,1,13),n:int(e.n??0,0,208),boom:int(e.boom||0,0,2),skip:e.skip?seats(e.skip):0,rev:!!e.rev,out:int(e.out||0,0,n),bad:!!e.bad,stuck:int(e.stuck||0,0,2)}:null,
    players:m.p.map((p,i)=>{const h=int(p.h,0,208),mine=i===seat?unc(hand,208):null;if(mine&&mine.length!==h)throw 0;return{name:String(p.n).slice(0,12),cpu:!!p.c,hand:mine||Array(h).fill({r:0,s:0}),up:unc(p.u,3),down:Array(int(p.d,0,3)).fill({r:0,s:0}),ready:!!p.r,place:int(p.f,0,n),wins:int(p.w,0,1e5),idiot:int(p.i,0,1e5)}})}
  }catch{return null}}
