@@ -2,7 +2,7 @@
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Golf and Idiot cards</title>
-<meta name="claude:search" content="Two card games in one place, with a start screen to choose between them. Six-card golf: swap cards for the lowest score, for up to eight players. Idiot, also known as Pyramid, Palace or Shithead: get rid of every card, with 2s that skip, 4s that reverse and 10s that blow up the pile, for up to twelve players. Play the computer, share one device, or join friends at a live online table. Illustrated golf course and desert pyramid tables.">
+<meta name="claude:search" content="Two card games in one place, with a start screen to choose between them. Six-card golf: swap cards for the lowest score, for up to eight players. Idiot, a seven-card relative of Pyramid, Palace and Shithead: get rid of every card, with 2s that skip, 4s that reverse and 10s that blow up the pile, for up to twelve players. Play the computer, share one device, or join friends at a live online table. Illustrated golf course and desert pyramid tables.">
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;600&family=Kalam:wght@700&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:light dark;--rough:light-dark(#1d6038,#0e3322);--fair:light-dark(#2a7842,#16482e);--putt:light-dark(#a5da78,#7fb45c);--tree:light-dark(#124a2b,#08251a);--sand:light-dark(#f0d9a0,#b79f6b);--water:light-dark(#3f9ccb,#1f5876);--flag:#e5322d;--ink:#10291b;--paper:light-dark(#ffffff,#e6ebe0);--bar:light-dark(#ffffff,#0a2418);--barink:light-dark(#10291b,#eef6ea)}
@@ -149,12 +149,12 @@ dialog li{margin-bottom:6px}dialog ul{padding-left:20px}
 <p class="note">With jokers in play, a joker is −2 and a two is +2.</p>
 <p class="note">Keyboard: S takes from the stock, D uses the discard pile, 1 to 6 pick your cards, C asks the caddie.</p>
 </div><div id="h-idiot">
-<p>Get rid of all your cards. The last player left holding any is the <strong>Idiot</strong>. Some people call this game Pyramid.</p>
+<p>Get rid of all your cards. The last player left holding any is the <strong>Idiot</strong>. It's a faster take on Pyramid.</p>
 <ul><li><strong>Seven cards each.</strong> After you play, you draw back up to seven. Once the draw pile is gone, you play out what's in your hand.</li>
-<li><strong>On your turn</strong>, play a card equal to or higher than the top of the pile. You can play several of the same rank together. 3 is the lowest and ace is the highest.</li>
+<li><strong>To start</strong>, a card is turned face up and the first player plays on it. Play then goes around the table. A different player starts each round.</li><li><strong>On your turn</strong>, play a card equal to or higher than the top of the pile. You can play several of the same rank together. 3 is the lowest and ace is the highest.</li>
 <li><strong>Can't play?</strong> Pick up the whole pile. You don't draw again until you're back below seven. You can also pick up by choice.</li>
 <li><strong>Jump in!</strong> If the pile's top cards and yours make four of a kind, you can play yours at once, even out of turn. It blows up the pile and you go next.</li></ul>
-<table><thead><tr><th>Card</th><th>What it does</th></tr></thead><tbody><tr><td>2</td><td>Skips the next player. Two 2s skip two.</td></tr><tr><td>4</td><td>Reverses direction. With two players left, it skips.</td></tr><tr><td>10</td><td>Blows up the pile, and you go again.</td></tr><tr><td>4 alike</td><td>Four of a kind in a row on the pile blows it up too.</td></tr></tbody></table>
+<table><thead><tr><th>Card</th><th>What it does</th></tr></thead><tbody><tr><td>2</td><td>Skips the next player. Two 2s skip two.</td></tr><tr><td>4</td><td>Reverses direction. The next 4 sends it back again. With two players left, it skips.</td></tr><tr><td>10</td><td>Blows up the pile, and you go again.</td></tr><tr><td>4 alike</td><td>Four of a kind in a row on the pile blows it up too.</td></tr></tbody></table>
 <ul><li><strong>2s, 4s and 10s</strong> can be played on anything. A 2 or a 4 doesn't change what has to be beaten: if there's an ace under it, the next player still has to beat the ace.</li><li><strong>You can't go out on an ace, 2, 4 or 10.</strong> If one of those is all you have left, you pick up the pile instead, or pass if there isn't one.</li><li><strong>Classic deal:</strong> a setup choice. Three cards face down, three face up and three in hand. Play your hand first, then the face-up cards, then the face-down ones without looking.</li></ul></div>
 <button class="btn" data-close>Back to the game</button></dialog>
 <script>
@@ -278,8 +278,11 @@ function idDeal(G){
   Object.assign(G,{round:G.round+1,stock:d,pile:[],gone:0,dir:1,turn:0,phase:'swap',order:[],passes:0,turns:0,ev:null});
   if(!t)idFirst(G);return G}
 const idHold=G=>G.o.classic?3:7;
-// The lowest ordinary card in anyone's hand starts.
-function idFirst(G){G.phase='play';let best=99;const N=G.players.length;for(let i=0;i<N;i++){const s=(G.round-1+i)%N;for(const c of G.players[s].hand)if(!NOWIN(c.r)&&c.r<best){best=c.r;G.turn=s}}}
+// Turn a card face up to start the pile: the first one that isn't an ace or a special. The first player changes every round.
+function idFirst(G){
+  G.phase='play';G.turn=(G.round-1)%G.players.length;
+  let i=G.stock.length-1;while(i>=0&&NOWIN(G.stock[i].r))i--;
+  if(i>=0)G.pile.push(...G.stock.splice(i,1))}
 // What a player may play: each rank with the most cards of it allowed. Going out on an ace or a special is not.
 function idOpts(G,k){
   const p=G.players[k],z=idZone(p),out=[];if(z!=='hand'&&z!=='up')return out;
@@ -495,7 +498,7 @@ function evText(e){
   return s+' '}
 function messageI(v){
   if(guest()&&N.lost)return `Waiting for ${N.hn} to reconnect.`;
-  const last=evText(G.ev),p=G.players[G.turn],me=G.players[v];
+  const last=evText(G.ev)||(G.phase==='play'&&!G.turns&&G.pile.length?`${P1(idTop(G).r).replace(/^a/,'A')} is turned up to start. `:''),p=G.players[G.turn],me=G.players[v];
   if(G.phase==='over'){const l=nm(G.order[G.order.length-1]),f=nm(G.order[0]);return `${G.ev&&G.ev.stuck?(G.ev.stuck===2?'That round went on too long, so fewest cards wins. ':'Only aces and specials are left, so nobody can go out. '):''}${f} ${f==='You'?'win':'wins'} the round. ${l} ${l==='You'?'are':'is'} the Idiot!${guest()?` Waiting for ${N.hn} to deal again.`:''}`}
   if(tip)return tip.text;
   if(away(G.turn))return `${last}${nm(G.turn)} is away. Waiting for them to come back.`;
