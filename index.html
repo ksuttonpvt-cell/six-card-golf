@@ -78,8 +78,9 @@ body.home #home{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(10
 body[data-game=idiot]{--rough:light-dark(#0c6b74,#07353f);--sun:light-dark(#ffd166,#f1ecd2);--p1:light-dark(#a95a22,#4d2c18);--p2:light-dark(#c97a33,#6b3f20);--p3:light-dark(#d98a3d,#7d4b25);--dune:light-dark(#8a4317,#40210f);--dune2:light-dark(#6d3210,#301709)}
 [data-game=idiot] #green{background:light-dark(#fbe3b0,#e2c48a);border-radius:22px;padding:14px clamp(14px,4vw,40px) 14px;width:min(100%,520px)}[data-game=idiot] #pin,[data-game=golf] #dir,[data-game=golf] #acts{display:none}
 [data-game=idiot] #piles{gap:30px}[data-game=idiot] #piles .card{font-size:15px}[data-game=idiot] #green{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:0 10px;padding-block:10px}[data-game=idiot] #green>:is(#msg,#piles,#dir){flex:0 0 100%}[data-game=idiot] #msg{margin-bottom:6px}[data-game=idiot] #piles div{font-size:14px;gap:3px}[data-game=idiot] #tip{margin:0}[data-game=idiot] #dir{margin:2px 0 4px}
-@media(min-width:680px){[data-game=idiot] #mine .seat{display:grid;grid-template-columns:auto 1fr;gap:4px 26px;align-items:center}[data-game=idiot] #mine .name{grid-column:1/-1;margin:0}[data-game=idiot] #mine .tbl{grid-area:3/1;flex-wrap:nowrap}.cap{margin:0}.cap.c1{display:block!important;grid-area:2/1}.cap.c2{grid-area:2/2}.hnd{grid-area:3/2}.tn{display:none}[data-game=idiot] #mine .seat>.btn{margin:0;justify-self:center}}
+@media(min-width:680px){[data-game=idiot].classic #mine .seat{display:grid;grid-template-columns:auto 1fr;gap:4px 26px;align-items:center}[data-game=idiot] #mine .name{grid-column:1/-1;margin:0}[data-game=idiot] #mine .tbl{grid-area:3/1;flex-wrap:nowrap}.cap{margin:0}.cap.c1{display:block!important;grid-area:2/1}.cap.c2{grid-area:2/2}.hnd{grid-area:3/2}.tn{display:none}[data-game=idiot] #mine .seat>.btn{margin:0;justify-self:center}}
 [data-game=idiot] #mine .grid{font-size:17px}[data-game=idiot] #mine{width:min(100%,640px)}[data-game=idiot] #mine .seat{background:#0006;padding:8px 10px 12px}
+.btn.jump{background:#d9291c!important;font-size:21px;min-height:50px;animation:hop .5s infinite alternate}@keyframes hop{to{box-shadow:0 0 0 7px #d9291c55}}@media(prefers-reduced-motion:reduce){.btn.jump{animation:none}}.card.hot{box-shadow:0 0 0 5px #d9291c,0 0 0 8px #fff}.seat .heap{justify-content:center}.seat .heap .card+.card{margin-left:-3.05em}[data-game=idiot]:not(.classic) #others .grid{display:block;width:auto}#others.many .seat{min-width:78px}
 .heap{display:flex}.heap .card+.card{margin-left:-2.7em}#dir{margin:6px 0 0;font-size:14px;font-weight:600;min-height:1.4em}#acts{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;min-height:44px}#acts .btn{margin:0;padding:0 16px}
 #boom{position:absolute!important;z-index:9;inset:0;margin:auto;width:150px;height:150px;display:grid;place-items:center;font:700 34px/1 "Barlow Condensed",sans-serif;color:#fff;background:#d9291c;clip-path:polygon(50% 0,61% 18%,80% 7%,81% 29%,100% 34%,87% 50%,100% 66%,81% 71%,80% 93%,61% 82%,50% 100%,39% 82%,20% 93%,19% 71%,0 66%,13% 50%,0 34%,19% 29%,20% 7%,39% 18%);pointer-events:none}
 .row{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;font-size:17px}.row .card{font-size:1em}.row.lots{font-size:14px}.cap.c1{display:none}.cap{text-align:center;font-weight:600;font-size:14px;margin:8px 0 5px}
@@ -129,6 +130,8 @@ dialog li{margin-bottom:6px}dialog ul{padding-left:20px}
 <p class="note" id="dnote">Five or more players use at least two decks.</p>
 <label class="gf">One last turn for everyone else after a player finishes <input type="checkbox" id="last" checked></label>
 <label class="gf">Turn up a card when you discard a drawn one <input type="checkbox" id="flip"></label>
+<label class="idf">Deal <select id="classic"><option value="">Seven in hand</option><option value="1">Classic, 3-3-3</option></select></label>
+<label class="idf">Jump in to finish four of a kind <input type="checkbox" id="jump" checked></label>
 <label class="gf">Four of a kind scores −10, six scores −20 <input type="checkbox" id="four" checked></label>
 <label class="gf">Two jokers per deck: jokers −2, twos +2 <input type="checkbox" id="jokers"></label>
 <p class="note" id="warn">Starting replaces the game in progress.</p>
@@ -147,13 +150,12 @@ dialog li{margin-bottom:6px}dialog ul{padding-left:20px}
 <p class="note">Keyboard: S takes from the stock, D uses the discard pile, 1 to 6 pick your cards, C asks the caddie.</p>
 </div><div id="h-idiot">
 <p>Get rid of all your cards. The last player left holding any is the <strong>Idiot</strong>. Some people call this game Pyramid.</p>
-<ul><li><strong>Your cards:</strong> three face down, three face up on top of them, and three in your hand. Before play starts you can swap cards between your hand and your face-up row.</li>
+<ul><li><strong>Seven cards each.</strong> After you play, you draw back up to seven. Once the draw pile is gone, you play out what's in your hand.</li>
 <li><strong>On your turn</strong>, play a card equal to or higher than the top of the pile. You can play several of the same rank together. Aces are high.</li>
-<li><strong>Draw back up to three</strong> while the draw pile lasts.</li>
 <li><strong>Can't play?</strong> Pick up the whole pile. You can also choose to.</li>
-<li><strong>Order:</strong> play from your hand first, then your face-up cards, then your face-down cards without looking.</li></ul>
+<li><strong>Jump in!</strong> If the pile's top cards and yours make four of a kind, you can play yours at once, even out of turn. It blows up the pile and you go next.</li></ul>
 <table><thead><tr><th>Card</th><th>What it does</th></tr></thead><tbody><tr><td>2</td><td>Skips the next player. Two 2s skip two.</td></tr><tr><td>4</td><td>Reverses direction. With two players left, it skips.</td></tr><tr><td>10</td><td>Blows up the pile, and you go again.</td></tr><tr><td>4 alike</td><td>Four of a kind in a row on the pile blows it up too.</td></tr></tbody></table>
-<ul><li><strong>2s, 4s and 10s</strong> can be played on anything.</li><li><strong>You can't go out on an ace, 2, 4 or 10.</strong> If one of those is all you have left, you pick up the pile instead, or pass if there isn't one.</li></ul></div>
+<ul><li><strong>2s, 4s and 10s</strong> can be played on anything.</li><li><strong>You can't go out on an ace, 2, 4 or 10.</strong> If one of those is all you have left, you pick up the pile instead, or pass if there isn't one.</li><li><strong>Classic deal:</strong> a setup choice. Three cards face down, three face up and three in hand. Play your hand first, then the face-up cards, then the face-down ones without looking.</li></ul></div>
 <button class="btn" data-close>Back to the game</button></dialog>
 <script>
 // ---- Rules engine and computer player (no page access) ----
@@ -251,9 +253,10 @@ function think(G,skill){
 // ---- Idiot: rules engine and computer player (no page access) ----
 // 2 skips, 4 reverses, 10 blows up the pile. Those three play on anything. Four of a kind in a row blows it up too.
 // Nobody can go out on an ace, 2, 4 or 10.
-const IDEF={game:'idiot',mode:'cpu',n:4,skill:'hard',decks:1,names:[]},IMAX=12;
+// Seven cards each, drawing back up to seven until the deck is gone. The classic deal is three down, three up, three in hand.
+const IDEF={game:'idiot',mode:'cpu',n:4,skill:'hard',decks:1,jump:true,classic:false,names:[]},IMAX=12;
 const HI=r=>r===1?14:r,SPEC=r=>r===2||r===4||r===10,NOWIN=r=>r===1||SPEC(r);
-const idDecks=n=>n>8?3:n>4?2:1;
+const idDecks=(n,classic)=>classic?(n>8?3:n>4?2:1):n>10?3:n>5?2:1;
 const idTot=p=>p.hand.length+p.up.length+p.down.length;
 const idZone=p=>p.hand.length?'hand':p.up.length?'up':p.down.length?'down':'';
 const idTop=G=>G.pile[G.pile.length-1];
@@ -261,14 +264,19 @@ const idBeats=(G,r)=>!G.pile.length||SPEC(r)||HI(r)>=HI(idTop(G).r);
 // How many cards in a row at the top of the pile share a rank.
 function idRun(G){let n=0;const t=idTop(G);if(t)for(let i=G.pile.length-1;i>=0&&G.pile[i].r===t.r;i--)n++;return{r:t?t.r:0,n}}
 function idNew(o){
-  o={...o,decks:Math.max(o.decks||1,idDecks(o.n))};
+  o={...o,decks:Math.max(o.decks||1,idDecks(o.n,o.classic))};
   const cpu=['You','Duke','Dot','Moxie','Rook','Pip','Queenie','Lucky','Jinx','Tilly','Gus','Bo'];
   return idDeal({game:'idiot',o,round:0,players:Array.from({length:o.n},(_,i)=>({name:o.mode==='cpu'?cpu[i]:(o.names[i]||'Player '+(i+1)),cpu:o.mode==='cpu'&&i>0,wins:0,idiot:0}))})}
 function idDeal(G){
   const d=[];for(let k=0;k<G.o.decks;k++)for(let s=0;s<4;s++)for(let r=1;r<14;r++)d.push({r,s});
   shuffle(d);
-  for(const p of G.players)Object.assign(p,{down:d.splice(0,3),up:d.splice(0,3),hand:d.splice(0,3),ready:false,place:0});
-  return Object.assign(G,{round:G.round+1,stock:d,pile:[],gone:0,dir:1,turn:0,phase:'swap',order:[],passes:0,turns:0,ev:null})}
+  const t=G.o.classic?3:0;
+  for(const p of G.players)Object.assign(p,{down:d.splice(0,t),up:d.splice(0,t),hand:d.splice(0,idHold(G)),ready:!t,place:0});
+  Object.assign(G,{round:G.round+1,stock:d,pile:[],gone:0,dir:1,turn:0,phase:'swap',order:[],passes:0,turns:0,ev:null});
+  if(!t)idFirst(G);return G}
+const idHold=G=>G.o.classic?3:7;
+// The lowest ordinary card in anyone's hand starts.
+function idFirst(G){G.phase='play';let best=99;const N=G.players.length;for(let i=0;i<N;i++){const s=(G.round-1+i)%N;for(const c of G.players[s].hand)if(!NOWIN(c.r)&&c.r<best){best=c.r;G.turn=s}}}
 // What a player may play: each rank with the most cards of it allowed. Going out on an ace or a special is not.
 function idOpts(G,k){
   const p=G.players[k],z=idZone(p),out=[];if(z!=='hand'&&z!=='up')return out;
@@ -282,7 +290,7 @@ function idEnd(G){
 // Puts cards on the pile and works out who goes next.
 function idLay(G,k,cards,ev){
   const p=G.players[k],r=cards[0].r,n=cards.length;G.pile.push(...cards);G.passes=0;
-  while(p.hand.length<3&&G.stock.length)p.hand.push(G.stock.pop());
+  while(p.hand.length<idHold(G)&&G.stock.length)p.hand.push(G.stock.pop());
   const boom=r===10||idRun(G).n>=4;Object.assign(ev,{r,n,boom:boom?(r===10?1:2):0});
   if(boom){G.gone+=G.pile.length;G.pile=[]}
   if(!idTot(p)){G.order.push(k);p.place=G.order.length;ev.out=p.place}
@@ -293,7 +301,13 @@ function idLay(G,k,cards,ev){
   if(r===4&&n%2){if(o.length>1){G.dir*=-1;o=idOthers(G,k);ev.rev=1}else skip=1} // with two players left, a 4 skips
   ev.skip=skip?o.slice(0,skip):0;
   G.turn=skip>=o.length?(p.place?o[skip%o.length]:k):o[skip]}
-// Moves: {k:'ready',u:[3 of 0-5]} {k:'play',r,n} {k:'take'} {k:'flip',i} {k:'pass'}. Returns false if illegal.
+// Jumping in: out of turn, a player whose cards bring the run on top of the pile to four may play them. Gives the most they may play.
+function idJump(G,k){
+  const p=G.players[k],run=idRun(G);if(G.o.jump===false||G.phase!=='play'||k===G.turn||!p||p.place||!run.r)return null;
+  const z=idZone(p);if(z!=='hand'&&z!=='up')return null;
+  let n=p[z].filter(c=>c.r===run.r).length;if(NOWIN(run.r)&&!G.stock.length&&n===idTot(p))n--;
+  return n&&run.n+n>=4?{r:run.r,n}:null}
+// Moves: {k:'ready',u:[3 of 0-5]} {k:'play',r,n} {k:'take'} {k:'flip',i} {k:'pass'} {k:'jump',r}. Returns false if illegal.
 function idPlay(G,k,m){
   const p=G.players[k];if(!p)return false;
   if(m.k==='ready'){
@@ -301,9 +315,11 @@ function idPlay(G,k,m){
     const six=[...p.hand,...p.up],u=m.u;if(!Array.isArray(u)||u.length!==3||new Set(u).size!==3||!u.every(i=>Number.isInteger(i)&&i>=0&&i<6))return false;
     p.up=u.map(i=>six[i]);p.hand=six.filter((_,i)=>!u.includes(i));p.ready=true;
     const w=G.players.findIndex(q=>!q.ready);if(w>=0){G.turn=w;return true}
-    // The lowest ordinary card in anyone's hand starts.
-    G.phase='play';let best=99;const N=G.players.length;for(let i=0;i<N;i++){const s=(G.round-1+i)%N;for(const c of G.players[s].hand)if(!NOWIN(c.r)&&c.r<best){best=c.r;G.turn=s}}
-    return true}
+    idFirst(G);return true}
+  if(m.k==='jump'){
+    const j=idJump(G,k);if(!j||j.r!==m.r)return false;
+    const z=idZone(p),c=[],ev={k,t:'jump'};p[z]=p[z].filter(x=>x.r===j.r&&c.length<j.n?(c.push(x),false):true);
+    idLay(G,k,c,ev);return idAfter(G,ev)}
   if(G.phase!=='play'||k!==G.turn)return false;
   const z=idZone(p),ev={k,t:m.k};
   if(m.k==='play'){
@@ -322,9 +338,12 @@ function idPlay(G,k,m){
     if(z==='down'||G.pile.length||idOpts(G,k).length)return false;
     G.turn=idOthers(G,k)[0];if(++G.passes>idOthers(G,k).length){idEnd(G);ev.stuck=1}} // nobody left can go out
   else return false;
+  return idAfter(G,ev)}
+function idAfter(G,ev){
   G.turns++;G.ev=ev;
   // If only aces and specials are left in play, nobody can ever go out: end the round, fewest cards first.
   if(G.phase==='play'&&!G.stock.length&&[G.pile,...G.players.flatMap(q=>q.place?[]:[q.hand,q.up,q.down])].every(a=>a.every(c=>NOWIN(c.r)))){idEnd(G);ev.stuck=1}
+  if(G.phase==='play'&&G.turns>200*G.players.length){idEnd(G);ev.stuck=2} // a safety limit that almost never happens
   return true}
 // Uses only what this player can see: their own cards, the pile, and how many cards others hold.
 function idThink(G,k,skill){
@@ -461,10 +480,11 @@ const P2=r=>['','aces','2s','3s','4s','5s','6s','7s','8s','9s','10s','jacks','qu
 const some=(r,n)=>n===1?P1(r):`${['','one','two','three','four','five','six','seven','eight'][n]||n} ${P2(r)}`;
 const NTH=n=>n+(n%100>10&&n%100<14?'th':['th','st','nd','rd'][n%10]||'th');
 const UI={key:'',perm:[0,1,2,3,4,5],pickd:-1,sel:0,open:''};
+const jumpI=()=>{if(G.phase!=='play'||G.o.mode==='pass'||playing()&&(N.lost||N.sent===N.v))return null;const k=viewer();return G.players[k].cpu?null:idJump(G,k)};
 const humanI=()=>{if(G.phase==='over'||playing()&&(N.lost||N.sent===N.v))return false;const k=viewer(),p=G.players[k];return!p.cpu&&(G.phase==='swap'?!p.ready:k===G.turn)};
 function evText(e){
   if(!e)return'';const w=nm(e.k);
-  let s=e.t==='take'?`${w} picked up ${e.n} card${e.n>1?'s':''}.`:e.t==='pass'?`${w} passed.`:e.bad?`${w} turned over ${P1(e.r)} and took the pile.`:`${w} ${e.t==='flip'?'turned over':'played'} ${some(e.r,e.n)}.`;
+  let s=e.t==='take'?`${w} picked up ${e.n} card${e.n>1?'s':''}.`:e.t==='pass'?`${w} passed.`:e.bad?`${w} turned over ${P1(e.r)} and took the pile.`:`${w} ${e.t==='flip'?'turned over':e.t==='jump'?'jumped in with':'played'} ${some(e.r,e.n)}.`;
   if(e.boom)s+=e.boom===2?' Four of a kind blows it up!':' Boom!';
   if(e.skip&&e.skip.length)s+=` ${names(e.skip.map(nm))} skipped.`;
   if(e.rev)s+=' Reversed!';
@@ -473,10 +493,11 @@ function evText(e){
 function messageI(v){
   if(guest()&&N.lost)return `Waiting for ${N.hn} to reconnect.`;
   const last=evText(G.ev),p=G.players[G.turn],me=G.players[v];
-  if(G.phase==='over'){const l=nm(G.order[G.order.length-1]),f=nm(G.order[0]);return `${G.ev&&G.ev.stuck?'Only aces and specials are left, so nobody can go out. ':''}${f} ${f==='You'?'win':'wins'} the round. ${l} ${l==='You'?'are':'is'} the Idiot!${guest()?` Waiting for ${N.hn} to deal again.`:''}`}
+  if(G.phase==='over'){const l=nm(G.order[G.order.length-1]),f=nm(G.order[0]);return `${G.ev&&G.ev.stuck?(G.ev.stuck===2?'That round went on too long, so fewest cards wins. ':'Only aces and specials are left, so nobody can go out. '):''}${f} ${f==='You'?'win':'wins'} the round. ${l} ${l==='You'?'are':'is'} the Idiot!${guest()?` Waiting for ${N.hn} to deal again.`:''}`}
   if(tip)return tip.text;
   if(away(G.turn))return `${last}${nm(G.turn)} is away. Waiting for them to come back.`;
   if(G.phase==='swap')return me.ready?'Waiting for everyone to get ready.':'Swap any cards between your hand and your face-up row, then tap Ready.';
+  const J=jumpI();if(J)return `${last}Quick! You can finish four of a kind. Jump in!`;
   if(!humanI())return last+(p.cpu?`${nm(G.turn)} is thinking.`:G.turn===v?'':`Waiting for ${nm(G.turn)}.`);
   const who=G.o.mode==='pass'?p.name+', it\'s':'It\'s',z=idZone(p);
   if(z==='down')return `${last}${who} your turn. Turn over one of your face-down cards.`;
@@ -485,23 +506,23 @@ function messageI(v){
   return last+(bar.length?`You can't go out on ${P1(bar[0].r)}.`:`Nothing you have beats ${P1(idTop(G).r)}.`)+(G.pile.length?' Pick up the pile.':' Pass this turn.')}
 // Small public view of a player: three table slots, and how many cards they hold.
 function seatI(p,k){
-  const s=[0,1,2].map(i=>face(p.up[i]||(p.down[i]?{up:false}:null),{tag:'span',extra:p.up[i]&&p.down[i]?'over':''})).join(''),over=G.phase==='over',bad=over&&k===G.order[G.order.length-1];
-  const note=bad?'Idiot':p.place?NTH(p.place):G.phase==='swap'?(p.ready?'Ready':'Choosing'):p.hand.length?p.hand.length+' in hand':'Hand empty';
+  const s=G.o.classic?[0,1,2].map(i=>face(p.up[i]||(p.down[i]?{up:false}:null),{tag:'span',extra:p.up[i]&&p.down[i]?'over':''})).join(''):`<span class="heap">${p.hand.slice(0,7).map(()=>face({up:false},{tag:'span'})).join('')||face(null,{tag:'span'})}</span>`,over=G.phase==='over',bad=over&&k===G.order[G.order.length-1];
+  const note=bad?'Idiot':p.place?NTH(p.place):G.phase==='swap'?(p.ready?'Ready':'Choosing'):p.hand.length?(G.o.classic?p.hand.length+' in hand':p.hand.length+(p.hand.length>1?' cards':' card')):'Hand empty';
   return `<div class="seat ${!over&&k===G.turn&&G.phase==='play'?'on':''} ${p.place&&!bad?'gone':''}" data-seat="${k}"><div class="name"><span>${esc(nm(k))}${away(k)?' <span class="off">away</span>':''}</span></div><div class="grid">${s}</div><div class="hold ${bad?'bad':''}">${note}</div></div>`}
 function mineI(p,v,act){
-  const over=G.phase==='over',hide=G.o.mode==='pass'&&!over&&UI.open!==UI.key,z=idZone(p),opts=act&&G.phase==='play'?idOpts(G,v):[],T=tip&&act?tip:null;
+  const over=G.phase==='over',hide=G.o.mode==='pass'&&!over&&UI.open!==UI.key,z=idZone(p),opts=act&&G.phase==='play'?idOpts(G,v):[],J=hide?null:jumpI(),T=tip&&act?tip:null;
   const btn=(c,a,can,x='',badge='')=>face(c,{id:'i-'+a,can,extra:x+(T&&T.a===a?' tip':''),say:badge?badge+' of ':''}).replace('</button>',badge?`<em>×${badge}</em></button>`:'</button>');
   let up,hand;
   if(G.phase==='swap'&&!p.ready&&!hide){
     const six=[...p.hand,...p.up],one=j=>btn(six[UI.perm[j]],'s'+j,act,UI.pickd===j?'sel':'');
     up=[3,4,5].map(one).join('');hand=[0,1,2].map(one).join('')}
   else{
-    const row=cs=>{const m=new Map();for(const c of[...cs].sort((a,b)=>HI(a.r)-HI(b.r)||a.s-b.s))m.has(c.r)?m.get(c.r).n++:m.set(c.r,{c,n:1});return[...m.values()].map(({c,n})=>{const o=opts.find(x=>x.r===c.r);return btn(c,'r'+c.r,!!o,(act&&!o&&!over?'dim ':'')+(UI.sel===c.r?'sel':''),n>1?n:'')}).join('')};
-    up=z==='up'&&act?row(p.up):[0,1,2].map(i=>p.up[i]?face(p.up[i],{tag:'span',extra:p.down[i]?'over':''}):p.down[i]?btn({up:false},'d'+i,act&&z==='down'):z?face(null,{tag:'span'}):'').join('');
+    const row=cs=>{const m=new Map();for(const c of[...cs].sort((a,b)=>HI(a.r)-HI(b.r)||a.s-b.s))m.has(c.r)?m.get(c.r).n++:m.set(c.r,{c,n:1});return[...m.values()].map(({c,n})=>{const o=opts.find(x=>x.r===c.r);return btn(c,'r'+c.r,!!o||!!J&&J.r===c.r,(act&&!o&&!over?'dim ':'')+(J&&J.r===c.r?'hot ':'')+(UI.sel===c.r?'sel':''),n>1?n:'')}).join('')};
+    up=!G.o.classic?'':z==='up'&&(act||J)?row(p.up):[0,1,2].map(i=>p.up[i]?face(p.up[i],{tag:'span',extra:p.down[i]?'over':''}):p.down[i]?btn({up:false},'d'+i,act&&z==='down'):z?face(null,{tag:'span'}):'').join('');
     hand=hide?'':row(p.hand)}
-  const note=over?(p.place===G.players.length?'Idiot':NTH(p.place)):p.place?`Out ${NTH(p.place)}`:G.phase==='swap'?(p.ready?'Ready':'Face up on the table'):z==='hand'?'On the table':'';
+  const note=over?(p.place===G.players.length?'Idiot':NTH(p.place)):p.place?`Out ${NTH(p.place)}`:G.phase==='swap'?(p.ready?'Ready':'Face up on the table'):z==='hand'&&G.o.classic?'On the table':G.o.classic||over?'':p.hand.length+(p.hand.length>1?' cards':' card');
   const tn=/table/.test(note);
-  return `<div class="seat ${act?'on':''}" data-seat="${v}"><div class="name"><span>${esc(nm(v))}</span><span class="${tn?'tn':''}">${note}</span></div><div class="cap c1">${tn?note:''}</div><div class="row tbl">${up}</div>${hide?`<button class="btn" id="i-show">Show ${esc(p.name)}'s cards</button>`:hand?`<div class="cap c2">In your hand</div><div class="row hnd ${new Set(p.hand.map(c=>c.r)).size>6?'lots':''}">${hand}</div>`:''}</div>`}
+  return `<div class="seat ${act?'on':''}" data-seat="${v}"><div class="name"><span>${esc(nm(v))}</span><span class="${tn?'tn':''}">${note}</span></div>${G.o.classic?`<div class="cap c1">${tn?note:''}</div><div class="row tbl">${up}</div>`:''}${hide?`<button class="btn" id="i-show">Show ${esc(p.name)}'s cards</button>`:hand?`${G.o.classic?'<div class="cap c2">In your hand</div>':''}<div class="row hnd ${new Set(p.hand.map(c=>c.r)).size>6?'lots':''}">${hand}</div>`:''}</div>`}
 function renderI(){
   const v=viewer(),p=G.players[v],n=G.players.length,over=G.phase==='over',key=`${G.round}.${G.phase}.${G.turn}`,foc=document.activeElement?.id;
   if(UI.round!==G.round+'.'+v||G.phase!=='swap'){UI.round=G.round+'.'+v;UI.perm=[0,1,2,3,4,5];UI.pickd=-1}
@@ -509,7 +530,7 @@ function renderI(){
   const act=humanI(),hide=G.o.mode==='pass'&&!over&&UI.open!==key,opts=act&&!hide&&G.phase==='play'?idOpts(G,v):[];
   if(!opts.some(o=>o.r===UI.sel))UI.sel=0;
   $('hole').textContent='Round '+G.round;
-  $('others').className=n>4?'many':'';
+  $('others').className=n>4?'many':'';document.body.classList.toggle('classic',!!G.o.classic);
   $('others').innerHTML=Array.from({length:n-1},(_,i)=>(v+1+i)%n).map(k=>seatI(G.players[k],k)).join('');
   $('mine').innerHTML=mineI(p,v,act&&!hide);
   $('msg').textContent=hide?`Pass the device to ${p.name}.`:messageI(v);
@@ -522,6 +543,7 @@ function renderI(){
     if(G.phase==='swap')a='<button class="btn" id="i-ready">Ready</button>';
     else{if(so)a=Array.from({length:so.n},(_,i)=>`<button class="btn" id="i-n${i+1}">Play ${i+1}</button>`).join('');
       if(idZone(p)!=='down'){if(G.pile.length)a+=`<button class="btn ${opts.length?'quiet':''} ${tip&&tip.a==='take'?'tip':''}" id="i-take">Pick up ${G.pile.length}</button>`;else if(!opts.length)a+='<button class="btn" id="i-pass">Pass</button>'}}}
+  const J=hide?null:jumpI();if(J)a=`<button class="btn jump" id="i-jump">Jump in with ${some(J.r,J.n)}</button>`;
   $('acts').innerHTML=a;
   $('next').hidden=!over||guest();$('next').textContent='Deal again';$('sub').hidden=over||guest()||!away(G.turn);
   $('tip').hidden=over||!$('sub').hidden;$('tip').disabled=!act||hide||!!tip;$('tip').textContent='Give me a hint';
@@ -530,7 +552,12 @@ function renderI(){
   if(foc&&$(foc)&&!$(foc).disabled)$(foc).focus({preventScroll:true});
   if(!playing()){solos.idiot=G;store('idiotGame',G)}
   clearTimeout(timer);
-  if(!over&&(!atHome||playing())&&G.players[G.turn].cpu&&!guest()){const quick=!playing()&&G.players[0].place;timer=setTimeout(()=>goI(G.turn,idThink(G,G.turn,G.o.skill)),G.phase==='swap'?80:quick?260:1000)}}
+  if(!over&&(!atHome||playing())&&G.players[G.turn].cpu&&!guest()){const quick=!playing()&&G.players[0].place;timer=setTimeout(()=>goI(G.turn,idThink(G,G.turn,G.o.skill)),G.phase==='swap'?80:quick?260:jumpI()?2600:1000)}
+  // Computers may jump in too. Each decides once per move, after a human-sized pause.
+  const jk=over||guest()||atHome&&!playing()?'':G.round+'.'+G.turns;
+  if(jk!==UI.jk){UI.jk=jk;clearTimeout(UI.jt);if(jk&&G.phase==='play'){
+    const c=G.players.map((q,k)=>k).filter(k=>G.players[k].cpu&&idJump(G,k)&&Math.random()<(G.o.skill==='easy'?.35:.75));
+    if(c.length)UI.jt=setTimeout(()=>{const k=c[Math.floor(Math.random()*c.length)],j=UI.jk===jk&&idJump(G,k);if(j)goI(k,{k:'jump',r:j.r})},!playing()&&G.players[0].place?200:600+Math.random()*300+(jumpI()?1200:0))}}}
 function showI(change){
   const r=id=>$(id)?.getBoundingClientRect(),top=r('top');
   if(change()===false)return false;
@@ -539,14 +566,15 @@ function showI(change){
   const st=document.querySelector(`[data-seat="${e.k}"]`),at=st?.getBoundingClientRect(),t=$('top'),b=t?.getBoundingClientRect();if(!at||!b)return;
   const from={transform:`translate(${at.x+at.width/2-b.x-b.width/2}px,${at.y+at.height/2-b.y-b.height/2}px) scale(.6)`,zIndex:5};
   if(e.boom){const x=$('boom');x.hidden=false;x.animate([{transform:'scale(.2) rotate(-20deg)',opacity:0},{transform:'scale(1.15) rotate(4deg)',opacity:1,offset:.25},{transform:'scale(1)',opacity:1,offset:.7},{transform:'scale(1.3)',opacity:0}],{duration:900,easing:'ease-out'}).onfinish=()=>{x.hidden=true}}
-  else if(e.t==='play'||e.t==='flip'&&!e.bad)t.animate([from,{transform:'none',zIndex:5}],{duration:260,easing:'ease-out'});
+  else if(e.t==='play'||e.t==='jump'||e.t==='flip'&&!e.bad)t.animate([from,{transform:'none',zIndex:5}],{duration:260,easing:'ease-out'});
   else if(e.n)st.animate([{transform:'none'},{transform:'scale(1.07)'},{transform:'none'}],{duration:320})}
 function goI(k,m){
-  if(guest()){if(!humanI())return;N.sent=N.v;room?.presence({mv:{t:N.t,v:N.v,rd:G.round,m}}).catch(()=>{});tip=null;render();return}
+  if(guest()){if(m.k==='jump'?!jumpI():!humanI())return;N.sent=N.v;room?.presence({mv:{t:N.t,v:N.v,rd:G.round,m}}).catch(()=>{});tip=null;render();return}
   if(showI(()=>{if(!idPlay(G,k,m))return false;if(playing())N.v++})===false)return;
   if(playing())publish()}
 function pickI(a){
   if(a==='show'){UI.open=UI.key;render();return}
+  const J=jumpI();if(J&&(a==='jump'||a==='r'+J.r))return goI(viewer(),{k:'jump',r:J.r});
   if(!humanI())return;
   const v=viewer(),x=a[0],i=+a.slice(1);
   if(a==='ready')goI(v,{k:'ready',u:UI.perm.slice(3)});
@@ -575,16 +603,16 @@ const seal=async(pk,text)=>{try{const iv=crypto.getRandomValues(new Uint8Array(1
 const unseal=async(pk,x)=>{try{const u=unb(x);return new TextDecoder().decode(await crypto.subtle.decrypt({name:'AES-GCM',iv:u.slice(0,12)},await lockFor(pk),u.slice(12)))}catch{return null}};
 const cc=c=>String.fromCharCode(48+(c.r-1)*4+c.s),ccs=a=>a.map(cc).join('');
 const unc=(s,max)=>{if(typeof s!=='string'||s.length>max)throw 0;return[...s].map(ch=>{const n=ch.charCodeAt(0)-48;if(n<0||n>51)throw 0;return{r:(n>>2)+1,s:n&3}})};
-const idPack=G=>({rd:G.round,a:G.phase,u:G.turn,q:G.dir,k:G.stock.length,l:ccs(G.pile.slice(-8)),ln:G.pile.length,b:G.gone,o:G.order,w:G.turns,x:G.passes,d:G.o.decks,ev:G.ev,p:G.players.map(p=>({n:p.name,c:+p.cpu,h:p.hand.length,u:ccs(p.up),d:p.down.length,r:+p.ready,f:p.place,w:p.wins,i:p.idiot}))});
+const idPack=G=>({rd:G.round,a:G.phase,u:G.turn,q:G.dir,k:G.stock.length,l:ccs(G.pile.slice(-8)),ln:G.pile.length,b:G.gone,o:G.order,w:G.turns,x:G.passes,d:G.o.decks,y:[+!!G.o.classic,+(G.o.jump!==false)],ev:G.ev,p:G.players.map(p=>({n:p.name,c:+p.cpu,h:p.hand.length,u:ccs(p.up),d:p.down.length,r:+p.ready,f:p.place,w:p.wins,i:p.idiot}))});
 function idUnpack(m,seat,hand){try{
   const int=(x,a,b)=>{if(!Number.isInteger(x)||x<a||x>b)throw 0;return x},n=int(m.p.length,2,IMAX),pile=unc(m.l,8),ln=int(m.ln,pile.length,208),e=m.ev;
   const seats=a=>{if(!Array.isArray(a)||a.length>n)throw 0;return a.map(x=>int(x,0,n-1))};
   if(!['swap','play','over'].includes(m.a)||m.q!==1&&m.q!==-1)throw 0;const order=seats(m.o);if(m.a==='over'&&order.length!==n)throw 0;
-  return{game:'idiot',o:{...IDEF,mode:'net',n,decks:int(m.d,1,4)},round:int(m.rd,1,1e6),phase:m.a,turn:int(m.u,0,n-1),dir:m.q,stock:Array(int(m.k,0,208)).fill(0),pile:[...Array(ln-pile.length).fill({r:0,s:0}),...pile],gone:int(m.b,0,208),order,turns:int(m.w,0,1e6),passes:int(m.x,0,99),
-   ev:e?{k:int(e.k,0,n-1),t:['play','take','flip','pass'].includes(e.t)?e.t:'pass',r:int(e.r??1,1,13),n:int(e.n??0,0,208),boom:int(e.boom||0,0,2),skip:e.skip?seats(e.skip):0,rev:!!e.rev,out:int(e.out||0,0,n),bad:!!e.bad,stuck:!!e.stuck}:null,
+  return{game:'idiot',o:{...IDEF,mode:'net',n,decks:int(m.d,1,4),classic:!!m.y?.[0],jump:m.y?.[1]!==0},round:int(m.rd,1,1e6),phase:m.a,turn:int(m.u,0,n-1),dir:m.q,stock:Array(int(m.k,0,208)).fill(0),pile:[...Array(ln-pile.length).fill({r:0,s:0}),...pile],gone:int(m.b,0,208),order,turns:int(m.w,0,1e6),passes:int(m.x,0,99),
+   ev:e?{k:int(e.k,0,n-1),t:['play','take','flip','pass','jump'].includes(e.t)?e.t:'pass',r:int(e.r??1,1,13),n:int(e.n??0,0,208),boom:int(e.boom||0,0,2),skip:e.skip?seats(e.skip):0,rev:!!e.rev,out:int(e.out||0,0,n),bad:!!e.bad,stuck:int(e.stuck||0,0,2)}:null,
    players:m.p.map((p,i)=>{const h=int(p.h,0,208),mine=i===seat?unc(hand,208):null;if(mine&&mine.length!==h)throw 0;return{name:String(p.n).slice(0,12),cpu:!!p.c,hand:mine||Array(h).fill({r:0,s:0}),up:unc(p.u,3),down:Array(int(p.d,0,3)).fill({r:0,s:0}),ready:!!p.r,place:int(p.f,0,n),wins:int(p.w,0,1e5),idiot:int(p.i,0,1e5)}})}
  }catch{return null}}
-const cleanI=m=>{if(!m||typeof m!=='object')return null;const i=x=>Number.isInteger(x);return m.k==='ready'&&Array.isArray(m.u)&&m.u.length===3?{k:'ready',u:m.u}:m.k==='play'&&i(m.r)&&i(m.n)?{k:'play',r:m.r,n:m.n}:m.k==='flip'&&i(m.i)&&m.i>=0&&m.i<3?{k:'flip',i:m.i}:m.k==='take'||m.k==='pass'?{k:m.k}:null};
+const cleanI=m=>{if(!m||typeof m!=='object')return null;const i=x=>Number.isInteger(x);return m.k==='ready'&&Array.isArray(m.u)&&m.u.length===3?{k:'ready',u:m.u}:m.k==='play'&&i(m.r)&&i(m.n)?{k:'play',r:m.r,n:m.n}:m.k==='jump'&&i(m.r)?{k:'jump',r:m.r}:m.k==='flip'&&i(m.i)&&m.i>=0&&m.i<3?{k:'flip',i:m.i}:m.k==='take'||m.k==='pass'?{k:m.k}:null};
 
 // ---- Choosing a game ----
 const gameOf=()=>G.game==='idiot'?'idiot':'golf',GN={golf:'Six-card golf',idiot:'Idiot'},seatsFor=g=>g==='idiot'?IMAX:MAX;
@@ -655,7 +683,7 @@ function hostTick(ps){
     if(N.G.game==='idiot'){
       // Everyone gets ready at the same time; after that only the player whose turn it is may move.
       N.seats.forEach((s,k)=>{if(k&&!N.G.players[k].cpu)for(const h of mine(s)){const m=h.mv&&h.mv.t===N.t&&h.mv.rd===N.G.round&&cleanI(h.mv.m);
-        if(m&&(N.G.phase==='swap'?m.k==='ready'&&!N.G.players[k].ready:k===N.G.turn&&h.mv.v===N.v)){dirty=false;goI(k,m)}}});
+        if(m&&(N.G.phase==='swap'?m.k==='ready'&&!N.G.players[k].ready:m.k==='jump'?N.v-h.mv.v<2&&N.v>=h.mv.v&&!!idJump(N.G,k):k===N.G.turn&&h.mv.v===N.v)){dirty=false;goI(k,m)}}});
       if(dirty)publish();return}
     const s=N.seats[N.G.turn];
     if(N.G.turn>0&&!N.G.players[N.G.turn].cpu)for(const h of mine(s)){const m=h.mv&&h.mv.t===N.t&&h.mv.v===N.v&&cleanMove(h.mv.m);if(m){go(m);return}}}
@@ -727,26 +755,26 @@ function sync(){
   const id=$('game').value==='idiot',mode=$('mode').value,net=mode==='net',max=id?IMAX:MAX,n=$('n');
   [...n.options].forEach(o=>o.hidden=o.disabled=+o.value>max);if(+n.value>max)n.value=max;
   document.querySelectorAll('.pn').forEach((e,i)=>e.hidden=mode!=='pass'||i>=+n.value);document.querySelector('.cpu').hidden=mode!=='cpu';
-  document.querySelectorAll('.gf').forEach(e=>e.hidden=id);$('skill').options[0].textContent=id?'Easygoing':'Weekend golfer';$('skill').options[1].textContent=id?'Card shark':'Club pro';
+  document.querySelectorAll('.gf').forEach(e=>e.hidden=id);document.querySelectorAll('.idf').forEach(e=>e.hidden=!id);$('skill').options[0].textContent=id?'Easygoing':'Weekend golfer';$('skill').options[1].textContent=id?'Card shark':'Club pro';
   document.querySelector('.count').hidden=$('warn').hidden=net;
-  const need=net?1:(id?idDecks:minDecks)(+n.value);[...$('decks').options].forEach(o=>o.disabled=+o.value<need);if(+$('decks').value<need)$('decks').value=need;
-  $('dnote').textContent=id?'Five or more players use at least two decks, and nine or more use three.':'Five or more players use at least two decks.';$('dnote').hidden=!net&&need<2;
+  const need=net?1:id?idDecks(+n.value,$('classic').value==='1'):minDecks(+n.value);[...$('decks').options].forEach(o=>o.disabled=+o.value<need);if(+$('decks').value<need)$('decks').value=need;
+  $('dnote').textContent=id?($('classic').value==='1'?'Five or more players use at least two decks, and nine or more use three.':'Six or more players use at least two decks, and eleven or more use three.'):'Five or more players use at least two decks.';$('dnote').hidden=!net&&need<2;
   $('tee').textContent=net?'Open the table':id?'Deal':'Tee off'}
 
 $('table').addEventListener('click',e=>{const b=e.target.closest('button.card,[id^="i-"]');if(b&&!b.disabled)pick(b.id)});
 $('tip').onclick=askTip;$('next').onclick=next;
-$('rules').onclick=()=>{for(const g of['golf','idiot'])$('h-'+g).hidden=g!==gameOf();$('ht').textContent='How to play '+(gameOf()==='idiot'?'Idiot':'golf');$('help').showModal()};
+$('rules').onclick=()=>{for(const g of['golf','idiot'])$('h-'+g).hidden=g!==gameOf();$('ht').textContent='How to play '+(gameOf()==='idiot'?'Idiot':'golf');$('help').showModal();$('help').scrollTop=0};
 $('games').onclick=()=>home(true);
 for(const g of['golf','idiot']){$('go-'+g).onclick=()=>enter(g);$('set-'+g).onclick=()=>N?openNet():setup(null,g)}
 $('fan-golf').innerHTML=[[13,3],[7,1],[7,2],[2,0]].map(([r,s])=>face({r,s},{tag:'span'})).join('');$('fan-idiot').innerHTML=[[2,1],[4,0],[10,3],[1,2]].map(([r,s])=>face({r,s},{tag:'span'})).join('');
 $('online').onclick=openNet;$('host').onclick=()=>{named();$('net').close();setup('net')};$('deal').onclick=dealNet;$('link').onfocus=()=>$('link').select();
 $('copy').onclick=async()=>{let ok=true;try{await navigator.clipboard.writeText($('link').value)}catch{$('link').focus();$('link').select();try{ok=document.execCommand('copy')}catch{ok=false}}$('copy').textContent=ok?'Copied':'Press and hold the link to copy';setTimeout(()=>$('copy').textContent='Copy link',2000)};$('leave').onclick=()=>quit();
 $('sub').onclick=()=>{if(away(G.turn)){G.players[G.turn].cpu=true;render();publish()}};
-const setup=(mode,g=gameOf())=>{const o=(gameOf()===g?G:solos[g])?.o||(g==='idiot'?IDEF:DEF);$('game').value=g;for(const k of['mode','n','skill','holes'])$(k).value=o[k]??DEF[k];$('decks').value=o.decks||1;for(const k of['last','flip','jokers','four'])$(k).checked=o[k]??DEF[k];for(let i=0;i<IMAX;i++)$('p'+i).value=o.names[i]||'Player '+(i+1);if(mode)$('mode').value=mode;sync();$('setup').showModal()};
+const setup=(mode,g=gameOf())=>{const o=(gameOf()===g?G:solos[g])?.o||(g==='idiot'?IDEF:DEF);$('game').value=g;for(const k of['mode','n','skill','holes'])$(k).value=o[k]??DEF[k];$('decks').value=o.decks||1;$('classic').value=o.classic?'1':'';$('jump').checked=o.jump!==false;for(const k of['last','flip','jokers','four'])$(k).checked=o[k]??DEF[k];for(let i=0;i<IMAX;i++)$('p'+i).value=o.names[i]||'Player '+(i+1);if(mode)$('mode').value=mode;sync();$('setup').showModal()};
 $('new').onclick=()=>N?openNet():setup();
-$('mode').onchange=$('n').onchange=$('game').onchange=sync;
+$('mode').onchange=$('n').onchange=$('game').onchange=$('classic').onchange=sync;
 document.querySelectorAll('[data-close]').forEach(b=>b.onclick=()=>b.closest('dialog').close());
-$('form').onsubmit=e=>{e.preventDefault();const o={game:$('game').value,mode:$('mode').value,n:+$('n').value,skill:$('skill').value,holes:+$('holes').value,last:$('last').checked,flip:$('flip').checked,jokers:$('jokers').checked,four:$('four').checked,decks:+$('decks').value,names:Array.from({length:IMAX},(_,i)=>$('p'+i).value.trim())};
+$('form').onsubmit=e=>{e.preventDefault();const o={game:$('game').value,classic:!!$('classic').value,jump:$('jump').checked,mode:$('mode').value,n:+$('n').value,skill:$('skill').value,holes:+$('holes').value,last:$('last').checked,flip:$('flip').checked,jokers:$('jokers').checked,four:$('four').checked,decks:+$('decks').value,names:Array.from({length:IMAX},(_,i)=>$('p'+i).value.trim())};
   if(o.mode==='net'){$('setup').close();if(room){if(!$('me').value)$('me').value=ME.name;hostTable(o)}openNet();return}
   G=solos[o.game]=(o.game==='idiot'?idNew:newGame)(o);tip=null;UI.open='';$('setup').close();home(false);course();render();scrollTo(0,0)};
 addEventListener('keydown',e=>{if(e.ctrlKey||e.metaKey||e.altKey||document.querySelector('dialog[open]')||atHome||gameOf()==='idiot')return;
@@ -754,7 +782,7 @@ addEventListener('keydown',e=>{if(e.ctrlKey||e.metaKey||e.altKey||document.query
   if(k==='c')askTip();else if(id&&$(id)&&!$(id).disabled)pick(id)});
 const start=d=>{const g=d&&d.G||load('golfGame'),gi=d&&d.I||load('idiotGame'),n=d&&d.N||load('golfNet'),at=LINK&&location.pathname.match(/^\/t\/([a-z0-9]{8})$/);
   if(LINK){CODE=at?at[1]:n&&n.code||code8();$('nhow').textContent='Host a table and send your friends its link. They can join from any device, with no account.'}
-  G=solos.golf=g&&g.players&&g.o?g:newGame({...DEF});solos.idiot=gi&&gi.players&&gi.o?gi:null;
+  G=solos.golf=g&&g.players&&g.o?g:newGame({...DEF});solos.idiot=gi&&gi.players&&gi.o&&gi.o.classic!==undefined?gi:null; // games saved before the seven-card deal are dropped
   if(n&&n.t&&n.role&&(!LINK||n.code===CODE)){
     if(LINK)history.replaceState(null,'','/t/'+CODE);
     N=n;if(N.role==='host'){if(N.G)G=N.G}else Object.assign(N,{G:null,raw:'',v:0,sent:-1,lost:true})}
