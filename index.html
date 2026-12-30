@@ -133,7 +133,7 @@ function deal(G){
   if(G.o.jokers)d.push({r:0,s:0},{r:0,s:1});
   shuffle(d);
   for(const p of G.players)p.cards=d.splice(0,6).map(c=>({...c,up:false}));
-  Object.assign(G,{disc:[d.pop()],stock:d,held:null,from:null,closer:-1,phase:'flip',turn:G.hole%G.o.n,turns:0})}
+  Object.assign(G,{disc:[d.pop()],stock:d,held:null,from:null,closer:-1,turned:-1,phase:'flip',turn:G.hole%G.o.n,turns:0})}
 const allUp=p=>p.cards.every(c=>c.up);
 function endHole(G){for(const p of G.players){p.cards.forEach(c=>c.up=true);p.scores.push(score(p.cards,G.o))}
   G.phase=G.hole+1>=G.o.holes?'done':'over'}
@@ -149,12 +149,12 @@ function play(G,m){
   const p=G.players[G.turn],c=p.cards[m.i];
   if(m.k==='flip'){
     if(!c||c.up)return false;
-    if(G.phase==='flipone'||G.phase==='draw'){c.up=true;endTurn(G);return true}
+    if(G.phase==='flipone'||G.phase==='draw'){c.up=true;if(G.phase==='draw')G.turned=G.turn;endTurn(G);return true}
     if(G.phase!=='flip')return false;
     c.up=true;
     if(p.cards.filter(x=>x.up).length===2){G.turn=(G.turn+1)%G.o.n;if(G.players[G.turn].cards.some(x=>x.up))G.phase='draw'}
     return true}
-  if(G.phase==='draw'&&(m.k==='stock'||m.k==='disc')){G.held=(m.k==='stock'?G.stock:G.disc).pop();G.from=m.k;G.phase='place';return true}
+  if(G.phase==='draw'&&(m.k==='stock'||m.k==='disc')){G.turned=-1;G.held=(m.k==='stock'?G.stock:G.disc).pop();G.from=m.k;G.phase='place';return true}
   if(G.phase!=='place')return false;
   if(m.k==='back'&&G.from==='disc'){G.disc.push(G.held);G.held=G.from=null;G.phase='draw';return true}
   if(m.k==='swap'&&c){G.disc.push({r:c.r,s:c.s});p.cards[m.i]={...G.held,up:true};endTurn(G);return true}
@@ -163,12 +163,12 @@ function play(G,m){
   return false}
 // Online: what the host sends to friends. Face-down cards and the stock are never included.
 const PH=['flip','draw','place','flipone','over','done'],MK=['flip','stock','disc','back','swap','toss'];
-function pack(G){const c=x=>[x.r,x.s];return{o:[G.o.holes,+G.o.last,+G.o.flip,+G.o.jokers],h:G.hole,a:PH.indexOf(G.phase),u:G.turn,z:G.closer,w:G.turns,k:G.stock.length,d:G.disc.flatMap(c),e:G.held?c(G.held):0,f:G.from,p:G.players.map(p=>({n:p.name,c:+p.cpu,s:p.scores,k:p.cards.map(x=>x.up?c(x):0)}))}}
+function pack(G){const c=x=>[x.r,x.s];return{o:[G.o.holes,+G.o.last,+G.o.flip,+G.o.jokers],h:G.hole,a:PH.indexOf(G.phase),u:G.turn,z:G.closer,q:G.turned??-1,w:G.turns,k:G.stock.length,d:G.disc.flatMap(c),e:G.held?c(G.held):0,f:G.from,p:G.players.map(p=>({n:p.name,c:+p.cpu,s:p.scores,k:p.cards.map(x=>x.up?c(x):0)}))}}
 // Rebuilds a game from a friend's message, or null if anything is malformed.
 function unpack(m){try{
   const int=(x,a,b)=>{if(!Number.isInteger(x)||x<a||x>b)throw 0;return x},c=x=>({r:int(x[0],0,13),s:int(x[1],0,3)}),n=int(m.p.length,2,4),hole=int(m.h,0,17),disc=[];
   int(m.d.length,0,108);for(let i=0;i<m.d.length;i+=2)disc.push(c([m.d[i],m.d[i+1]]));
-  return{o:{...DEF,mode:'net',n,holes:int(m.o[0],1,18),last:!!m.o[1],flip:!!m.o[2],jokers:!!m.o[3]},hole,phase:PH[int(m.a,0,5)],turn:int(m.u,0,n-1),closer:int(m.z,-1,n-1),turns:int(m.w,0,1e6),stock:Array(int(m.k,0,54)).fill(0),disc,held:m.e?c(m.e):null,from:m.f==='stock'||m.f==='disc'?m.f:null,
+  return{o:{...DEF,mode:'net',n,holes:int(m.o[0],1,18),last:!!m.o[1],flip:!!m.o[2],jokers:!!m.o[3]},hole,phase:PH[int(m.a,0,5)],turn:int(m.u,0,n-1),closer:int(m.z,-1,n-1),turned:int(m.q??-1,-1,n-1),turns:int(m.w,0,1e6),stock:Array(int(m.k,0,54)).fill(0),disc,held:m.e?c(m.e):null,from:m.f==='stock'||m.f==='disc'?m.f:null,
    players:m.p.map(p=>{int(p.k.length,6,6);int(p.s.length,0,18);return{name:String(p.n).slice(0,12),cpu:!!p.c,scores:p.s.map(x=>int(x,-99,99)),cards:p.k.map(x=>x?{...c(x),up:true}:{r:0,s:0,up:false})}})}
  }catch{return null}}
 const cleanMove=m=>m&&MK.includes(m.k)&&(!['flip','swap'].includes(m.k)||Number.isInteger(m.i)&&m.i>=0&&m.i<6)?{k:m.k,i:m.i}:null;
@@ -191,7 +191,14 @@ function think(G,skill){
   const down=me.cards.map((c,i)=>c.up?-1:i).filter(i=>i>=0);
   if(G.phase==='flip'){const free=down.filter(i=>!me.cards[(i+3)%6].up);return{k:'flip',i:free[Math.floor(Math.random()*free.length)]}}
   if(G.phase==='flipone')return{k:'flip',i:down.find(i=>!me.cards[(i+3)%6].up)??down[0]};
-  if(G.phase==='draw')return best(G.disc[G.disc.length-1].r,false).v+noise()<=avg(r=>best(r,true).v)?{k:'disc'}:{k:'stock'};
+  if(G.phase==='draw'){
+    const disc=best(G.disc[G.disc.length-1].r,false).v+noise(),stock=avg(r=>best(r,true).v);
+    // Turning up a card gives less choice than drawing but finishes sooner, which pays off when the estimates are close.
+    // Computers do it some of the time; the caddie always suggests it then.
+    if(!lastLap&&down.length>1&&Math.min(disc,stock)===stock){
+      const f=down.map(i=>({i,v:avg(r=>{const cs=me.cards.slice();cs[i]={r,up:true};return rate(cs)})})).sort((a,b)=>a.v-b.v)[0];
+      if(f.v-stock<(skill==='easy'?3:2)&&Math.random()<({easy:.4,hard:.2}[skill]??1))return{k:'flip',i:f.i}}
+    return disc<=stock?{k:'disc'}:{k:'stock'}}
   if(skill==='easy'&&Math.random()<.2){const i=down[0];if(i!==undefined&&val(G.held.r,o)<6)return{k:'swap',i}}
   return best(G.held.r,G.from==='stock')}
 </script>
@@ -231,7 +238,7 @@ function message(){
     const done=G.phase==='done',sc=G.players.map(q=>done?total(q):q.scores[G.hole]),m=Math.min(...sc),w=G.players.map((q,i)=>i).filter(i=>sc[i]===m).map(nm);
     const s=names(w),verb=w.length>1?(done?' tie for the win':' share the hole'):s==='You'?(done?' win the game':' win the hole'):(done?' wins the game':' wins the hole');
     return `${s}${verb} with ${pts(m)}.${guest()?` Waiting for ${N.hn} to ${done?'start another game':'deal the next hole'}.`:''}`}
-  const lap=G.closer>=0?nm(G.closer)+' finished. '+'Last turn. ':'';
+  const lap=G.closer>=0?nm(G.closer)+' finished. '+'Last turn. ':G.turned>=0&&G.phase==='draw'?nm(G.turned)+' turned up a card. ':'';
   if(away(G.turn))return `${pn} is away. Waiting for them to come back.`;
   if(p.cpu||playing()&&G.turn!==N.seat)return lap+(G.phase==='flip'?pn+' turns up two cards.':G.held?pn+(G.from==='disc'?' takes the discard.':' draws from the stock.'):p.cpu?pn+' is thinking.':`Waiting for ${pn} to play.`);
   if(tip)return tip.text;
@@ -289,7 +296,7 @@ function go(m){
 
 function askTip(){
   if(!human()||tip)return;
-  const m=think(G,'hard'),p=G.players[G.turn];
+  const m=think(G,'caddie'),p=G.players[G.turn];
   m.text=m.k==='flip'?'Caddie: turn up the marked card.':m.k==='stock'?'Caddie: that discard won\'t help much. Draw from the stock.':m.k==='disc'?`Caddie: take the ${RN(G.disc[G.disc.length-1].r)} from the discard pile.`:m.k==='toss'?'Caddie: discard it.':p.cards[(m.i+3)%6].up&&p.cards[(m.i+3)%6].r===G.held.r?'Caddie: swap it here to make a pair.':'Caddie: swap it for the marked card.';
   tip=m;render()}
 function pick(id){
