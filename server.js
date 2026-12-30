@@ -19,11 +19,11 @@ const page = raw.replace('<head>', `<head><script>window.GOLF_LINK=true;window.G
 const control = read('control.html');
 const files = { '/manifest.webmanifest': ['application/manifest+json', JSON.stringify({
   name: 'Card games', short_name: 'Card games', id: '/', start_url: '/', scope: '/', display: 'standalone', background_color: '#1d6038', theme_color: '#1d6038',
-  description: 'Nine card games to play with friends.',
+  description: 'Fourteen card games to play with friends.',
   icons: [192, 512].map(n => ({ src: `/icon-${n}.png`, sizes: `${n}x${n}`, type: 'image/png', purpose: 'any' })).concat({ src: '/icon-512.png', sizes: '512x512', type: 'image/png', purpose: 'maskable' }) })] };
 for (const n of [180, 192, 512]) files[`/icon-${n}.png`] = ['image/png', read(`icon-${n}.png`)];
 const rooms = new Map(); // code -> Map(peerId -> {res, by, presence, tokens, at})
-const NAMES = { golf: 'Six-card golf', idiot: 'Idiot', pyramid: 'Pyramid', eights: 'Crazy Eights', president: 'President', hearts: 'Hearts', spades: 'Spades', fish: 'Go Fish', cheat: 'Cheat' };
+const NAMES = { golf: 'Six-card golf', idiot: 'Idiot', pyramid: 'Pyramid', eights: 'Crazy Eights', president: 'President', hearts: 'Hearts', spades: 'Spades', fish: 'Go Fish', cheat: 'Cheat', rummy: 'Rummy', black: 'Blackjack', maid: 'Old Maid', war: 'War' };
 const started = Date.now(), log = [];
 const note = text => { log.unshift({ at: Date.now(), text }); log.length = Math.min(log.length, 40); };
 const word = (x, d) => typeof x === 'string' && x.trim() ? x.trim().slice(0, 12) : d;

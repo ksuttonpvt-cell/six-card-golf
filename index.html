@@ -2,7 +2,7 @@
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Card games</title>
-<meta name="claude:search" content="Nine card games with a start screen to choose between them: six-card golf, Idiot, Pyramid, Crazy Eights, President, Hearts, Spades, Go Fish and Cheat. Up to twelve players, depending on the game. Play the computer, share one device, or join friends at a live online table where only you see your hand. Each game has its own bright illustrated table, rules and hints.">
+<meta name="claude:search" content="Fourteen card games with a start screen to choose between them: six-card golf, Idiot, Pyramid, Crazy Eights, President, Hearts, Spades, Go Fish, Cheat, Rummy, Blackjack, Old Maid, War and Solitaire. Up to twelve players, depending on the game. Play the computer, share one device, or join friends at a live online table where only you see your hand. Each game has its own bright illustrated table, rules and hints.">
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;600&family=Kalam:wght@700&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:light dark;--rough:light-dark(#1d6038,#0e3322);--fair:light-dark(#2a7842,#16482e);--putt:light-dark(#a5da78,#7fb45c);--tree:light-dark(#124a2b,#08251a);--sand:light-dark(#f0d9a0,#b79f6b);--water:light-dark(#3f9ccb,#1f5876);--flag:#e5322d;--ink:#10291b;--paper:light-dark(#ffffff,#e6ebe0);--bar:light-dark(#ffffff,#0a2418);--barink:light-dark(#10291b,#eef6ea)}
@@ -73,13 +73,18 @@ td em{font-style:normal;display:inline-grid;place-items:center;min-width:24px;he
 body.home #home{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));grid-auto-rows:minmax(214px,1fr);min-height:calc(100vh - 52px)}
 .pick{position:relative;overflow:hidden;color:#fff;display:grid;align-content:end;justify-items:start;gap:5px;padding:14px 16px 16px}
 .pick::before{content:"";position:absolute;inset:35% 0 0;z-index:1;background:linear-gradient(#0000,#000a)}.pick>*{position:relative;z-index:2}.pick svg{z-index:0;position:absolute;inset:0;width:100%;height:100%}.pick .hat{inset:10px 10px auto auto;width:88px;height:auto}
-.pick.golf{--g2:light-dark(#2a7842,#16482e);--g3:light-dark(#a5da78,#7fb45c);background:light-dark(#1d6038,#0e3322)}.pick.pyramid{background:light-dark(#0c6b74,#07353f)}.pick.hearts{background:light-dark(#a31645,#4f0a22)}.pick.spades{background:light-dark(#22303f,#121b25)}.pick.fish{background:light-dark(#4fb7d8,#0a3f57)}.pick.cheat{background:light-dark(#5b35a8,#2b1757)}.pick.eights{background:light-dark(#2747a6,#142658)}.pick.president{background:light-dark(#5a1f4a,#30102a)}.pick.idiot{background:light-dark(#b52c1a,#5e150c)}
+.pick.golf{--g2:light-dark(#2a7842,#16482e);--g3:light-dark(#a5da78,#7fb45c);background:light-dark(#1d6038,#0e3322)}.pick.pyramid{background:light-dark(#0c6b74,#07353f)}.pick.hearts{background:light-dark(#a31645,#4f0a22)}.pick.spades{background:light-dark(#22303f,#121b25)}.pick.fish{background:light-dark(#4fb7d8,#0a3f57)}.pick.cheat{background:light-dark(#5b35a8,#2b1757)}.pick.rummy{background:light-dark(#b8500f,#5c2807)}.pick.black{background:light-dark(#0f4a3a,#07281f)}.pick.maid{background:light-dark(#7a3f8f,#3c1c48)}.pick.war{background:light-dark(#6b1f1f,#360e0e)}.pick.solo{background:light-dark(#8a6a1f,#45340d)}.pick.eights{background:light-dark(#2747a6,#142658)}.pick.president{background:light-dark(#5a1f4a,#30102a)}.pick.idiot{background:light-dark(#b52c1a,#5e150c)}
 .pick h2{font-size:30px;line-height:1;margin:4px 0 0;text-shadow:0 2px 8px #0009}.pick p{margin:0 0 5px;font-weight:600;font-size:15px;line-height:1.3;text-shadow:0 1px 5px #000c}.pick>div:last-child{display:flex;gap:8px}.pick .btn{margin:0;padding:0 14px;background:#fff;color:#10291b}.pick .quiet{background:#0007!important;color:#fff}
 .fan{display:flex;font-size:14px;margin:0 0 4px 5px}.fan .card{margin-right:-1.3em;transform-origin:50% 120%}.fan .card:nth-child(1){transform:rotate(-12deg)}.fan .card:nth-child(2){transform:rotate(-4deg)}.fan .card:nth-child(3){transform:rotate(4deg)}.fan .card:nth-child(4){transform:rotate(12deg)}
 body[data-game=hearts]{--rough:light-dark(#a31645,#4f0a22);--ray:light-dark(#b8245a,#64122f)}
 body[data-game=spades]{--rough:light-dark(#22303f,#121b25);--ray:light-dark(#2f4155,#1c2936)}
 body[data-game=fish]{--rough:light-dark(#0c5f82,#08364a);--ray:light-dark(#0f7199,#0c4660)}
 body[data-game=cheat]{--rough:light-dark(#4b2c8f,#24134a);--ray:light-dark(#5a39a3,#301c5e)}
+body[data-game=rummy]{--rough:light-dark(#a8480c,#5c2807);--ray:light-dark(#bd5a1a,#6f3510)}
+body[data-game=black]{--rough:light-dark(#0f4a3a,#07281f);--ray:light-dark(#165a48,#0d3529)}
+body[data-game=maid]{--rough:light-dark(#6d3580,#3c1c48);--ray:light-dark(#7d4391,#4a2658)}
+body[data-game=war]{--rough:light-dark(#6b1f1f,#360e0e);--ray:light-dark(#7d2a2a,#451616)}
+body[data-game=solo]{--rough:light-dark(#755813,#45340d);--ray:light-dark(#84661d,#523f14)}
 body[data-game=eights]{--rough:light-dark(#2747a6,#142658);--ray:light-dark(#3458bf,#1c3370)}
 body[data-game=president]{--rough:light-dark(#5a1f4a,#30102a);--col:light-dark(#74305f,#431a3a)}
 body[data-game=idiot]{--rough:light-dark(#b52c1a,#5e150c);--ray:light-dark(#c93a25,#701c11)}
@@ -88,6 +93,7 @@ body[data-game=pyramid]{--rough:light-dark(#0c6b74,#07353f);--sun:light-dark(#ff
 [data-fam=idiot] #piles{gap:30px}[data-fam=idiot] #piles .card{font-size:15px}[data-fam=idiot] #green{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:0 10px;padding-block:10px}[data-fam=idiot] #green>:is(#msg,#piles,#dir){flex:0 0 100%}[data-fam=idiot] #msg{margin-bottom:6px}[data-fam=idiot] #piles div{font-size:14px;gap:3px}[data-fam=idiot] #tip{margin:0}[data-fam=idiot] #dir{margin:2px 0 4px}
 @media(min-width:680px){[data-fam=idiot].classic #mine .seat{display:grid;grid-template-columns:auto 1fr;gap:4px 26px;align-items:center}[data-fam=idiot] #mine .name{grid-column:1/-1;margin:0}[data-fam=idiot] #mine .tbl{grid-area:3/1;flex-wrap:nowrap}.cap{margin:0}.cap.c1{display:block!important;grid-area:2/1}.cap.c2{grid-area:2/2}.hnd{grid-area:3/2}.tn{display:none}[data-fam=idiot] #mine .seat>.btn{margin:0;justify-self:center}}
 [data-fam=idiot] #mine .grid{font-size:17px}[data-fam=idiot] #mine{width:min(100%,640px)}[data-fam=idiot] #mine .seat{background:#0006;padding:8px 10px 12px}
+.melds{flex-basis:100%;display:flex!important;flex-wrap:wrap;justify-content:center;gap:8px 14px!important}.heap.mini{justify-content:center;gap:2px}.heap.mini .card{font-size:11px!important;width:2.3em;height:3.4em;margin-left:0!important}.heap.mini b{font-size:1.65em}.heap.mini i{font-size:1.25em}.say{font-weight:600;font-size:15px;align-self:center}.backs{display:flex;flex-wrap:wrap;justify-content:center;gap:8px}[data-game=rummy] #piles{flex-wrap:wrap;gap:8px 24px}.soloTop{display:grid!important;grid-template-columns:repeat(2,auto) 8px repeat(4,auto);gap:6px!important}.soloTop .card{font-size:clamp(11px,3.1vw,15px)!important}.card.gap i{opacity:.55}.tab{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;min-height:240px;align-items:start}.tab .card{width:100%;height:auto;aspect-ratio:37/51;font-size:clamp(11px,3.1vw,20px)}.tab>div{display:grid}.tab .card+.card{margin-top:-84%}.tab .card.one span{position:absolute;inset:.15em .3em auto;display:flex;justify-content:space-between;align-items:center}.tab .card.one b{font-size:1.75em;line-height:1}.tab .card.one i{font-size:1.45em}.tab .back+.one,.tab .back+.back{margin-top:-112%}.tab .card.tip{z-index:2}[data-game=solo] #mine .seat{display:block;padding:10px 8px}
 .trick{display:flex!important;flex-wrap:wrap;justify-content:center;gap:10px!important}.trick>div{max-width:76px;overflow-wrap:anywhere}.card.hot{box-shadow:0 0 0 4px #d9291c}.bids{display:grid;grid-template-columns:repeat(7,38px);gap:6px 5px}#acts .bids .btn{padding:0}.card.due{outline:4px solid #2fa36b;outline-offset:1px}.row.tons{font-size:11px;gap:5px}.heap.open{gap:6px}.heap.open .card+.card{margin-left:0}.btn:disabled{opacity:.45}td.lead{background:#ffd34d66}
 .btn.suit{font-size:30px;min-width:56px;background:#fff!important;color:#14201a;box-shadow:0 1px 4px #0006}.btn.suit.red{color:#c8201f}
 .btn.jump{background:#d9291c!important;font-size:21px;min-height:50px;animation:hop .5s infinite alternate}@keyframes hop{to{box-shadow:0 0 0 7px #d9291c55}}@media(prefers-reduced-motion:reduce){.btn.jump{animation:none}}.card.hot{box-shadow:0 0 0 5px #d9291c,0 0 0 8px #fff}.seat .heap{justify-content:center}.seat .heap .card+.card{margin-left:-3.05em}[data-fam=idiot]:not(.classic) #others .grid{display:block;width:auto}#others.many .seat{min-width:78px}
@@ -131,6 +137,16 @@ dialog li{margin-bottom:6px}dialog ul{padding-left:20px}
 <div class="fan" id="fan-fish"></div><h2>Go Fish</h2><p>Got any 5s?<br>2 to 12 players</p><div><button class="btn" id="go-fish">Play</button><button class="btn quiet" id="set-fish" aria-label="Set up Go Fish">Set up</button></div></div>
 <div class="pick cheat"><svg viewBox="0 0 600 420" preserveAspectRatio="xMaxYMid slice" aria-hidden="true"><g transform="translate(440 130)"><path d="M-130 -30C-70 -66 -30 -50 0 -34C30 -50 70 -66 130 -30C132 40 90 78 48 66C22 58 14 34 0 34S-22 58 -48 66C-90 78 -132 40 -130 -30Z" fill="#17131f"/><path d="M-130 -30C-70 -66 -30 -50 0 -34V34C-14 34 -22 58 -48 66C-90 78 -132 40 -130 -30Z" fill="#2c2440"/><ellipse cx="-60" cy="8" rx="32" ry="20" fill="#fff"/><ellipse cx="60" cy="8" rx="32" ry="20" fill="#fff"/><circle cx="-48" cy="8" r="12" fill="#17131f"/><circle cx="72" cy="8" r="12" fill="#17131f"/></g></svg>
 <div class="fan" id="fan-cheat"></div><h2>Cheat</h2><p>Lie, and catch liars<br>3 to 12 players</p><div><button class="btn" id="go-cheat">Play</button><button class="btn quiet" id="set-cheat" aria-label="Set up Cheat">Set up</button></div></div>
+<div class="pick rummy"><svg viewBox="0 0 600 420" preserveAspectRatio="xMaxYMid slice" aria-hidden="true"><g font-family="Georgia,serif" font-size="130" font-weight="700" text-anchor="middle" fill="#e0702f"><text x="70" y="130" transform="rotate(-14 70 130)">♦</text><text x="220" y="90" transform="rotate(12 220 90)">♦</text><text x="380" y="150" transform="rotate(-8 380 150)">♦</text><text x="530" y="100" transform="rotate(16 530 100)">♦</text><text x="140" y="280" transform="rotate(8 140 280)">♦</text><text x="310" y="290" transform="rotate(-14 310 290)">♦</text><text x="480" y="290" transform="rotate(8 480 290)">♦</text><text x="60" y="410" transform="rotate(-8 60 410)">♦</text><text x="230" y="420" transform="rotate(12 230 420)">♦</text><text x="400" y="420" transform="rotate(-10 400 420)">♦</text><text x="560" y="410" transform="rotate(10 560 410)">♦</text></g></svg>
+<div class="fan" id="fan-rummy"></div><h2>Rummy</h2><p>Sets and runs<br>2 to 6 players</p><div><button class="btn" id="go-rummy">Play</button><button class="btn quiet" id="set-rummy" aria-label="Set up Rummy">Set up</button></div></div>
+<div class="pick black"><svg viewBox="0 0 600 420" preserveAspectRatio="xMaxYMid slice" aria-hidden="true"><g transform="translate(380 110) scale(1)"><circle r="60" cy="6" fill="#0005"/><circle r="60" fill="#c8201f"/><circle r="52" fill="none" stroke="#fff" stroke-width="15" stroke-dasharray="20 20.8"/><circle r="38" fill="#fff"/><circle r="32" fill="#c8201f"/></g><g transform="translate(500 170) scale(1.1)"><circle r="60" cy="6" fill="#0005"/><circle r="60" fill="#1f5fa8"/><circle r="52" fill="none" stroke="#fff" stroke-width="15" stroke-dasharray="20 20.8"/><circle r="38" fill="#fff"/><circle r="32" fill="#1f5fa8"/></g><g transform="translate(420 270) scale(0.9)"><circle r="60" cy="6" fill="#0005"/><circle r="60" fill="#e0a100"/><circle r="52" fill="none" stroke="#fff" stroke-width="15" stroke-dasharray="20 20.8"/><circle r="38" fill="#fff"/><circle r="32" fill="#e0a100"/></g></svg>
+<div class="fan" id="fan-black"></div><h2>Blackjack</h2><p>Beat the dealer to 21<br>2 to 8 players</p><div><button class="btn" id="go-black">Play</button><button class="btn quiet" id="set-black" aria-label="Set up Blackjack">Set up</button></div></div>
+<div class="pick maid"><svg viewBox="0 0 600 420" preserveAspectRatio="xMaxYMid slice" aria-hidden="true"><g transform="translate(455 130)"><path d="M-92 96C-112 -20 -70 -92 0 -92S112 -20 92 96C60 116 -60 116 -92 96Z" fill="#fff"/><path d="M0 -92C70 -92 112 -20 92 96C76 108 40 114 0 114Z" fill="#e8dcef"/><circle cy="16" r="58" fill="#f3c9a5"/><circle cx="-20" cy="12" r="15" fill="none" stroke="#3b2a4a" stroke-width="5"/><circle cx="20" cy="12" r="15" fill="none" stroke="#3b2a4a" stroke-width="5"/><path d="M-5 12H5" stroke="#3b2a4a" stroke-width="5"/><path d="M-18 44Q0 34 18 44" stroke="#3b2a4a" stroke-width="5" fill="none" stroke-linecap="round"/><path d="M-26 112L0 96L26 112L20 140L0 124L-20 140Z" fill="#d9487d"/></g></svg>
+<div class="fan" id="fan-maid"></div><h2>Old Maid</h2><p>Don't keep the odd queen<br>2 to 12 players</p><div><button class="btn" id="go-maid">Play</button><button class="btn quiet" id="set-maid" aria-label="Set up Old Maid">Set up</button></div></div>
+<div class="pick war"><svg viewBox="0 0 600 420" preserveAspectRatio="xMaxYMid slice" aria-hidden="true"><g transform="translate(440 130)"><g transform="rotate(-40)"><path d="M-8 -130L0 -150L8 -130V60H-8Z" fill="#e8edf0"/><path d="M0 -150L8 -130V60H0Z" fill="#b7c2c9"/><rect x="-34" y="58" width="68" height="13" rx="6" fill="#d8a531"/><rect x="-7" y="70" width="14" height="46" rx="6" fill="#5c3317"/></g><g transform="rotate(40)"><path d="M-8 -130L0 -150L8 -130V60H-8Z" fill="#e8edf0"/><path d="M0 -150L8 -130V60H0Z" fill="#b7c2c9"/><rect x="-34" y="58" width="68" height="13" rx="6" fill="#d8a531"/><rect x="-7" y="70" width="14" height="46" rx="6" fill="#5c3317"/></g></g></svg>
+<div class="fan" id="fan-war"></div><h2>War</h2><p>Highest card takes all<br>2 to 6 players</p><div><button class="btn" id="go-war">Play</button><button class="btn quiet" id="set-war" aria-label="Set up War">Set up</button></div></div>
+<div class="pick solo"><svg viewBox="0 0 600 420" preserveAspectRatio="xMaxYMid slice" aria-hidden="true"><g transform="translate(330 40)"><rect width="78" height="108" rx="9" fill="#0003" x="4" y="6"/><rect width="78" height="108" rx="9" fill="#e9d9b4"/></g><g transform="translate(382 74)"><rect width="78" height="108" rx="9" fill="#0003" x="4" y="6"/><rect width="78" height="108" rx="9" fill="#e9d9b4"/></g><g transform="translate(434 108)"><rect width="78" height="108" rx="9" fill="#0003" x="4" y="6"/><rect width="78" height="108" rx="9" fill="#e9d9b4"/></g><g transform="translate(486 142)"><rect width="78" height="108" rx="9" fill="#0003" x="4" y="6"/><rect width="78" height="108" rx="9" fill="#fff"/></g><g transform="translate(538 176)"><rect width="78" height="108" rx="9" fill="#0003" x="4" y="6"/><rect width="78" height="108" rx="9" fill="#fff"/></g></svg>
+<div class="fan" id="fan-solo"></div><h2>Solitaire</h2><p>Just you and the deck<br>1 player</p><div><button class="btn" id="go-solo">Play</button><button class="btn quiet" id="set-solo" aria-label="Set up Solitaire">Set up</button></div></div>
 </section>
 <main>
 <section id="table" aria-label="Card table">
@@ -144,7 +160,7 @@ dialog li{margin-bottom:6px}dialog ul{padding-left:20px}
 <aside><h2 id="sc">Scorecard</h2><div id="score" class="scroll"></div><p class="note" id="scn">Lowest total wins. A red ring marks the best score on each hole.</p></aside>
 </main>
 <dialog id="setup" aria-labelledby="st"><form id="form"><h2 id="st">New game</h2>
-<label>Game <select id="game"><option value="golf">Six-card golf</option><option value="idiot">Idiot</option><option value="pyramid">Pyramid</option><option value="eights">Crazy Eights</option><option value="president">President</option><option value="hearts">Hearts</option><option value="spades">Spades</option><option value="fish">Go Fish</option><option value="cheat">Cheat</option></select></label>
+<label>Game <select id="game"><option value="golf">Six-card golf</option><option value="idiot">Idiot</option><option value="pyramid">Pyramid</option><option value="eights">Crazy Eights</option><option value="president">President</option><option value="hearts">Hearts</option><option value="spades">Spades</option><option value="fish">Go Fish</option><option value="cheat">Cheat</option><option value="rummy">Rummy</option><option value="black">Blackjack</option><option value="maid">Old Maid</option><option value="war">War</option><option value="solo">Solitaire</option></select></label>
 <label>Play against <select id="mode"><option value="cpu">Computer</option><option value="pass">Friends, one device</option><option value="net">Friends, their own devices</option></select></label>
 <label class="count">Players <select id="n"><option>2</option><option selected>3</option><option>4</option><option>5</option><option>6</option><option>7</option><option>8</option><option>9</option><option>10</option><option>11</option><option>12</option></select></label>
 <label class="cpu">Computer skill <select id="skill"><option value="easy">Weekend golfer</option><option value="hard" selected>Club pro</option></select></label>
@@ -198,6 +214,11 @@ dialog li{margin-bottom:6px}dialog ul{padding-left:20px}
 <div id="h-spades"><p>Two against two. Your partner sits opposite, and you share a score.</p><ul><li><strong>Bid</strong> how many of the 13 tricks you'll win yourself. The two bids on your side are added together.</li><li><strong>Follow suit</strong> if you can. If you can't, play anything, including a spade.</li><li><strong>Spades are trumps.</strong> The highest spade wins the trick. With no spades, the highest card of the suit that was led wins.</li><li><strong>Spades can't be led</strong> until one has been played, unless you have nothing else.</li><li><strong>Make your bid</strong> and you score 10 for each trick you bid, plus 1 for each extra. Fall short and you lose 10 for each trick you bid.</li><li><strong>Extras are called bags.</strong> Every ten bags cost 100 points.</li><li><strong>Nil</strong> means you'll win no tricks at all. It's worth 100 if you manage it, and costs 100 if you don't.</li><li><strong>The first side to reach the target wins.</strong> Falling that far below zero loses.</li></ul></div>
 <div id="h-fish"><p>Collect books, which are all four cards of the same rank.</p><ul><li><strong>Everyone starts</strong> with five cards, or seven with two or three players. The rest are the pond.</li><li><strong>On your turn</strong>, pick a rank you already have and ask one player for it.</li><li><strong>If they have any</strong>, they hand them all over and you go again.</li><li><strong>If not, go fish.</strong> You draw a card. If it's the one you asked for, you go again.</li><li><strong>Out of cards?</strong> You draw five more on your turn while the pond lasts.</li><li><strong>Listen in.</strong> What other people ask for tells you what they're holding.</li><li><strong>Most books wins.</strong></li></ul></div>
 <div id="h-cheat"><p>Get rid of all your cards. You'll probably have to lie.</p><ul><li><strong>All the cards are dealt.</strong> The first player puts down aces, the next 2s, then 3s, and so on up to kings and round again.</li><li><strong>On your turn</strong>, put one to four cards face down. The game says they're the rank that's due, whatever they really are.</li><li><strong>Anyone can call Cheat!</strong> You have about six seconds. The cards are turned over.</li><li><strong>If it was a lie</strong>, the liar takes the whole pile. <strong>If it was true</strong>, whoever called it takes the pile.</li><li><strong>You have to play something</strong>, even if you have none of the right rank.</li><li><strong>First to run out wins</strong>, but only if nobody catches the last play.</li></ul></div>
+<div id="h-rummy"><p>Turn your hand into sets and runs, and be the first to get rid of it.</p><ul><li><strong>Take a card:</strong> the top of the draw pile, or the top discard.</li><li><strong>Put down</strong> any <strong>set</strong> of three or four of the same rank, or <strong>run</strong> of three or more in a row in one suit. Aces are low.</li><li><strong>Add on:</strong> you can add cards to anything already on the table, whoever put it there.</li><li><strong>Discard one card</strong> to end your turn. You can't discard the one you just took from the discards.</li><li><strong>First out wins the hand</strong> and scores the cards everyone else is still holding: aces 1, picture cards 10, others their number.</li><li><strong>First to the target score wins.</strong></li></ul></div>
+<div id="h-black"><p>Get closer to 21 than the dealer, without going over. The chips are only for keeping score.</p><ul><li><strong>Card values:</strong> picture cards are 10. Aces are 1 or 11, whichever is better.</li><li><strong>Bet</strong>, then get two cards. You can see one of the dealer's.</li><li><strong>Hit</strong> to take a card, or <strong>stand</strong> to stop. Go over 21 and you're bust.</li><li><strong>Double</strong> your bet on your first two cards to take exactly one more.</li><li><strong>The dealer</strong> keeps drawing until reaching 17 or more.</li><li><strong>Blackjack</strong> is an ace and a ten-card straight away. It pays one and a half times your bet.</li><li><strong>Most chips after ten hands wins.</strong></li></ul></div>
+<div id="h-maid"><p>Get rid of all your cards in pairs, and don't get stuck with the odd queen.</p><ul><li><strong>One queen is taken out</strong>, and the rest of the cards are dealt. Everyone throws out their pairs.</li><li><strong>On your turn</strong>, take a card from the next player without seeing it. If it makes a pair, the pair is thrown out.</li><li><strong>Out of cards?</strong> You're safe.</li><li><strong>Whoever is left with the last queen</strong> is the Old Maid.</li></ul></div>
+<div id="h-war"><p>All luck, no mercy. The cards are dealt out evenly, face down.</p><ul><li><strong>Everyone turns over</strong> their top card. The highest takes them all. Aces are high.</li><li><strong>A tie means war.</strong> Tied players put one card face down and turn over another. The highest takes everything.</li><li><strong>Collect every card</strong> to win. After 60 battles, whoever has the most wins.</li><li>If nobody taps, the cards turn over by themselves after a few seconds.</li></ul></div>
+<div id="h-solo"><p>Move all the cards to the four piles at the top, one for each suit, from ace up to king.</p><ul><li><strong>Tap a card to move it.</strong> The game puts it in the best place it can go.</li><li><strong>In the columns</strong>, build down in alternating red and black: a black 7 goes on a red 8. Everything on top moves with it.</li><li><strong>Only a king</strong> can go in an empty column.</li><li><strong>Tap the draw pile</strong> to turn over a card. When it runs out, tap again to go round.</li><li><strong>Undo</strong> takes back as many moves as you like.</li><li>Not every deal can be won, so don't take it personally.</li></ul></div>
 <button class="btn" data-close>Back to the game</button></dialog>
 <script>
 // ---- Rules engine and computer player (no page access) ----
@@ -308,9 +329,9 @@ function idNeed(G){for(let i=G.pile.length-1;i>=0;i--)if(!SPEC(G.pile[i].r))retu
 const idBeats=(G,r)=>{const need=idNeed(G);return SPEC(r)||!need||HI(r)>=HI(need)};
 // How many cards in a row at the top of the pile share a rank.
 function idRun(G){let n=0;const t=idTop(G);if(t)for(let i=G.pile.length-1;i>=0&&G.pile[i].r===t.r;i--)n++;return{r:t?t.r:0,n}}
-const minDeckI=(g,n)=>g==='eights'?(n>6?2:1):g==='president'||g==='cheat'?(n>7?2:1):g==='fish'?(n>6?2:1):g==='hearts'||g==='spades'?1:idDecks(n,g==='pyramid');
+const ONE=['hearts','spades','rummy','black','war','solo'],minDeckI=(g,n)=>g==='eights'?(n>6?2:1):g==='president'||g==='cheat'?(n>7?2:1):g==='fish'?(n>6?2:1):ONE.includes(g)?1:g==='maid'?(n>8?2:1):idDecks(n,g==='pyramid');
 function idNew(o){
-  o={...o,decks:Math.max(o.decks||1,minDeckI(o.classic?'pyramid':o.game,o.n))};if(o.game==='hearts'||o.game==='spades')o.decks=1;
+  o={...o,decks:Math.max(o.decks||1,minDeckI(o.classic?'pyramid':o.game,o.n))};if(ONE.includes(o.game))o.decks=1;
   const cpu=['You','Duke','Dot','Moxie','Rook','Pip','Queenie','Lucky','Jinx','Tilly','Gus','Bo'];
   return idDeal({game:'idiot',o,round:0,players:Array.from({length:o.n},(_,i)=>({name:o.mode==='cpu'||i>=(o.humans??99)?cpu[i]:(o.names[i]||'Player '+(i+1)),cpu:o.mode==='cpu'&&i>0||i>=(o.humans??99),wins:0,idiot:0}))})}
 function idDeal(G){
@@ -663,6 +684,154 @@ const CHEAT={
 Object.assign(HANDS,{hearts:HEARTS,spades:SPADES,fish:FISH,cheat:CHEAT});
 </script>
 <script>
+// ---- Rummy, Blackjack, Old Maid, War and Solitaire: rules and computer players (no page access) ----
+const nextWith=(G,k)=>{const n=G.players.length;for(let i=1;i<n;i++){const s=(k+i)%n;if(G.players[s].hand.length)return s}return-1};
+
+// Rummy: draw one, put down sets or runs, discard one. First out scores what everyone else is holding.
+const pip=c=>c.r>9?10:c.r;
+const isMeld=cs=>{
+  if(cs.length<3)return false;if(cs.every(c=>c.r===cs[0].r))return cs.length<5&&new Set(cs.map(c=>c.s)).size===cs.length;
+  const r=cs.map(c=>c.r).sort((a,b)=>a-b);return cs.every(c=>c.s===cs[0].s)&&r.every((x,i)=>!i||x===r[i-1]+1)};
+const findMelds=h=>{const out=[];for(const r of new Set(h.map(c=>c.r))){const g=h.filter(c=>c.r===r);if(g.length>2)out.push(g)}
+  for(let s=0;s<4;s++){const g=h.filter(c=>c.s===s).sort((a,b)=>a.r-b.r);let run=[];for(const c of g.concat({r:99})){if(run.length&&c.r===run[run.length-1].r+1)run.push(c);else{if(run.length>2)out.push(run);run=[c]}}}
+  return out.sort((a,b)=>b.reduce((t,c)=>t+pip(c),0)-a.reduce((t,c)=>t+pip(c),0))};
+const RUMMY={
+  single:1,multi:13,match:1,
+  deal(G){
+    const fresh=!G.round||G.final,n=G.players.length;freshRound(G);const d=handDeck({o:{decks:1}}),k=n===2?10:n<5?7:6;
+    for(const p of G.players)Object.assign(p,{hand:d.splice(0,k),total:fresh?0:p.total,gain:0});return Object.assign(G,{final:false,pile:[d.pop()],stock:d,melds:[],drew:false,taken:null})},
+  can:(G,k)=>G.phase==='play'&&k===G.turn,opts:()=>[],
+  spot:(G,c)=>G.melds.findIndex(m=>isMeld([...m,c])),
+  end(G,w){const v=p=>p.hand.reduce((t,c)=>t+pip(c),0),sum=G.players.reduce((t,p,i)=>t+(i===w?0:v(p)),0),me=G.players[w];me.gain=sum;me.total+=sum;
+    G.final=me.total>=(G.o.target||100);placeBy(G,i=>G.players[i].total);if(G.final){me.wins++;const lo=Math.min(...G.players.map(p=>p.total));G.players.forEach(p=>{if(p.total===lo)p.idiot++})}return G},
+  play(G,k,m){
+    const p=G.players[k];if(!RUMMY.can(G,k))return false;const out=ev=>{if(!p.hand.length){ev.out=1;RUMMY.end(G,k)}return step(G,ev)};
+    if(m.k==='stock'||m.k==='take'){
+      if(G.drew||m.k==='take'&&!G.pile.length)return false;let c;
+      if(m.k==='take'){c=G.pile.pop();G.taken=c}
+      else{if(!G.stock.length){if(G.pile.length<2)return false;G.stock=shuffle(G.pile.splice(0,G.pile.length-1))}c=G.stock.pop();G.taken=null}
+      p.hand.push(c);G.drew=true;return step(G,m.k==='take'?{k,t:'take',r:c.r,s:c.s,n:1}:{k,t:'draw',n:1})}
+    if(!G.drew)return false;
+    if(m.k==='meld'){if(!Array.isArray(m.c)||m.c.length<3||m.c.length>13)return false;const c=takeAll(p,m.c);if(!c)return false;if(!isMeld(c)){p.hand.push(...c);return false}
+      c.sort((a,b)=>a.r-b.r||a.s-b.s);G.melds.push(c);return out({k,t:'meld',n:c.length})}
+    if(m.k==='lay'){const c=p.hand.find(c=>c.r===m.r&&c.s===m.s),i=c?RUMMY.spot(G,c):-1;if(i<0)return false;takeCard(p,m.r,m.s);G.melds[i].push(c);G.melds[i].sort((a,b)=>a.r-b.r||a.s-b.s);return out({k,t:'lay',r:c.r,s:c.s,n:1})}
+    if(m.k==='card'){if(G.taken&&G.taken.r===m.r&&G.taken.s===m.s&&p.hand.length>1)return false;const c=takeCard(p,m.r,m.s);if(!c)return false;G.pile.push(c);const ev={k,t:'toss',r:c.r,s:c.s,n:1};G.drew=false;G.taken=null;
+      if(!p.hand.length)return out(ev);G.turn=(k+1)%G.players.length;step(G,ev);
+      if(G.turns>250*G.players.length){const v=G.players.map(q=>q.hand.reduce((t,c)=>t+pip(c),0));RUMMY.end(G,v.indexOf(Math.min(...v)));ev.stuck=2}return true}
+    return false},
+  think(G,k,skill){
+    const p=G.players[k],h=p.hand,top=idTop(G);
+    if(!G.drew){const use=top&&(findMelds([...h,top]).some(m=>m.includes(top))||RUMMY.spot(G,top)>=0);return{k:use&&(skill!=='easy'||Math.random()<.6)||!G.stock.length&&G.pile.length<2?'take':'stock'}}
+    const ms=findMelds(h);if(ms.length)return{k:'meld',c:ms[0].map(c=>[c.r,c.s])};
+    const l=h.find(c=>RUMMY.spot(G,c)>=0);if(l)return{k:'lay',r:l.r,s:l.s};
+    const near=c=>h.reduce((t,x)=>t+(x!==c&&(x.r===c.r||x.s===c.s&&Math.abs(x.r-c.r)<3)?(x.r===c.r?1.2:1):0),0),o=h.filter(c=>!(G.taken&&c.r===G.taken.r&&c.s===G.taken.s)||h.length===1);
+    const c=skill==='easy'&&Math.random()<.5?anyOf(o):o.slice().sort((a,b)=>(pip(b)-near(b)*6)-(pip(a)-near(a)*6))[0];return{k:'card',r:c.r,s:c.s}},
+  auto:G=>cpuTurn(G,RUMMY),
+  pub:G=>({m:G.melds.map(m=>m.map(c=>[c.r,c.s])),d:+G.drew,t:G.taken?[G.taken.r,G.taken.s]:0,o:G.players.map(p=>p.total),g:G.players.map(p=>p.gain),z:+!!G.final}),
+  load(G,x,V){if(!Array.isArray(x.m)||x.m.length>17)throw 0;Object.assign(G,{melds:x.m.map(V.cards),drew:!!x.d,taken:x.t?V.cards([x.t])[0]:null,final:!!x.z});V.each(x.o,0,99999,'total');V.each(x.g,0,999,'gain')}};
+
+// Blackjack against a dealer the page plays. The chips are only for keeping score. Ten hands make a game.
+const BJ=cs=>{let t=0,a=0;for(const c of cs){t+=pip(c);if(c.r===1)a++}return a&&t<12?{t:t+10,soft:1}:{t,soft:0}},natural=cs=>cs.length===2&&BJ(cs).t===21;
+const BLACK={
+  open:1,match:1,
+  deal(G){
+    const fresh=!G.round||G.final;freshRound(G);if(fresh)G.hands=0;G.players.forEach(p=>Object.assign(p,{chips:fresh?100:p.chips,bet:0,st:'',gain:0}));
+    G.players.forEach(p=>{if(p.chips<5){p.bet=-1;p.st='out'}});Object.assign(G,{final:false,stock:handDeck({o:{decks:4}}),dealer:[],show:false,phase:'bet',turn:Math.max(0,G.players.findIndex(p=>!p.bet))});return G},
+  can:(G,k)=>G.phase==='bet'?G.players[k].bet===0:G.phase==='play'&&k===G.turn,
+  free:(G,k,m)=>G.phase==='bet'&&m.k==='bet'&&!G.players[k].bet,opts:()=>[],
+  move(G){const w=G.players.findIndex(p=>p.bet>0&&!p.st);if(w>=0){G.phase='play';G.turn=w}else{G.phase='sweep';G.show=true}},
+  play(G,k,m){
+    const p=G.players[k];
+    if(m.k==='bet'){if(!p||!BLACK.can(G,k)||G.phase!=='bet'||![5,10,25,50].includes(m.n)||m.n>p.chips)return false;p.bet=m.n;const w=G.players.findIndex(q=>!q.bet);if(w>=0){G.turn=w;return step(G,{k,t:'bet',n:m.n})}
+      for(const q of G.players)if(q.bet>0){q.hand=G.stock.splice(0,2);if(natural(q.hand))q.st='bj'}G.dealer=G.stock.splice(0,2);BLACK.move(G);if(natural(G.dealer)){G.phase='sweep';G.show=true}return step(G,{k,t:'dealt'})}
+    if(['hit','stand','double'].includes(m.k)){
+      if(G.phase!=='play'||k!==G.turn)return false;if(m.k==='double'&&(p.hand.length!==2||p.chips<p.bet*2))return false;const ev={k,t:m.k,n:1};
+      if(m.k==='stand')p.st='stand';else{const c=G.stock.pop();p.hand.push(c);ev.r=c.r;ev.s=c.s;if(m.k==='double'){p.bet*=2;p.st='stand'}const t=BJ(p.hand).t;if(t>21){p.st='bust';ev.bad=1}else if(t===21)p.st='stand'}
+      BLACK.move(G);return step(G,ev)}
+    if(m.k==='sweep'&&G.phase==='sweep'){
+      const d=BJ(G.dealer).t;if(d<17&&G.players.some(q=>q.st==='stand')){G.dealer.push(G.stock.pop());return step(G,{k:G.turn,t:'dealer'})}
+      for(const q of G.players)if(q.bet>0){const t=BJ(q.hand).t,db=natural(G.dealer);q.gain=q.st==='bust'?-q.bet:q.st==='bj'?(db?0:Math.floor(q.bet*1.5)):db||d<22&&d>t?-q.bet:d>21||t>d?q.bet:0;q.chips+=q.gain}
+      G.hands++;G.final=G.hands>=10||G.players.every(q=>q.chips<5);placeBy(G,i=>G.players[i].chips);if(G.final){const c=G.players.map(q=>q.chips),hi=Math.max(...c),lo=Math.min(...c);G.players.forEach(q=>{if(q.chips===hi)q.wins++;else if(q.chips===lo)q.idiot++})}
+      return step(G,{k:G.turn,t:'settle'})}
+    return false},
+  think(G,k,skill){
+    const p=G.players[k];if(G.phase==='bet'){const o=[5,10,25,50].filter(b=>b<=p.chips);return{k:'bet',n:skill==='easy'?anyOf(o):o[Math.min(o.length-1,G.hands>6&&p.chips<Math.max(...G.players.map(q=>q.chips))?3:p.chips>=100?2:1)]}}
+    const {t,soft}=BJ(p.hand),up=G.dealer[0].r===1?11:pip(G.dealer[0]);if(skill==='easy')return{k:t<15||t<17&&Math.random()<.3?'hit':'stand'};
+    if(p.hand.length===2&&p.chips>=p.bet*2&&!soft&&(t===11||t===10&&up<10))return{k:'double'};
+    return{k:soft?(t<18?'hit':'stand'):t<12||t<17&&up>6||t===12&&up<4?'hit':'stand'}},
+  auto:G=>G.phase==='sweep'?{k:-1,m:{k:'sweep'},ms:1100}:cpuTurn(G,BLACK),
+  pub:G=>({h:G.players.map(p=>p.hand.map(c=>[c.r,c.s])),d:(G.show?G.dealer:G.dealer.slice(0,1)).map(c=>[c.r,c.s]),w:+G.show,c:G.players.map(p=>p.chips),b:G.players.map(p=>p.bet),s:G.players.map(p=>p.st),g:G.players.map(p=>p.gain),n:G.hands,z:+!!G.final}),
+  load(G,x,V){G.players.forEach((p,i)=>{p.hand=V.cards(x.h[i]);p.st=['bj','bust','stand','out'].includes(x.s[i])?x.s[i]:''});Object.assign(G,{dealer:V.cards(x.d),show:!!x.w,hands:V.int(x.n,0,99),final:!!x.z});V.each(x.c,0,1e6,'chips');V.each(x.b,-1,1e4,'bet');V.each(x.g,-1e4,1e4,'gain')}};
+
+// Old Maid: one queen is missing. Take a card from the next player, throw out pairs, and don't get left with the odd queen.
+const MAID={
+  deal(G){freshRound(G);const n=G.players.length,d=handDeck(G);d.splice(d.findIndex(c=>c.r===12&&c.s===2),1);d.forEach((c,i)=>G.players[(G.turn+i)%n].hand.push(c));
+    G.players.forEach((_,i)=>MAID.pairs(G,i));G.players.forEach((p,i)=>{if(!p.hand.length)MAID.out(G,i)});if(!G.players[G.turn].hand.length)G.turn=nextWith(G,G.turn);return G},
+  pairs(G,k){const p=G.players[k];let r=0;for(const x of new Set(p.hand.map(c=>c.r)))while(p.hand.filter(c=>c.r===x).length>1){let n=0;p.hand=p.hand.filter(c=>!(c.r===x&&n<2&&++n));G.gone+=2;r=x}shuffle(p.hand);return r},
+  out(G,k){if(!G.players[k].place){G.order.push(k);G.players[k].place=G.order.length}},
+  can:(G,k)=>G.phase==='play'&&k===G.turn,opts:()=>[],from:G=>nextWith(G,G.turn),
+  play(G,k,m){
+    const to=MAID.from(G),p=G.players[k];if(m.k!=='pull'||!MAID.can(G,k)||to<0||!Number.isInteger(m.n)||m.n<0||m.n>=G.players[to].hand.length)return false;
+    const q=G.players[to],[c]=q.hand.splice(m.n,1);p.hand.push(c);const r=MAID.pairs(G,k),ev={k,t:'pull',to,n:1};if(r)ev.u=r;
+    if(!q.hand.length)MAID.out(G,to);if(!p.hand.length)MAID.out(G,k);
+    if(G.players.filter(x=>x.hand.length).length<2){idEnd(G);return step(G,ev)}
+    G.turn=nextWith(G,k);return logTurn(G,ev)},
+  think:G=>({k:'pull',n:Math.floor(Math.random()*G.players[MAID.from(G)].hand.length)}),
+  auto:G=>cpuTurn(G,MAID),pub:()=>({}),load(){}};
+
+// War: everyone turns over a card, highest takes them all, and ties fight it out. Most cards after 60 battles wins if nobody has them all.
+const WAR={
+  trick:1,blind:1,
+  deal(G){freshRound(G);const n=G.players.length;handDeck({o:{decks:1}}).forEach((c,i)=>G.players[i%n].hand.push(c));return Object.assign(G,{trick:[],pot:[],fight:G.players.map((_,i)=>i),war:false})},
+  can:G=>G.phase==='play',free:(G,k,m)=>G.phase==='play'&&m.k==='turn'&&m.q===G.turns,opts:()=>[],
+  play(G,k,m){
+    if(m.k==='turn'){
+      if(G.phase!=='play'||k>=0&&m.q!==G.turns)return false;G.trick=[];
+      for(const i of G.fight){const h=G.players[i].hand;if(G.war&&h.length>1)G.pot.push(h.shift());if(h.length){const c=h.shift();G.trick.push({k:i,r:c.r,s:c.s})}}
+      if(!G.trick.length){const w=anyOf(G.fight);G.players[w].hand.push(...G.pot.splice(0));return WAR.next(G,{k:w,t:'won',n:0})}
+      G.phase='sweep';return step(G,{k:k<0?G.trick[0].k:k,t:G.war?'war':'turn',n:G.trick.length})}
+    if(m.k==='sweep'&&G.phase==='sweep'){
+      const hi=Math.max(...G.trick.map(c=>TR(c.r))),top=G.trick.filter(c=>TR(c.r)===hi);G.pot.push(...G.trick.map(c=>({r:c.r,s:c.s})));G.trick=[];
+      if(top.length>1){G.fight=top.map(c=>c.k);G.war=true;G.phase='play';return step(G,{k:top[0].k,t:'tie',r:top[0].r,n:top.length})}
+      const w=top[0].k,n=G.pot.length;G.players[w].hand.push(...shuffle(G.pot.splice(0)));return WAR.next(G,{k:w,t:'won',n})}
+    return false},
+  next(G,ev){G.war=false;G.phase='play';G.fight=G.players.map((_,i)=>i).filter(i=>G.players[i].hand.length);G.passes++;step(G,ev);
+    if(G.fight.length<2||G.passes>=60){placeBy(G,i=>G.players[i].hand.length);G.players.forEach(p=>{if(p.place===1)p.wins++});G.players[G.order[G.order.length-1]].idiot++}return true},
+  think:G=>({k:'turn',q:G.turns}),
+  auto:G=>G.phase==='sweep'?{k:-1,m:{k:'sweep'},ms:1100}:{k:-1,m:{k:'turn'},ms:G.players.some((p,i)=>!p.cpu&&G.fight.includes(i))?5000:700},
+  pub:G=>({t:G.trick.map(c=>[c.k,c.r,c.s]),p:G.pot.length,f:G.fight,w:+G.war}),
+  load(G,x,V){Object.assign(G,{trick:V.trick(x.t),pot:Array(V.int(x.p,0,52)).fill(0),fight:V.seats(x.f),war:!!x.w})}};
+
+// Solitaire (Klondike, one card at a time), for one player.
+const SOLO={
+  alone:1,
+  deal(G){freshRound(G);const d=handDeck({o:{decks:1}});G.tab=[...Array(7)].map((_,i)=>d.splice(0,i+1).map((c,j)=>({...c,up:j===i})));return Object.assign(G,{stock:d,pile:[],found:[0,0,0,0],past:[]})},
+  can:(G,k)=>G.phase==='play'&&k===0,opts:()=>[],
+  red:c=>c.s%2,fits:(G,c,t)=>{const x=G.tab[t][G.tab[t].length-1];return x?x.up&&x.r===c.r+1&&SOLO.red(x)!==SOLO.red(c):c.r===13},
+  // Where a tapped card (from the waste, or column f from row i) can go: a foundation first, then another column.
+  goal(G,f,i){
+    const run=f<0?G.pile.slice(-1):G.tab[f].slice(i),c=run[0];if(!c||f>=0&&!c.up)return null;
+    if(run.length===1&&G.found[c.s]===c.r-1)return{to:'f'};
+    const o=[0,1,2,3,4,5,6].filter(t=>t!==f&&SOLO.fits(G,c,t)&&!(c.r===13&&f>=0&&!i));o.sort((a,b)=>!!G.tab[b].length-!!G.tab[a].length);return o.length?{to:o[0]}:null},
+  play(G,k,m){
+    if(k!==0)return false;const save=()=>JSON.stringify([G.tab,G.stock,G.pile,G.found]);
+    if(m.k==='undo'){if(!G.past.length||G.phase!=='play')return false;[G.tab,G.stock,G.pile,G.found]=JSON.parse(G.past.pop());return step(G,null)}
+    if(G.phase!=='play')return false;const was=save();
+    if(m.k==='stock'){if(G.stock.length)G.pile.push(G.stock.pop());else if(G.pile.length)G.stock=G.pile.splice(0).reverse();else return false}
+    else if(m.k==='tap'){const g=SOLO.goal(G,m.f,m.i);if(!g)return false;const run=m.f<0?[G.pile.pop()]:G.tab[m.f].splice(m.i);
+      if(g.to==='f')G.found[run[0].s]++;else G.tab[g.to].push(...run.map(c=>({r:c.r,s:c.s,up:true})));if(m.f>=0&&G.tab[m.f].length)G.tab[m.f][G.tab[m.f].length-1].up=true}
+    else return false;
+    G.past.push(was);if(G.past.length>200)G.past.shift();step(G,null);
+    if(G.found.every(x=>x===13)){G.players[0].wins++;G.players[0].place=1;G.order=[0];G.phase='over'}return true},
+  think(G){
+    // Useful moves only: feed a foundation, uncover a card, or clear a column for a waiting king.
+    const t=[],kings=G.pile.slice(-1).some(c=>c.r===13)||G.tab.some(c=>c.some((x,j)=>j&&x.up&&x.r===13));
+    for(let f=0;f<7;f++){const i=G.tab[f].findIndex(c=>c.up);if(i<0)continue;const last=G.tab[f].length-1,g1=SOLO.goal(G,f,last);if(g1&&g1.to==='f')t.push([9,{k:'tap',f,i:last}]);const g=SOLO.goal(G,f,i);if(g&&g.to!=='f'&&(i>0||kings))t.push([i>0?8:4,{k:'tap',f,i}])}
+    const g=SOLO.goal(G,-1,0);if(g)t.push([g.to==='f'?7:6,{k:'tap',f:-1,i:0}]);t.sort((a,b)=>b[0]-a[0]);return t.length?t[0][1]:{k:'stock'}},
+  auto:()=>null,pub:()=>({}),load(){throw 0}};
+Object.assign(HANDS,{rummy:RUMMY,black:BLACK,maid:MAID,war:WAR,solo:SOLO});
+</script>
+<script>
 {
 const $=i=>document.getElementById(i),esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 const neg=n=>String(n).replace('-','−'),pts=n=>neg(n)+(Math.abs(n)===1?' point':' points');
@@ -815,14 +984,16 @@ function messageI(v){
   const bar=p[z].filter(c=>idBeats(G,c.r));
   return last+(bar.length?`You can't go out on ${P1(bar[0].r)}.`:`Nothing you have beats ${P1(idNeed(G))}.`)+(G.pile.length?' Pick up the pile.':' Pass this turn.')}
 // Small public view of a player: three table slots, and how many cards they hold.
+const coverI=()=>G.o.mode==='pass'&&!HX()?.open&&!HX()?.blind;
 const optsI=v=>HX()?HX().opts(G,v):idOpts(G,v),rankI=r=>kind()==='president'?PV(r):HI(r);
 function seatI(p,k){
-  if(VW()){const on=G.phase!=='over'&&(k===G.turn&&G.phase!=='sweep'&&G.phase!=='give');return `<div class="seat ${on?'on':''}" data-seat="${k}"><div class="name"><span>${esc(nm(k))}${VW().tag?.(k,viewer())||''}${away(k)?' <span class="off">away</span>':''}</span></div><div class="grid"><span class="heap">${p.hand.slice(0,7).map(()=>face({up:false},{tag:'span'})).join('')||face(null,{tag:'span'})}</span></div><div class="hold">${VW().note(p,k)}</div></div>`}
+  if(VW()){const on=G.phase!=='over'&&(k===G.turn&&G.phase!=='sweep'&&G.phase!=='give'&&G.phase!=='bet'&&!HX().blind);return `<div class="seat ${on?'on':''}" data-seat="${k}"><div class="name"><span>${esc(nm(k))}${VW().tag?.(k,viewer())||''}${away(k)?' <span class="off">away</span>':''}</span></div><div class="grid"><span class="heap">${VW().cards?VW().cards(p):p.hand.slice(0,7).map(()=>face({up:false},{tag:'span'})).join('')||face(null,{tag:'span'})}</span></div><div class="hold">${VW().note(p,k)}</div></div>`}
   const s=G.o.classic?[0,1,2].map(i=>face(p.up[i]||(p.down[i]?{up:false}:null),{tag:'span',extra:p.up[i]&&p.down[i]?'over':''})).join(''):`<span class="heap">${p.hand.slice(0,7).map(()=>face({up:false},{tag:'span'})).join('')||face(null,{tag:'span'})}</span>`,over=G.phase==='over',bad=over&&k===G.order[G.order.length-1];
   const note=bad?lastName():p.place?(kind()==='eights'&&p.place>1?p.hand.length+' left':placeName(p.place)):(G.out||[]).includes(k)?'Passed':G.phase==='swap'?(p.ready?'Ready':'Choosing'):p.hand.length?(G.o.classic?p.hand.length+' in hand':p.hand.length+(p.hand.length>1?' cards':' card')):'Hand empty';
   return `<div class="seat ${!over&&k===G.turn&&G.phase==='play'?'on':''} ${p.place&&!bad?'gone':''}" data-seat="${k}"><div class="name"><span>${esc(nm(k))}${away(k)?' <span class="off">away</span>':''}</span></div><div class="grid">${s}</div><div class="hold ${bad?'bad':''}">${note}</div></div>`}
 function mineI(p,v,act){
-  const over=G.phase==='over',hide=G.o.mode==='pass'&&!over&&UI.open!==UI.key,z=idZone(p),opts=act&&G.phase==='play'?optsI(v):[],J=hide?null:jumpI(),T=tip&&act?tip:null;
+  if(VW()?.mine)return VW().mine();
+  const over=G.phase==='over',hide=coverI()&&!over&&UI.open!==UI.key,z=idZone(p),opts=act&&G.phase==='play'?optsI(v):[],J=hide?null:jumpI(),T=tip&&act?tip:null;
   const btn=(c,a,can,x='',badge='')=>face(c,{id:'i-'+a,can,extra:x+(T&&T.a===a?' tip':''),say:badge?badge+' of ':''}).replace('</button>',badge?`<em>×${badge}</em></button>`:'</button>');
   let up,hand;
   const suits=cs=>{const m=new Map();for(const c of[...cs].sort((a,b)=>(a.r===8)-(b.r===8)||a.s-b.s||HI(a.r)-HI(b.r))){const t=c.r+'.'+c.s;m.has(t)?m.get(t).n++:m.set(t,{c,n:1})}
@@ -833,7 +1004,7 @@ function mineI(p,v,act){
   else{
     const row=cs=>{const m=new Map();for(const c of[...cs].sort((a,b)=>rankI(a.r)-rankI(b.r)||a.s-b.s))m.has(c.r)?m.get(c.r).n++:m.set(c.r,{c,n:1});return[...m.values()].map(({c,n})=>{const o=opts.find(x=>x.r===c.r);return btn(c,'r'+c.r,!!o||!!J&&J.r===c.r,(act&&!o&&!over?'dim ':'')+(J&&J.r===c.r?'hot ':'')+(UI.sel===c.r?'sel':''),n>1?n:'')}).join('')};
     up=!G.o.classic?'':z==='up'&&(act||J)?row(p.up):[0,1,2].map(i=>p.up[i]?face(p.up[i],{tag:'span',extra:p.down[i]?'over':''}):p.down[i]?btn({up:false},'d'+i,act&&z==='down'):z?face(null,{tag:'span'}):'').join('');
-    hand=hide?'':kind()==='eights'?suits(p.hand):HX()?.single?singles(p.hand,act,btn):row(p.hand)}
+    hand=hide||HX()?.blind?'':VW()?.plain?[...p.hand].sort((a,b)=>HX().open?0:TR(a.r)-TR(b.r)).map(c=>face(c,{tag:'span'})).join(''):kind()==='eights'?suits(p.hand):HX()?.single?singles(p.hand,act,btn):row(p.hand)}
   const note=VW()?VW().note(p,v):over?(p.place===G.players.length?lastName():placeName(p.place)):p.place?(kind()==='president'?placeName(p.place):`Out ${NTH(p.place)}`):G.phase==='swap'?(p.ready?'Ready':'Face up on the table'):z==='hand'&&G.o.classic?'On the table':G.o.classic||over?'':p.hand.length+(p.hand.length>1?' cards':' card');
   if(VW()&&G.o.mode==='pass'&&(G.phase==='call'||G.phase==='sweep'))return '';
   const tn=/table/.test(note);
@@ -844,11 +1015,12 @@ function dirI(two){
   if(kind()==='eights')return (G.due?`Play a 2 or draw ${G.due}.`:t.r===8?`Match ${SN[G.suit]} ${S[G.suit]}, or play an 8.`:`Match ${SN[G.suit]} ${S[G.suit]} or ${P1(t.r)}, or play an 8.`)+way;
   return !G.pile.length?'Lead anything: one card, or several of the same.':G.need>1?`Play ${['','','two','three','four','five','six','seven','eight'][G.need]||G.need} of a kind, higher than ${P2(t.r)}.`:`Play higher than ${P1(t.r)}. 2s are highest.`}
 function renderI(){
-  const v=viewer(),p=G.players[v],n=G.players.length,over=G.phase==='over',key=`${G.round}.${G.phase}.${G.phase==='give'?'v'+v:G.turn}.${G.cn||''}`,foc=document.activeElement?.id;
+  const v=viewer(),p=G.players[v],n=G.players.length,over=G.phase==='over',key=`${G.round}.${G.phase}.${G.phase==='give'||G.phase==='bet'?'v'+v:G.turn}.${G.cn||''}`,foc=document.activeElement?.id;
   if(UI.round!==G.round+'.'+v||G.phase!=='swap'){UI.round=G.round+'.'+v;UI.perm=[0,1,2,3,4,5];UI.pickd=-1}
   if(UI.key!==key){UI.key=key;UI.sel=0;UI.wild='';UI.picks=new Set()}
+  if(HX()?.multi&&UI.pk!==G.turns){UI.pk=G.turns;UI.picks=new Set()}
   const kd=kind();
-  const act=humanI(),hide=G.o.mode==='pass'&&!over&&UI.open!==key,opts=act&&!hide&&G.phase==='play'?optsI(v):[];
+  const act=humanI(),hide=coverI()&&!over&&UI.open!==key,opts=act&&!hide&&G.phase==='play'?optsI(v):[];
   if(!opts.some(o=>o.r===UI.sel))UI.sel=0;
   $('hole').textContent='Round '+G.round;if(UI.wild&&!opts.some(o=>o.r===8))UI.wild='';
   $('others').className=n>4?'many':'';document.body.classList.toggle('classic',!!G.o.classic);
@@ -870,11 +1042,11 @@ function renderI(){
   const J=hide?null:jumpI();if(J)a=`<button class="btn jump" id="i-jump">Jump in with ${some(J.r,J.n)}</button>`;
   if(VW())a=over?'':VW().acts(v,act&&!hide);
   $('acts').innerHTML=a;
-  $('next').hidden=!over||guest();$('next').textContent=HX()?.trick?(G.final?'New game':'Next hand'):'Deal again';$('sub').hidden=over||guest()||!away(G.turn);
+  $('next').hidden=!over||guest();$('next').textContent=typeof G.final==='boolean'?(G.final?'New game':'Next hand'):'Deal again';$('sub').hidden=over||guest()||!away(G.turn)||!!HX()?.blind;
   $('tip').hidden=over||!$('sub').hidden;$('tip').disabled=!act||hide||!!tip;$('tip').textContent='Give me a hint';
   $('sc').textContent='Standings';$('scn').textContent={idiot:'First player out wins the round. The last one holding cards is the Idiot.',pyramid:'First player out wins the round. The last one holding cards loses.',eights:'First player out wins the round. Everyone else is placed by how many cards they have left.',president:'First player out is President and leads the next round. The last one holding cards is the Scum.'}[kd];
   $('score').innerHTML=`<table class="st"><thead><tr><th>Player</th><th>This round</th><th>${kd==='president'?'President':'Wins'}</th><th>${lastName()}</th></tr></thead><tbody>${G.players.map((q,k)=>`<tr><th scope="row">${esc(nm(k))}</th><td>${over&&k===G.order[n-1]?lastName():q.place?placeName(q.place):''}</td><td>${q.wins||''}</td><td>${q.idiot||''}</td></tr>`).join('')}</tbody></table>`;
-  if(VW()){const w=VW();$('scn').textContent=w.foot();$('score').innerHTML=`<table class="st"><thead><tr><th>Player</th>${w.head.map(h=>`<th>${h}</th>`).join('')}</tr></thead><tbody>${G.players.map((q,k)=>`<tr><th scope="row">${esc(nm(k))}</th>${w.row(q,k).map((c,i,a)=>`<td class="${w.best(q,k)&&i===(kd==='fish'||kd==='cheat'?0:a.length-1)?'lead':''}">${c}</td>`).join('')}</tr>`).join('')}</tbody></table>`}
+  if(VW()){const w=VW();$('scn').textContent=w.foot();$('score').innerHTML=`<table class="st"><thead><tr><th>Player</th>${w.head.map(h=>`<th>${h}</th>`).join('')}</tr></thead><tbody>${G.players.map((q,k)=>`<tr><th scope="row">${esc(nm(k))}</th>${w.row(q,k).map((c,i,a)=>`<td class="${w.best(q,k)&&i===(kd==='fish'||kd==='cheat'?0:w.lead??a.length-1)?'lead':''}">${c}</td>`).join('')}</tr>`).join('')}</tbody></table>`}
   if(foc&&$(foc)&&!$(foc).disabled)$(foc).focus({preventScroll:true});
   if(!playing()){solos[kind()]=G;store(kind()+'Game',G)}
   clearTimeout(timer);
@@ -930,7 +1102,7 @@ function tipI(){
   render()}
 function sceneI(){
   const kd=kind(),spots=[[90,150,-14],[290,110,10],[500,170,-8],[710,130,16],[160,370,8],[400,390,-16],[640,360,6],[70,600,12],[300,630,-6],[530,600,12],[750,620,-12]];
-  if(kd==='hearts'||kd==='spades'||kd==='cheat'){$('course').innerHTML=`<g font-family="Georgia,serif" font-size="170" text-anchor="middle" fill="var(--ray)">${spots.map(([x,y,a])=>`<text x="${x}" y="${y}" transform="rotate(${a} ${x} ${y})">${{hearts:'♥',spades:'♠',cheat:'?'}[kd]}</text>`).join('')}</g>`;return}
+  if(['hearts','spades','cheat','rummy','black','maid','war','solo'].includes(kd)){$('course').innerHTML=`<g font-family="Georgia,serif" font-size="170" text-anchor="middle" fill="var(--ray)">${spots.map(([x,y,a])=>`<text x="${x}" y="${y}" transform="rotate(${a} ${x} ${y})">${{hearts:'♥',spades:'♠',cheat:'?',rummy:'♦',black:'21',maid:'Q',war:'×',solo:'♣'}[kd]}</text>`).join('')}</g>`;return}
   if(kd==='fish'){$('course').innerHTML=[60,230,400,570].map((y,i)=>`<path d="M-20 ${y}C120 ${y-40} 240 ${y+40} 400 ${y}S660 ${y-40} 820 ${y}V${y+85}C660 ${y+45} 560 ${y+125} 400 ${y+85}S120 ${y+45} -20 ${y+85}Z" fill="var(--ray)"/>`).join('');return}
   if(kind()==='eights'){$('course').innerHTML=`<g font-family="Barlow Condensed,Arial Narrow,sans-serif" font-weight="700" font-size="190" text-anchor="middle" fill="var(--ray)">${[[90,150,-14],[290,110,10],[500,170,-8],[710,130,16],[160,370,8],[400,390,-16],[640,360,6],[70,600,12],[300,630,-6],[530,600,12],[750,620,-12]].map(([x,y,a])=>`<text x="${x}" y="${y}" transform="rotate(${a} ${x} ${y})">8</text>`).join('')}</g>`;return}
   if(kind()==='president'){$('course').innerHTML=`<path d="M60 150L400 10L740 150Z" fill="var(--col)"/>${[80,200,320,440,560,680].map(x=>`<rect x="${x-24}" y="165" width="72" height="430" fill="var(--col)"/>`).join('')}<rect x="30" y="600" width="740" height="30" fill="var(--col)"/><rect x="0" y="640" width="800" height="80" fill="var(--col)"/>`;return}
@@ -1000,25 +1172,27 @@ function messageV(v){
   const w=VW(),last=evText(G.ev);
   if(G.phase==='over')return w.over();
   if(tip)return tip.text;
-  if(G.phase!=='call'&&G.phase!=='sweep'&&away(G.turn))return `${last}${nm(G.turn)} is away. Waiting for them to come back.`;
+  if(G.phase!=='call'&&G.phase!=='sweep'&&!HX().blind&&away(G.turn))return `${last}${nm(G.turn)} is away. Waiting for them to come back.`;
   if(humanI())return last+(G.o.mode==='pass'?G.players[v].name+': ':'')+w.msg(v);
-  const t=w.wait(v);return last+(t||(G.phase==='sweep'||G.phase==='give'?'':G.players[G.turn].cpu?`${nm(G.turn)} is thinking.`:G.turn===v?'':`Waiting for ${nm(G.turn)}.`))}
+  const t=w.wait(v);return last+(t||(G.phase==='sweep'||G.phase==='give'||G.phase==='bet'||HX().blind?'':G.players[G.turn].cpu?`${nm(G.turn)} is thinking.`:G.turn===v?'':`Waiting for ${nm(G.turn)}.`))}
 const keysOf=cs=>{const n={};return cs.map(c=>{const t=c.r+'.'+c.s;n[t]=(n[t]??-1)+1;return t+'.'+n[t]})};
 // Hands where every card counts by itself: picking several, or playing one.
 function singles(cs,act,btn){
-  const multi=G.phase==='give'||kind()==='cheat',o=act?optsI(viewer()):[],s=[...cs].sort((a,b)=>kind()==='cheat'?TR(a.r)-TR(b.r)||a.s-b.s:a.s-b.s||TR(a.r)-TR(b.r)),ks=keysOf(s);
-  return s.map((c,i)=>{const can=act&&(multi||o.some(x=>x.r===c.r&&x.s===c.s));return btn(c,'c'+ks[i],can,(act&&!can&&G.phase!=='bid'?'dim ':'')+(UI.picks.has(ks[i])?'sel ':'')+(kind()==='cheat'&&act&&G.phase==='play'&&c.r===G.rank?'due':''))}).join('')}
+  const multi=G.phase==='give'||kind()==='cheat'||!!HX().multi&&G.drew,o=act?optsI(viewer()):[],s=[...cs].sort((a,b)=>kind()==='cheat'?TR(a.r)-TR(b.r)||a.s-b.s:a.s-b.s||TR(a.r)-TR(b.r)),ks=keysOf(s);
+  return s.map((c,i)=>{const can=act&&(multi||o.some(x=>x.r===c.r&&x.s===c.s));return btn(c,'c'+ks[i],can,(act&&!can&&G.phase!=='bid'&&!HX().multi?'dim ':'')+(UI.picks.has(ks[i])?'sel ':'')+(kind()==='cheat'&&act&&G.phase==='play'&&c.r===G.rank?'due':''))}).join('')}
 function tapV(a,v){
+  if(tap5(a,v))return;
   const x=a[0],i=+a.slice(1),picked=()=>[...UI.picks].map(t=>t.split('.').slice(0,2).map(Number)),q=G.cn;
   if(a==='give')return goI(v,{k:'give',c:picked()});if(a==='claim')return goI(v,{k:'claim',c:picked()});
   if(a==='call'||a==='let')return goI(v,{k:a,q});
   if(x==='b')return goI(v,{k:'bid',n:i});
   if(x==='q')return goI(v,{k:'ask',to:i,r:UI.sel});
   if(x==='r'){UI.sel=UI.sel===i?0:i;tip=null;return render()}
-  if(x==='c'){const t=a.slice(1);if(G.phase==='give'||kind()==='cheat'){if(UI.picks.has(t))UI.picks.delete(t);else if(UI.picks.size<(kind()==='cheat'?4:3))UI.picks.add(t);tip=null;return render()}
+  if(x==='c'){const t=a.slice(1);if(G.phase==='give'||kind()==='cheat'||HX().multi){if(UI.picks.has(t))UI.picks.delete(t);else if(UI.picks.size<(HX().multi||(kind()==='cheat'?4:3)))UI.picks.add(t);tip=null;return render()}
     const [r,s]=t.split('.').map(Number);return goI(v,{k:'card',r,s})}}
 function hintV(v){
   const m=HX().think(G,v,G.phase==='call'?'human':'hard'),mark=c=>{const left=keysOf(G.players[v].hand);UI.picks=new Set();for(const [r,s] of c){const t=left.find(t=>t.startsWith(r+'.'+s+'.')&&!UI.picks.has(t));if(t)UI.picks.add(t)}};
+  if(hint5(m,mark))return;
   if(m.k==='give'){mark(m.c);tip={text:'Hint: pass these three.'}}
   else if(m.k==='card')tip={a:`c${m.r}.${m.s}.0`,text:`Hint: play the ${cName(m)}.`};
   else if(m.k==='bid')tip={a:'b'+m.n,text:`Hint: bid ${m.n||'nil'}.`};
@@ -1026,6 +1200,82 @@ function hintV(v){
   else if(m.k==='claim'){mark(m.c);tip={text:m.c.every(c=>c[0]===G.rank)?'Hint: tell the truth with these.':'Hint: try to get away with this.'}}
   else if(m.k==='call')tip={a:'call',text:'Hint: with the cards you hold, that can\'t be true. Call it!'};
   else tip={a:'let',text:'Hint: it could be true, so let it go.'}}
+
+// ---- Views for Rummy, Blackjack, Old Maid, War and Solitaire ----
+const youWin=w=>w==='You'?'win':'wins',small=(cs,x='')=>`<span class="heap ${x}">${cs.map(c=>face(c,{tag:'span'})).join('')||face(null,{tag:'span'})}</span>`,pickedCards=()=>[...UI.picks].map(t=>{const [r,s]=t.split('.').map(Number);return{r,s}});
+Object.assign(VIEW,{
+  rummy:{
+    label:()=>'Hand '+G.round,
+    piles:()=>`<div>${face(G.stock.length?{up:false}:null,{tag:'span'})}Draw pile, ${G.stock.length}</div><div>${face(idTop(G)||null,{tag:'span',id:'top'})}Discards</div>${G.melds.length?`<div class="melds">${G.melds.map(m=>small(m,'mini')).join('')}</div>`:''}`,
+    ev(e,w){return e.t==='take'?`${w} took the ${cName(e)}.`:e.t==='draw'?`${w} drew a card.`:e.t==='meld'?`${w} put down ${e.n} cards.`:e.t==='lay'?`${w} added the ${cName(e)}.`:e.t==='toss'?`${w} discarded the ${cName(e)}.`:''},
+    msg:()=>G.drew?'Put down any sets or runs, then discard one card.':'Your turn. Take a card.',wait:()=>'',
+    over(){const k=G.order.find(i=>G.players[i].gain>0)??G.order[0],f=nm(G.players.findIndex(p=>p.gain>0)>=0?G.players.findIndex(p=>p.gain>0):k),g=Math.max(...G.players.map(p=>p.gain));return (G.final?`${nm(G.order[0])} ${youWin(nm(G.order[0]))} the game with ${pointsOf(G.players[G.order[0]].total)}!`:`${f} ${youWin(f)} the hand and ${f==='You'?'score':'scores'} ${g}.`)+next1()},
+    dir:()=>'Three or more alike, or three or more in a row in one suit.',note:p=>plural(p.hand.length,'card')+(p.total?`, ${p.total} pts`:''),
+    acts(v,act){
+      if(!act)return'';const t=idTop(G),hi=a=>tip&&tip.a===a?'tip':'';if(!G.drew)return `<button class="btn ${hi('stock')}" id="i-stock">Draw a card</button>${t?`<button class="btn quiet ${hi('take')}" id="i-take">Take the ${cName(t)}</button>`:''}`;
+      const c=pickedCards(),one=c.length===1&&c[0],kept=one&&G.taken&&G.taken.r===one.r&&G.taken.s===one.s&&G.players[v].hand.length>1;
+      return (isMeld(c)?`<button class="btn ${hi('meld')}" id="i-meld">Put down ${c.length}</button>`:'')+(one&&RUMMY.spot(G,one)>=0?`<button class="btn ${hi('lay')}" id="i-lay">Add to the table</button>`:'')+(one&&!kept?`<button class="btn quiet ${hi('toss')}" id="i-toss">Discard the ${cName(one)}</button>`:'')||(kept?'<span class="say">You just took that one, so discard something else.</span>':`<span class="say">${c.length?'That isn\'t a set or a run yet.':'Tap the cards you want to use.'}</span>`)},
+    head:['Cards','Score'],row:p=>[p.hand.length,p.total],best:p=>p.total>0&&p.total===Math.max(...G.players.map(q=>q.total)),
+    foot:()=>`First out scores the cards everyone else is holding: aces 1, picture cards 10. First to ${G.o.target||100} wins.`},
+  black:{
+    plain:1,label:()=>`Hand ${G.hands+(G.phase==='over'?0:1)}/10`,
+    cards:p=>p.hand.length?small(p.hand,'mini'):`<span class="heap">${face(null,{tag:'span'})}</span>`,
+    piles:()=>`<div><span class="heap open">${G.dealer.length?G.dealer.map(c=>face(c,{tag:'span',id:'top'})).join('')+(G.show?'':face({up:false},{tag:'span'})):face(null,{tag:'span',id:'top'})}</span>Dealer${G.dealer.length?G.show?`, ${BJ(G.dealer).t}`:` shows ${G.dealer[0].r===1?'an ace':pip(G.dealer[0])}`:''}</div>`,
+    ev(e,w){return e.t==='dealt'?'Cards are dealt.':e.t==='hit'||e.t==='double'?`${w} ${e.t==='hit'?'took':'doubled and took'} the ${cName(e)}${e.bad?` and went bust.`:'.'}`:e.t==='stand'?`${w} ${w==='You'?'stand':'stands'}.`:e.t==='dealer'?'The dealer takes a card.':''},
+    msg:v=>G.phase==='bet'?'Place your bet.':`You have ${BJ(G.players[v].hand).soft?'a soft ':''}${BJ(G.players[v].hand).t}. Hit or stand?`,
+    wait:()=>G.phase==='bet'?'Waiting for the other bets.':G.phase==='sweep'?'':'',
+    over(){const d=BJ(G.dealer).t,me=G.players[viewer()],r=me.bet<0?'':me.gain>0?`You win ${me.gain} chips${me.st==='bj'?' with a blackjack!':'.'}`:me.gain<0?`You lose ${-me.gain} chips.`:'You get your bet back.',f=nm(G.order[0]);
+      return `${d>21?'The dealer goes bust.':`The dealer has ${d}.`} ${G.o.mode==='pass'?'':r}${G.final?` ${names(G.order.filter(k=>G.players[k].place===1).map(nm))} ${G.players.filter(p=>p.place===1).length>1||f==='You'?'finish':'finishes'} on top with ${G.players[G.order[0]].chips}!`:''}${next1()}`},
+    dir:()=>'Get closer to 21 than the dealer without going over.',
+    note:p=>p.st==='out'?'Out of chips':G.phase==='bet'?(p.bet>0?`Bet ${p.bet}`:'Betting'):`${p.st==='bj'?'Blackjack':p.st==='bust'?'Bust':BJ(p.hand).t}, bet ${p.bet}`,
+    acts(v,act){const p=G.players[v],hi=a=>tip&&tip.a===a?'tip':'';if(!act)return'';if(G.phase==='bet')return[5,10,25,50].filter(b=>b<=p.chips).map(b=>`<button class="btn ${hi('$'+b)}" id="i-$${b}">Bet ${b}</button>`).join('');
+      return `<button class="btn ${hi('hit')}" id="i-hit">Hit</button><button class="btn ${hi('stand')}" id="i-stand">Stand</button>${p.hand.length===2&&p.chips>=p.bet*2?`<button class="btn quiet ${hi('double')}" id="i-double">Double</button>`:''}`},
+    head:['Last','Chips'],row:p=>[G.phase==='over'?(p.gain>0?'+':'')+neg(p.gain):'',p.chips],best:p=>p.chips===Math.max(...G.players.map(q=>q.chips)),
+    foot:()=>'Everyone starts with 100 chips, just for keeping score. Most chips after ten hands wins.'},
+  maid:{
+    plain:1,lead:0,label:()=>'Round '+G.round,
+    piles(){const to=MAID.from(G),act=humanI()&&!(G.o.mode==='pass'&&UI.open!==UI.key);return to<0?'':`<div><span class="backs">${G.players[to].hand.map((_,i)=>face({up:false},{id:'i-p'+i,can:act,say:`Card ${i+1}, `,extra:tip&&tip.a==='p'+i?'tip':''})).join('')}</span>${nm(to)==='You'?'Your cards':esc(nm(to))+'\'s cards'}</div>`},
+    ev(e,w){const t=e.to==null?'':nm(e.to)==='You'?'you':nm(e.to);return e.t==='pull'?`${w} took a card from ${t}${e.u?` and paired up two ${P2(e.u)}`:''}.`:''},
+    msg:()=>`Your turn. Pick one of ${nm(MAID.from(G))}'s cards.`,wait:()=>'',
+    over(){const l=nm(G.order[G.order.length-1]);return `${l} ${be(l)} left with the Old Maid!${next1()}`},
+    dir:()=>'Pairs are thrown out. Don\'t get stuck with the odd queen.',note:p=>p.hand.length?plural(p.hand.length,'card'):'Safe',acts:()=>'',
+    head:['This round','Old Maid'],row:(p,k)=>[G.phase==='over'&&k===G.order[G.order.length-1]?'Old Maid':p.place?'Safe':'',p.idiot||''],best:p=>p.place>0&&p.hand.length===0,
+    foot:()=>'One queen has been taken out, so one of the others can never be paired. Whoever ends up with it loses.'},
+  war:{
+    plain:1,label:()=>`Battle ${Math.min(60,G.passes+1)}`,
+    piles(){const hi=G.trick.length?Math.max(...G.trick.map(c=>TR(c.r))):0;return `<div class="trick">${G.players.map((p,k)=>{const c=G.trick.find(t=>t.k===k);return `<div>${face(c||(p.hand.length?{up:false}:null),{tag:'span',extra:c&&TR(c.r)===hi?'hot':'',id:c&&TR(c.r)===hi?'top':''})}<span>${esc(nm(k))}</span></div>`}).join('')}</div>`},
+    ev(e,w){return e.t==='tie'?`${plural(e.n,'player')} turned over ${P2(e.r)}. War!`:e.t==='won'&&e.n?`${w} ${w==='You'?'win':'wins'} ${plural(e.n,'card')}.`:G.trick.length?(t=>t.length>1?`Two or more ${P2(t[0].r)}. That means war!`:`${nm(t[0].k)} ${has(nm(t[0].k))} the highest card.`)(G.trick.filter(c=>TR(c.r)===Math.max(...G.trick.map(x=>TR(x.r))))):''},
+    msg:v=>G.fight.includes(v)?(G.war?'One card face down, then turn one over!':'Turn over your top card.'):'Watch the others fight it out.',wait:()=>'',
+    over(){const top=G.order.filter(k=>G.players[k].place===1).map(nm);return `${G.players.filter(p=>p.hand.length).length<2?`${top[0]} ${be(top[0])} left with every card!`:`Time's up. ${names(top)} ${top.length>1||top[0]==='You'?'win':'wins'} with ${G.players[G.order[0]].hand.length} cards.`}${next1()}`},
+    dir:()=>G.pot.length?`${plural(G.pot.length,'card')} up for grabs.`:'Highest card takes them all. Aces are high.',note:p=>plural(p.hand.length,'card'),
+    acts:(v,act)=>act?`<button class="btn ${G.war?'jump':''} ${tip?'tip':''}" id="i-turn">${G.war?'War!':'Turn over'}</button>`:'',
+    head:['Cards','Wins'],lead:0,row:p=>[p.hand.length,p.wins||''],best:p=>p.hand.length===Math.max(...G.players.map(q=>q.hand.length)),
+    foot:()=>'Collect all the cards. After 60 battles, whoever has the most wins.'},
+  solo:{
+    plain:1,label:()=>'Game '+G.round,
+    piles:()=>`<div class="soloTop">${face(G.stock.length?{up:false}:null,{id:'i-stock',can:G.phase==='play'&&(G.stock.length||G.pile.length)>0,say:'Draw pile, ',extra:tip&&tip.a==='stock'?'tip':''})}${face(idTop(G)||null,{id:'i-w',can:!!SOLO.goal(G,-1,0),extra:tip&&tip.a==='w'?'tip':''})}<span></span>${G.found.map((r,s)=>r?face({r,s},{tag:'span'}):`<span class="card gap ${s%2?'red':''}"><i>${S[s]}</i></span>`).join('')}</div>`,
+    ev:()=>'',msg:()=>G.stock.length||G.pile.length?'Tap a card to move it.':'Tap a card to move it. No cards left to draw.',wait:()=>'',over:()=>'You did it! Every card is home.',
+    dir:()=>`${plural(G.stock.length,'card')} to draw. Build down in red and black, and up from the ace at the top.`,note:()=>`${G.found.reduce((a,b)=>a+b,0)} of 52`,
+    acts:()=>`<button class="btn quiet" id="i-undo" ${G.past.length?'':'disabled'}>Undo</button><button class="btn quiet" id="i-again">New deal</button>`,
+    mine:()=>`<div class="seat solo"><div class="tab">${G.tab.map((col,f)=>`<div>${col.length?col.map((c,i)=>face(c.up?c:{up:false},c.up?{id:`i-t${f}.${i}`,can:!!SOLO.goal(G,f,i),extra:'one'+(tip&&tip.a===`t${f}.${i}`?' tip':'')}:{tag:'span'})).join(''):face(null,{tag:'span'})}</div>`).join('')}</div></div>`,
+    head:['Home','Wins'],row:p=>[G.found.reduce((a,b)=>a+b,0),p.wins||''],best:()=>false,foot:()=>'Not every deal can be won. Tap the draw pile to turn a card, and again when it\'s empty to go round.'}});
+function tap5(a,v){
+  const kd=kind(),q=G.turns;
+  if(kd==='rummy'){const c=pickedCards();if(a==='stock'||a==='take')goI(v,{k:a});else if(a==='meld')goI(v,{k:'meld',c:c.map(x=>[x.r,x.s])});else if(a==='lay'||a==='toss')c.length===1&&goI(v,{k:a==='lay'?'lay':'card',r:c[0].r,s:c[0].s});else return false;return true}
+  if(kd==='black'){if(a[0]==='$')goI(v,{k:'bet',n:+a.slice(1)});else goI(v,{k:a});return true}
+  if(kd==='maid'){if(a[0]==='p')goI(v,{k:'pull',n:+a.slice(1)});return true}
+  if(kd==='war'){goI(v,{k:'turn',q});return true}
+  if(kd==='solo'){if(a==='again'){next();return true}if(a==='stock'||a==='undo')goI(v,{k:a});else if(a==='w')goI(v,{k:'tap',f:-1,i:0});else if(a[0]==='t'){const [f,i]=a.slice(1).split('.').map(Number);goI(v,{k:'tap',f,i})}return true}
+  return false}
+function hint5(m,mark){
+  const kd=kind();
+  if(kd==='rummy'){if(m.k==='stock'||m.k==='take')tip={a:m.k,text:m.k==='take'?'Hint: that discard is useful, so take it.':'Hint: draw from the pile.'};
+    else if(m.k==='meld'){mark(m.c);tip={a:'meld',text:'Hint: put these down.'}}else{mark([[m.r,m.s]]);tip={a:m.k==='lay'?'lay':'toss',text:m.k==='lay'?'Hint: add this one to the table.':'Hint: discard this one.'}}return true}
+  if(kd==='black'){tip=m.k==='bet'?{a:'$'+m.n,text:`Hint: bet ${m.n}.`}:{a:m.k,text:`Hint: ${m.k}.`};return true}
+  if(kd==='maid'){tip={a:'p'+m.n,text:'Hint: it\'s pure luck, but try this one.'};return true}
+  if(kd==='war'){tip={a:'turn',text:'Hint: no choices here. Turn it over!'};return true}
+  if(kd==='solo'){tip=m.k==='stock'?{a:'stock',text:'Hint: turn over a card from the draw pile.'}:{a:m.f<0?'w':`t${m.f}.${m.i}`,text:'Hint: move the marked card.'};return true}
+  return false}
 
 // ---- Private hands online: each friend's page makes a key pair, and the host locks each hand to its owner ----
 let KP=null,PUB='',pubId=0,openId=0;const PK={},AES=new Map();
@@ -1040,21 +1290,21 @@ const idPack=G=>({rd:G.round,m:HANDS[G.o.game]?.pub?.(G),a:G.phase,u:G.turn,q:G.
 function idUnpack(m,seat,hand){try{
   const int=(x,a,b)=>{if(!Number.isInteger(x)||x<a||x>b)throw 0;return x},n=int(m.p.length,2,IMAX),pile=unc(m.l,8),ln=int(m.ln,pile.length,208),e=m.ev;
   const seats=a=>{if(!Array.isArray(a)||a.length>n)throw 0;return a.map(x=>int(x,0,n-1))};
-  if(!['swap','play','over','give','bid','sweep','call'].includes(m.a)||m.q!==1&&m.q!==-1)throw 0;const order=seats(m.o);if(m.a==='over'&&order.length!==n)throw 0;
+  if(!['swap','play','over','give','bid','sweep','call','bet'].includes(m.a)||m.q!==1&&m.q!==-1)throw 0;const order=seats(m.o);if(m.a==='over'&&order.length!==n)throw 0;
   const H={game:'idiot',o:{...IDEF,game:GAMES[int(m.y?.[2]??1,1,GAMES.length-1)],act:m.y?.[3]===1,target:int(m.y?.[4]??0,0,9999),mode:'net',n,decks:int(m.d,1,4),classic:!!m.y?.[0],jump:m.y?.[1]===1},round:int(m.rd,1,1e6),phase:m.a,turn:int(m.u,0,n-1),dir:m.q,stock:Array(int(m.k,0,208)).fill(0),pile:[...Array(ln-pile.length).fill({r:HANDS[GAMES[m.y?.[2]]]?.hidden?0:int(m.g,0,13)||2,s:0}),...pile],gone:int(m.b,0,208),order,...(m.z?{suit:int(m.z[0],0,3),due:int(m.z[1],0,208),drew:!!m.z[2],need:int(m.z[3],0,208),by:int(m.z[4],-1,n-1),out:seats(m.z[5])}:{}),turns:int(m.w,0,1e6),passes:int(m.x,0,99),
-   ev:e?{k:int(e.k,0,n-1),t:['play','take','flip','pass','jump','card','draw','trade','passed','won','bid','ask','claim','call','close'].includes(e.t)?e.t:'pass',r:int(e.r??1,1,13),n:int(e.n??0,0,208),boom:int(e.boom||0,0,2),skip:e.skip?seats(e.skip):0,rev:!!e.rev,s:int(e.s??0,0,3),u:e.u==null?undefined:int(e.u,0,13),to:e.to==null?undefined:int(e.to,0,n-1),drew:!!e.drew,shown:Array.isArray(e.shown)&&e.shown.length<5?e.shown.map(c=>({r:int(c.r,1,13),s:int(c.s,0,3)})):undefined,due:int(e.due||0,0,208),clear:!!e.clear,out:int(e.out||0,0,n),bad:!!e.bad,stuck:int(e.stuck||0,0,2)}:null,
+   ev:e?{k:int(e.k,0,n-1),t:['play','take','flip','pass','jump','card','draw','trade','passed','won','bid','ask','claim','call','close','meld','lay','toss','bet','dealt','hit','stand','double','dealer','settle','pull','turn','war','tie'].includes(e.t)?e.t:'pass',r:int(e.r??1,1,13),n:int(e.n??0,0,208),boom:int(e.boom||0,0,2),skip:e.skip?seats(e.skip):0,rev:!!e.rev,s:int(e.s??0,0,3),u:e.u==null?undefined:int(e.u,0,13),to:e.to==null?undefined:int(e.to,0,n-1),drew:!!e.drew,shown:Array.isArray(e.shown)&&e.shown.length<5?e.shown.map(c=>({r:int(c.r,1,13),s:int(c.s,0,3)})):undefined,due:int(e.due||0,0,208),clear:!!e.clear,out:int(e.out||0,0,n),bad:!!e.bad,stuck:int(e.stuck||0,0,2)}:null,
    players:m.p.map((p,i)=>{const h=int(p.h,0,208),mine=i===seat?unc(hand,208):null;if(mine&&mine.length!==h)throw 0;return{name:String(p.n).slice(0,12),cpu:!!p.c,hand:mine||Array(h).fill({r:0,s:0}),up:unc(p.u,3),down:Array(int(p.d,0,3)).fill({r:0,s:0}),ready:!!p.r,place:int(p.f,0,n),wins:int(p.w,0,1e5),idiot:int(p.i,0,1e5)}})};
-  const X=HANDS[H.o.game];if(X&&X.load)X.load(H,m.m,{int,seats,seat:x=>int(x,0,n-1),each:(a,lo,hi,key)=>H.players.forEach((p,i)=>p[key]=int(a[i],lo,hi)),
+  const X=HANDS[H.o.game];if(X&&X.load)X.load(H,m.m,{int,seats,cards:t=>{if(!Array.isArray(t)||t.length>60)throw 0;return t.map(([r,s])=>({r:int(r,1,13),s:int(s,0,3)}))},seat:x=>int(x,0,n-1),each:(a,lo,hi,key)=>H.players.forEach((p,i)=>p[key]=int(a[i],lo,hi)),
     trick:t=>{if(!Array.isArray(t)||t.length>n)throw 0;return t.map(([k,r,s])=>({k:int(k,0,n-1),r:int(r,1,13),s:int(s,0,3)}))}});
   return H
  }catch{return null}}
-const cleanI=m=>{if(!m||typeof m!=='object')return null;const i=x=>Number.isInteger(x);return m.k==='ready'&&Array.isArray(m.u)&&m.u.length===3?{k:'ready',u:m.u}:m.k==='play'&&i(m.r)&&i(m.n)?{k:'play',r:m.r,n:m.n}:m.k==='jump'&&i(m.r)?{k:'jump',r:m.r}:m.k==='flip'&&i(m.i)&&m.i>=0&&m.i<3?{k:'flip',i:m.i}:(m.k==='give'||m.k==='claim')&&Array.isArray(m.c)&&m.c.length<5&&m.c.every(c=>Array.isArray(c)&&c.length===2&&c.every(i))?{k:m.k,c:m.c}:m.k==='bid'&&i(m.n)?{k:'bid',n:m.n}:m.k==='ask'&&i(m.to)&&i(m.r)?{k:'ask',to:m.to,r:m.r}:(m.k==='call'||m.k==='let')&&i(m.q)?{k:m.k,q:m.q}:m.k==='card'&&i(m.r)&&i(m.s)?{k:'card',r:m.r,s:m.s,u:m.u}:m.k==='take'||m.k==='pass'||m.k==='draw'?{k:m.k}:null};
+const cleanI=m=>{if(!m||typeof m!=='object')return null;const i=x=>Number.isInteger(x);return m.k==='ready'&&Array.isArray(m.u)&&m.u.length===3?{k:'ready',u:m.u}:m.k==='play'&&i(m.r)&&i(m.n)?{k:'play',r:m.r,n:m.n}:m.k==='jump'&&i(m.r)?{k:'jump',r:m.r}:m.k==='flip'&&i(m.i)&&m.i>=0&&m.i<3?{k:'flip',i:m.i}:['stock','hit','stand','double'].includes(m.k)?{k:m.k}:(m.k==='bet'||m.k==='pull')&&i(m.n)?{k:m.k,n:m.n}:m.k==='turn'&&i(m.q)?{k:'turn',q:m.q}:m.k==='lay'&&i(m.r)&&i(m.s)?{k:'lay',r:m.r,s:m.s}:['give','claim','meld'].includes(m.k)&&Array.isArray(m.c)&&m.c.length<14&&m.c.every(c=>Array.isArray(c)&&c.length===2&&c.every(i))?{k:m.k,c:m.c}:m.k==='bid'&&i(m.n)?{k:'bid',n:m.n}:m.k==='ask'&&i(m.to)&&i(m.r)?{k:'ask',to:m.to,r:m.r}:(m.k==='call'||m.k==='let')&&i(m.q)?{k:m.k,q:m.q}:m.k==='card'&&i(m.r)&&i(m.s)?{k:'card',r:m.r,s:m.s,u:m.u}:m.k==='take'||m.k==='pass'||m.k==='draw'?{k:m.k}:null};
 
 // ---- Choosing a game ----
-const gameOf=()=>G.game==='idiot'?'idiot':'golf',GN={golf:'Six-card golf',idiot:'Idiot',pyramid:'Pyramid',eights:'Crazy Eights',president:'President',hearts:'Hearts',spades:'Spades',fish:'Go Fish',cheat:'Cheat'},GAMES=Object.keys(GN),SEATS={golf:[2,8],president:[3,12],hearts:[3,6],spades:[4,4],cheat:[3,12]};
+const gameOf=()=>G.game==='idiot'?'idiot':'golf',GN={golf:'Six-card golf',idiot:'Idiot',pyramid:'Pyramid',eights:'Crazy Eights',president:'President',hearts:'Hearts',spades:'Spades',fish:'Go Fish',cheat:'Cheat',rummy:'Rummy',black:'Blackjack',maid:'Old Maid',war:'War',solo:'Solitaire'},GAMES=Object.keys(GN),SEATS={golf:[2,8],president:[3,12],hearts:[3,6],spades:[4,4],cheat:[3,12],rummy:[2,6],black:[2,8],war:[2,6],solo:[1,1]};
 // gameOf is the engine; kind is the game a person picked. Idiot and Pyramid share an engine and differ in the deal.
 const isI=g=>g!=='golf'&&GAMES.includes(g),kind=()=>gameOf()==='golf'?'golf':G.o.classic?'pyramid':HANDS[G.o.game]?G.o.game:'idiot',minSeats=g=>(SEATS[g]||[2])[0],seatsFor=g=>(SEATS[g]||[2,12])[1];
-const defs=g=>g==='golf'?DEF:g==='pyramid'?{...IDEF,game:'pyramid',classic:true}:{...IDEF,game:g},lastName=()=>({idiot:'Idiot',president:'Scum'})[kind()]||'Last';
+const defs=g=>g==='golf'?DEF:g==='pyramid'?{...IDEF,game:'pyramid',classic:true}:{...IDEF,game:g,n:g==='solo'?1:4},lastName=()=>({idiot:'Idiot',president:'Scum'})[kind()]||'Last';
 const placeName=n=>kind()==='president'&&n<3&&(n===1||G.players.length>3)?(n===1?'President':'Vice'):NTH(n);
 const solos=Object.fromEntries(GAMES.map(g=>[g,null]));let atHome=false;
 function home(on){
@@ -1203,14 +1453,15 @@ async function connect(){
   if(N&&N.role==='host')publish();
   panel()}
 function sync(){
+  const alone=$('game').value==='solo';if(alone)$('mode').value='cpu';$('mode').closest('label').hidden=alone;
   const id=isI($('game').value),pyr=$('game').value==='pyramid',mode=$('mode').value,net=mode==='net',max=seatsFor($('game').value),n=$('n');
-  const min=minSeats($('game').value);[...n.options].forEach(o=>o.hidden=o.disabled=+o.value>max||+o.value<min);if(+n.value>max)n.value=max;if(!n.value||+n.value<min)n.value=min;
-  document.querySelectorAll('.pn').forEach((e,i)=>e.hidden=mode!=='pass'||i>=+n.value);document.querySelector('.cpu').hidden=mode!=='cpu';
-  document.querySelectorAll('.gf').forEach(e=>e.hidden=id);document.querySelectorAll('.idf').forEach(e=>e.hidden=!pyr);const g=$('game').value,tg={hearts:[50,100],spades:[200,300,500]}[g],T=$('target');document.querySelector('.tgt').hidden=!tg;$('decks').closest('label').hidden=!!tg;if(tg&&T.dataset.g!==g){T.dataset.g=g;T.innerHTML=tg.map(x=>`<option value="${x}">${x} points</option>`).join('');T.value=tg[1]}
+  const min=minSeats($('game').value);[...n.options].forEach(o=>o.hidden=o.disabled=+o.value>max||+o.value<min);if(+n.value>max)n.value=max;if(!alone&&(!n.value||+n.value<min))n.value=min;
+  document.querySelectorAll('.pn').forEach((e,i)=>e.hidden=mode!=='pass'||i>=+n.value);document.querySelector('.cpu').hidden=mode!=='cpu'||alone||$('game').value==='war'||$('game').value==='maid';
+  document.querySelectorAll('.gf').forEach(e=>e.hidden=id);document.querySelectorAll('.idf').forEach(e=>e.hidden=!pyr);const g=$('game').value,tg={hearts:[50,100],spades:[200,300,500],rummy:[50,100,200]}[g],T=$('target');document.querySelector('.tgt').hidden=!tg;$('decks').closest('label').hidden=ONE.includes(g);if(tg&&T.dataset.g!==g){T.dataset.g=g;T.innerHTML=tg.map(x=>`<option value="${x}">${x} points</option>`).join('');T.value=tg[1]}
   document.querySelectorAll('.e8f').forEach(e=>e.hidden=$('game').value!=='eights');$('skill').options[0].textContent=id?'Easygoing':'Weekend golfer';$('skill').options[1].textContent=id?'Card shark':'Club pro';
-  document.querySelector('.count').hidden=$('warn').hidden=net;
+  $('warn').hidden=net;document.querySelector('.count').hidden=net||alone;
   const need=net?1:id?minDeckI($('game').value,+n.value):minDecks(+n.value);[...$('decks').options].forEach(o=>o.disabled=+o.value<need);if(+$('decks').value<need)$('decks').value=need;
-  $('dnote').textContent={golf:'Five or more players use at least two decks.',idiot:'Six or more players use at least two decks, and eleven or more use three.',pyramid:'Five or more players use at least two decks, and nine or more use three.',eights:'Seven or more players use at least two decks.',president:'Eight or more players use at least two decks.',cheat:'Eight or more players use at least two decks.',fish:'Seven or more players use at least two decks.'}[$('game').value];$('dnote').hidden=!!tg||!net&&need<2;
+  $('dnote').textContent={golf:'Five or more players use at least two decks.',idiot:'Six or more players use at least two decks, and eleven or more use three.',pyramid:'Five or more players use at least two decks, and nine or more use three.',eights:'Seven or more players use at least two decks.',president:'Eight or more players use at least two decks.',cheat:'Eight or more players use at least two decks.',fish:'Seven or more players use at least two decks.',maid:'Nine or more players use at least two decks.'}[$('game').value];$('dnote').hidden=ONE.includes(g)||!net&&need<2;
   $('tee').textContent=net?'Open the table':id?'Deal':'Tee off'}
 
 $('table').addEventListener('click',e=>{const b=e.target.closest('button.card,[id^="i-"]');if(b&&!b.disabled)pick(b.id)});
@@ -1218,7 +1469,7 @@ $('tip').onclick=askTip;$('next').onclick=next;
 $('rules').onclick=()=>{for(const g of GAMES)$('h-'+g).hidden=g!==kind();$('ht').textContent='How to play '+(kind()==='golf'?'golf':GN[kind()]);$('help').showModal();$('help').scrollTop=0};
 $('games').onclick=()=>home(true);$('upd').onclick=()=>location.reload();
 for(const g of GAMES){$('go-'+g).onclick=()=>enter(g);$('set-'+g).onclick=()=>N?openNet():setup(null,g)}
-$('fan-golf').innerHTML=[[13,3],[7,1],[7,2],[2,0]].map(([r,s])=>face({r,s},{tag:'span'})).join('');$('fan-idiot').innerHTML=[[7,1],[7,2],[7,3],[7,0]].map(([r,s])=>face({r,s},{tag:'span'})).join('');$('fan-hearts').innerHTML=[[12,0],[1,1],[13,1],[10,1]].map(([r,s])=>face({r,s},{tag:'span'})).join('');$('fan-spades').innerHTML=[[1,0],[13,0],[12,0],[11,0]].map(([r,s])=>face({r,s},{tag:'span'})).join('');$('fan-fish').innerHTML=[[5,1],[5,0],[5,3],[5,2]].map(([r,s])=>face({r,s},{tag:'span'})).join('');$('fan-cheat').innerHTML=[[7,2],[3,1],[12,3],[9,0]].map(([r,s])=>face({r,s},{tag:'span'})).join('');$('fan-eights').innerHTML=[[8,1],[8,0],[12,3],[2,2]].map(([r,s])=>face({r,s},{tag:'span'})).join('');$('fan-president').innerHTML=[[11,0],[13,3],[1,0],[2,1]].map(([r,s])=>face({r,s},{tag:'span'})).join('');$('fan-pyramid').innerHTML=[[2,1],[4,0],[10,3],[1,2]].map(([r,s])=>face({r,s},{tag:'span'})).join('');
+$('fan-golf').innerHTML=[[13,3],[7,1],[7,2],[2,0]].map(([r,s])=>face({r,s},{tag:'span'})).join('');$('fan-idiot').innerHTML=[[7,1],[7,2],[7,3],[7,0]].map(([r,s])=>face({r,s},{tag:'span'})).join('');$('fan-hearts').innerHTML=[[12,0],[1,1],[13,1],[10,1]].map(([r,s])=>face({r,s},{tag:'span'})).join('');$('fan-spades').innerHTML=[[1,0],[13,0],[12,0],[11,0]].map(([r,s])=>face({r,s},{tag:'span'})).join('');$('fan-fish').innerHTML=[[5,1],[5,0],[5,3],[5,2]].map(([r,s])=>face({r,s},{tag:'span'})).join('');$('fan-cheat').innerHTML=[[7,2],[3,1],[12,3],[9,0]].map(([r,s])=>face({r,s},{tag:'span'})).join('');$('fan-rummy').innerHTML=[[4,1],[5,1],[6,1],[7,1]].map(([r,s])=>face({r,s},{tag:'span'})).join('');$('fan-black').innerHTML=[[1,0],[13,1]].map(([r,s])=>face({r,s},{tag:'span'})).join('');$('fan-maid').innerHTML=[[9,1],[9,0],[12,0]].map(([r,s])=>face({r,s},{tag:'span'})).join('');$('fan-war').innerHTML=[[13,0],[13,1]].map(([r,s])=>face({r,s},{tag:'span'})).join('');$('fan-solo').innerHTML=[[13,0],[12,1],[11,2],[10,3]].map(([r,s])=>face({r,s},{tag:'span'})).join('');$('fan-eights').innerHTML=[[8,1],[8,0],[12,3],[2,2]].map(([r,s])=>face({r,s},{tag:'span'})).join('');$('fan-president').innerHTML=[[11,0],[13,3],[1,0],[2,1]].map(([r,s])=>face({r,s},{tag:'span'})).join('');$('fan-pyramid').innerHTML=[[2,1],[4,0],[10,3],[1,2]].map(([r,s])=>face({r,s},{tag:'span'})).join('');
 $('online').onclick=openNet;$('host').onclick=()=>{named();$('net').close();setup('net')};$('deal').onclick=dealNet;$('link').onfocus=()=>$('link').select();
 $('copy').onclick=async()=>{let ok=true;try{await navigator.clipboard.writeText($('link').value)}catch{$('link').focus();$('link').select();try{ok=document.execCommand('copy')}catch{ok=false}}$('copy').textContent=ok?'Copied':'Press and hold the link to copy';setTimeout(()=>$('copy').textContent='Copy link',2000)};$('leave').onclick=()=>quit();
 $('sub').onclick=()=>{if(away(G.turn)){G.players[G.turn].cpu=true;render();publish()}};
@@ -1226,7 +1477,7 @@ const setup=(mode,g=kind())=>{const o=(kind()===g?G:solos[g])?.o||defs(g);$('gam
 $('new').onclick=()=>N?openNet():setup();
 $('mode').onchange=$('n').onchange=$('game').onchange=sync;
 document.querySelectorAll('[data-close]').forEach(b=>b.onclick=()=>b.closest('dialog').close());
-$('form').onsubmit=e=>{e.preventDefault();const o={game:$('game').value,classic:$('game').value==='pyramid',act:$('act').checked,target:+$('target').value||0,jump:$('game').value==='pyramid'&&$('jump').checked,mode:$('mode').value,n:+$('n').value,skill:$('skill').value,holes:+$('holes').value,last:$('last').checked,flip:$('flip').checked,jokers:$('jokers').checked,four:$('four').checked,decks:+$('decks').value,names:Array.from({length:IMAX},(_,i)=>$('p'+i).value.trim())};
+$('form').onsubmit=e=>{e.preventDefault();const o={game:$('game').value,classic:$('game').value==='pyramid',act:$('act').checked,target:+$('target').value||0,jump:$('game').value==='pyramid'&&$('jump').checked,mode:$('mode').value,n:$('game').value==='solo'?1:+$('n').value,skill:$('skill').value,holes:+$('holes').value,last:$('last').checked,flip:$('flip').checked,jokers:$('jokers').checked,four:$('four').checked,decks:+$('decks').value,names:Array.from({length:IMAX},(_,i)=>$('p'+i).value.trim())};
   if(o.mode==='net'){$('setup').close();if(room){if(!$('me').value)$('me').value=ME.name;hostTable(o)}openNet();return}
   G=solos[o.game]=(isI(o.game)?idNew:newGame)(o);tip=null;UI.open='';$('setup').close();home(false);course();render();scrollTo(0,0)};
 addEventListener('keydown',e=>{if(e.ctrlKey||e.metaKey||e.altKey||document.querySelector('dialog[open]')||atHome||gameOf()==='idiot')return;

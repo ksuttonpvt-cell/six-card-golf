@@ -1,8 +1,9 @@
 # Card games
 
-Six-card golf, Idiot, Pyramid, Crazy Eights, President, Hearts, Spades, Go Fish and Cheat.
+Six-card golf, Idiot, Pyramid, Crazy Eights, President, Hearts, Spades, Go Fish, Cheat, Rummy,
+Blackjack, Old Maid, War and Solitaire.
 
-`index.html` holds all nine games. `server.js` lets friends join a table with just a link.
+`index.html` holds all fourteen games. `server.js` lets friends join a table with just a link.
 
 Run it: `npm start`. It prints the address to open. The first time, it picks a random free port and saves it in `port.txt`.
 
