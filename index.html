@@ -2,7 +2,7 @@
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Six-card golf</title>
-<meta name="claude:search" content="A playable six-card Golf card game. Swap cards to finish with the lowest score over 3, 9 or 18 holes, against one to three computer players, friends sharing the device, or invited friends on their own devices through a live online table. Shows a green golf course table with argyle card backs, a paper scorecard, a caddie hint button and house-rule options. Also known as Golf, Hara Kiri or Turtle.">
+<meta name="claude:search" content="A playable six-card Golf card game. Swap cards to finish with the lowest score over 3, 9 or 18 holes, against one to seven computer players, friends sharing the device, or invited friends on their own devices through a live online table. Shows a green golf course table with argyle card backs, a paper scorecard, a caddie hint button and house-rule options. Also known as Golf, Hara Kiri or Turtle.">
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;600&family=Kalam:wght@700&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:light dark;--rough:light-dark(#1d6038,#0e3322);--fair:light-dark(#2a7842,#16482e);--putt:light-dark(#a5da78,#7fb45c);--tree:light-dark(#124a2b,#08251a);--sand:light-dark(#f0d9a0,#b79f6b);--water:light-dark(#3f9ccb,#1f5876);--flag:#e5322d;--ink:#10291b;--paper:light-dark(#ffffff,#e6ebe0);--bar:light-dark(#ffffff,#0a2418);--barink:light-dark(#10291b,#eef6ea)}
@@ -27,6 +27,7 @@ main{display:grid}
 .grid{display:grid;grid-template-columns:repeat(3,auto);gap:.45em;width:max-content}
 #others .grid{font-size:clamp(9px,2.7vw,13px)}
 #others .seat{max-width:calc(12.5em + 20px)}
+#others.many{flex-wrap:wrap;gap:6px clamp(4px,1.4vw,24px)}#others.many .grid{font-size:clamp(5.9px,1.55vw,10px)}#others.many .seat{max-width:none;padding:4px 3px 5px}#others.many .name{width:0;min-width:100%;font-size:clamp(14px,2vw,17px);gap:4px}
 #mine .grid{font-size:clamp(17px,2.4vw,20px)}
 .card{width:3.7em;height:5.1em;min-height:0;padding:0;border-radius:.4em;display:grid;place-items:center;position:relative;background:#fff;color:#14201a;box-shadow:0 .12em .3em #0007;font:700 1em/1 "Barlow Condensed","Arial Narrow",sans-serif}
 .card.red{color:#c8201f}
@@ -49,6 +50,7 @@ button.card:disabled{cursor:default;opacity:1}
 .ghost{background:none;color:var(--ink);text-decoration:underline;text-underline-offset:3px;margin-top:4px}
 .ghost:disabled{visibility:hidden}
 #pin{position:absolute!important;right:9%;top:-46px;width:44px;pointer-events:none}
+.many+#green #pin{right:10px;top:-8px;width:24px}
 aside{background:var(--paper);color:var(--ink);padding:18px 16px 26px}
 aside>*{max-width:640px;margin-inline:auto}
 h2{font-size:26px;line-height:1.05;margin:0 auto 10px}
@@ -73,10 +75,10 @@ input[type=checkbox]{width:24px;height:24px;accent-color:#1d6038;flex:none}
 dialog li{margin-bottom:6px}dialog ul{padding-left:20px}
 [hidden]{display:none!important}
 @media(max-width:520px){header{padding:2px 6px 2px 16px;gap:0}h1{font-size:21px;text-transform:capitalize}header span span,h1 span,#new span{display:none}header button{font-size:17px}#net input{width:160px}header button{padding:0 9px}#hole{font-size:14px;margin:0}
-#table{padding:8px 12px 14px}#others{gap:4px}#others .grid{font-size:clamp(7.4px,2.25vw,11px)}#others .seat{padding:4px 3px 5px}#others .name{font-size:17px}
+#table{padding:8px 12px 14px}#others{gap:4px}#others:not(.many) .grid{font-size:clamp(7.4px,2.25vw,11px)}#others .seat{padding:4px 3px 5px}#others:not(.many) .name{font-size:17px}#others.many{gap:4px 2px}#others.many .seat{padding:3px 2px 4px}
 #green{padding:14px 40px 10px}#msg{margin-bottom:6px;padding-inline:14px}#pin{right:10px;top:-8px;width:22px}
 #score{font-size:13px}#score th:first-child{width:64px;padding-left:4px}#score .t{width:36px}#score table{font-size:13px}#score td{font-size:14px}#score em{min-width:20px;height:22px;border-width:1.5px;padding-inline:0}}
-@media(min-width:1040px){html,body{height:100%}body{display:grid;grid-template-rows:auto 1fr}main{grid-template-columns:1fr 390px}aside{padding-top:26px}}
+@media(min-width:1040px){#others.many{gap:6px}#others.many .grid{font-size:8.4px}html,body{height:100%}body{display:grid;grid-template-rows:auto 1fr}main{grid-template-columns:1fr 390px}aside{padding-top:26px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style></head><body>
 <header><h1><span>Six-card </span>golf</h1><span id="hole"></span><button id="online">Online</button><button id="rules">Rules</button><button id="new">New<span> game</span></button></header>
@@ -93,11 +95,12 @@ dialog li{margin-bottom:6px}dialog ul{padding-left:20px}
 </main>
 <dialog id="setup" aria-labelledby="st"><form id="form"><h2 id="st">New game</h2>
 <label>Play against <select id="mode"><option value="cpu">Computer</option><option value="pass">Friends, one device</option><option value="net">Friends, their own devices</option></select></label>
-<label class="count">Players <select id="n"><option>2</option><option selected>3</option><option>4</option></select></label>
+<label class="count">Players <select id="n"><option>2</option><option selected>3</option><option>4</option><option>5</option><option>6</option><option>7</option><option>8</option></select></label>
 <label class="cpu">Computer skill <select id="skill"><option value="easy">Weekend golfer</option><option value="hard" selected>Club pro</option></select></label>
-<label class="pn">Player 1 <input type="text" id="p0" maxlength="12"></label><label class="pn">Player 2 <input type="text" id="p1" maxlength="12"></label><label class="pn">Player 3 <input type="text" id="p2" maxlength="12"></label><label class="pn">Player 4 <input type="text" id="p3" maxlength="12"></label>
+<label class="pn">Player 1 <input type="text" id="p0" maxlength="12"></label><label class="pn">Player 2 <input type="text" id="p1" maxlength="12"></label><label class="pn">Player 3 <input type="text" id="p2" maxlength="12"></label><label class="pn">Player 4 <input type="text" id="p3" maxlength="12"></label><label class="pn">Player 5 <input type="text" id="p4" maxlength="12"></label><label class="pn">Player 6 <input type="text" id="p5" maxlength="12"></label><label class="pn">Player 7 <input type="text" id="p6" maxlength="12"></label><label class="pn">Player 8 <input type="text" id="p7" maxlength="12"></label>
 <label>Holes <select id="holes"><option>3</option><option selected>9</option><option>18</option></select></label>
 <label>Decks of cards <select id="decks"><option selected>1</option><option>2</option><option>3</option><option>4</option></select></label>
+<p class="note" id="dnote">Five or more players use at least two decks.</p>
 <label>One last turn for everyone else after a player finishes <input type="checkbox" id="last" checked></label>
 <label>Turn up a card when you discard a drawn one <input type="checkbox" id="flip"></label>
 <label>Two jokers per deck: jokers −2, twos +2 <input type="checkbox" id="jokers"></label>
@@ -125,8 +128,10 @@ const total=p=>p.scores.reduce((a,b)=>a+b,0);
 function score(cs,o){let t=0;for(let i=0;i<3;i++)t+=col(cs[i].r,cs[i+3].r,o);return t}
 function shown(cs,o){let t=0;for(let i=0;i<3;i++){const a=cs[i],b=cs[i+3];t+=a.up&&b.up?col(a.r,b.r,o):(a.up?val(a.r,o):0)+(b.up?val(b.r,o):0)}return t}
 function shuffle(a){for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+const MAX=8,minDecks=n=>n>4?2:1;
 function newGame(o){
-  const cpu=['You','Birdie','Bogey','Mulligan'];
+  o={...o,decks:Math.max(o.decks||1,minDecks(o.n))};
+  const cpu=['You','Birdie','Bogey','Mulligan','Eagle','Divot','Sandy','Chip'];
   const G={o,hole:0,players:Array.from({length:o.n},(_,i)=>({name:o.mode==='cpu'?cpu[i]:(o.names[i]||'Player '+(i+1)),cpu:o.mode==='cpu'&&i>0,scores:[],cards:[]}))};
   deal(G);return G}
 function deal(G){
@@ -167,7 +172,7 @@ const PH=['flip','draw','place','flipone','over','done'],MK=['flip','stock','dis
 function pack(G){const c=x=>[x.r,x.s];return{o:[G.o.holes,+G.o.last,+G.o.flip,+G.o.jokers,G.o.decks||1],h:G.hole,a:PH.indexOf(G.phase),u:G.turn,z:G.closer,q:G.turned??-1,w:G.turns,k:G.stock.length,d:G.disc.flatMap(c),e:G.held?c(G.held):0,f:G.from,p:G.players.map(p=>({n:p.name,c:+p.cpu,s:p.scores,k:p.cards.map(x=>x.up?c(x):0)}))}}
 // Rebuilds a game from a friend's message, or null if anything is malformed.
 function unpack(m){try{
-  const int=(x,a,b)=>{if(!Number.isInteger(x)||x<a||x>b)throw 0;return x},c=x=>({r:int(x[0],0,13),s:int(x[1],0,3)}),n=int(m.p.length,2,4),hole=int(m.h,0,17),disc=[];
+  const int=(x,a,b)=>{if(!Number.isInteger(x)||x<a||x>b)throw 0;return x},c=x=>({r:int(x[0],0,13),s:int(x[1],0,3)}),n=int(m.p.length,2,MAX),hole=int(m.h,0,17),disc=[];
   int(m.d.length,0,432);for(let i=0;i<m.d.length;i+=2)disc.push(c([m.d[i],m.d[i+1]]));
   return{o:{...DEF,mode:'net',n,holes:int(m.o[0],1,18),last:!!m.o[1],flip:!!m.o[2],jokers:!!m.o[3],decks:int(m.o[4]??1,1,4)},hole,phase:PH[int(m.a,0,5)],turn:int(m.u,0,n-1),closer:int(m.z,-1,n-1),turned:int(m.q??-1,-1,n-1),turns:int(m.w,0,1e6),stock:Array(int(m.k,0,216)).fill(0),disc,held:m.e?c(m.e):null,from:m.f==='stock'||m.f==='disc'?m.f:null,
    players:m.p.map(p=>{int(p.k.length,6,6);int(p.s.length,0,18);return{name:String(p.n).slice(0,12),cpu:!!p.c,scores:p.s.map(x=>int(x,-99,99)),cards:p.k.map(x=>x?{...c(x),up:true}:{r:0,s:0,up:false})}})}
@@ -264,6 +269,7 @@ function course(){
 function render(){
   const v=viewer(),act=human(),foc=document.activeElement?.id,t=act&&tip;
   $('hole').textContent=`Hole ${G.hole+1} of ${G.o.holes}`;
+  $('others').classList.toggle('many',G.players.length>4);
   $('others').innerHTML=G.players.map((p,k)=>k===v?'':seat(p,k)).join('');
   $('mine').innerHTML=seat(G.players[v],v,true);
   $('msg').textContent=message();
@@ -351,7 +357,7 @@ function hostTick(ps){
   const mine=s=>here.filter(h=>h.id===s.id&&h.by===s.by);
   const was=JSON.stringify([N.seats,N.on]);
   if(!N.G){N.seats=N.seats.filter((s,i)=>!i||mine(s).length);
-    for(const h of here)if(N.seats.length<4&&!N.seats.some(s=>s.id===h.id))N.seats.push({id:h.id,by:h.by,name:h.name})}
+    for(const h of here)if(N.seats.length<MAX&&!N.seats.some(s=>s.id===h.id))N.seats.push({id:h.id,by:h.by,name:h.name})}
   N.on=N.seats.map((s,i)=>!i||mine(s).length>0);
   let dirty=was!==JSON.stringify([N.seats,N.on]);
   if(N.G){N.G.players.forEach((p,i)=>{if(p.cpu&&N.on[i]){p.cpu=false;dirty=true}});
@@ -365,9 +371,9 @@ function guestTick(){
   const T=x.T;
   if(T.a==='end')return quit(`${N.hn} closed the table.`);
   const seat=T.seats.findIndex(s=>s&&s.id===ME.id);
-  if(seat<1){if(N.lost){N.lost=false;if(N.G)render()}if(T.a==='play'||T.seats.length>3)quit(T.a==='play'?'That game started without you.':'That table is full.');return}
+  if(seat<1){if(N.lost){N.lost=false;if(N.G)render()}if(T.a==='play'||T.seats.length>=MAX)quit(T.a==='play'?'That game started without you.':'That table is full.');return}
   const on=(Array.isArray(T.on)?T.on:[]).map(Boolean),side=N.lost||JSON.stringify(on)!==JSON.stringify(N.on);
-  N.lost=false;N.on=on;N.joined=true;N.seats=T.seats.slice(0,4).map(s=>({id:'',name:txt(s&&s.n,'Friend')}));
+  N.lost=false;N.on=on;N.joined=true;N.seats=T.seats.slice(0,MAX).map(s=>({id:'',name:txt(s&&s.n,'Friend')}));
   if(T.a!=='play')return;
   const raw=JSON.stringify(T.g);if(raw===N.raw&&T.v===N.v){if(side)render();return}
   const g=unpack(T.g);if(!g||seat>=g.players.length)return;
@@ -389,10 +395,10 @@ function panel(){
   const up=roomState==='on',lobby=N&&!N.G,ul=$('nlist'),rows=[];
   $('nmsg').textContent=netErr||(roomState==='wait'?'Connecting…':!up?'Online play isn\'t available in this view.':
     !N?(tables.some(x=>x.T.a==='lobby')?(LINK?'Enter your name and join.':'Join a table, or host your own.'):LINK?(location.pathname==='/'?'Host a table, then send your friends its link.':tables.some(x=>x.T.a==='play')?'This game has already started.':'This table isn\'t open right now. It will show up here when the host opens it.'):'No one is hosting right now. Host a table and your friends will see it here.'):
-    N.role==='host'?(lobby?(N.seats.length<2?'Your table is open. '+(LINK?'Send friends the link, and keep':'Keep')+' this page open while they join.':'Start when everyone is here. Up to four can play.'):'You\'re hosting. Keep this page open, because it runs the game.'):
+    N.role==='host'?(lobby?(N.seats.length<2?'Your table is open. '+(LINK?'Send friends the link, and keep':'Keep')+' this page open while they join.':'Start when everyone is here. Up to eight can play.'):'You\'re hosting. Keep this page open, because it runs the game.'):
     N.lost?`Waiting for ${N.hn} to reconnect.`:lobby?(N.joined?`You're at the table. Waiting for ${N.hn} to start.`:'Taking a seat…'):`You're playing at ${N.hn}'s table.`);
-  if(up&&!N)for(const x of tables){if(x.T.a==='end')continue;const mine=x.T.id===ME.id,full=x.T.seats.length>3,ok=x.T.a==='lobby'&&!mine&&!full;
-    rows.push([`${txt(x.T.nm,'Friend')}'s table, ${x.T.seats.length} of 4 seated`,ok?()=>join(x):null,mine?'Open in another tab':x.T.a==='play'?'In play':full?'Full':''])}
+  if(up&&!N)for(const x of tables){if(x.T.a==='end')continue;const mine=x.T.id===ME.id,full=x.T.seats.length>=MAX,ok=x.T.a==='lobby'&&!mine&&!full;
+    rows.push([`${txt(x.T.nm,'Friend')}'s table, ${x.T.seats.length} of ${MAX} seated`,ok?()=>join(x):null,mine?'Open in another tab':x.T.a==='play'?'In play':full?'Full':''])}
   if(N)N.seats.forEach((s,i)=>rows.push([s.name,null,(N.G?i===N.seat:N.role==='host'&&!i)?'You':N.on[i]===false?'Away':i?'':'Host']));
   // Rebuild only on change, so a Join button is never replaced mid-tap.
   const sig=JSON.stringify(rows.map(r=>[r[0],!!r[1],r[2]]))+tables.map(x=>x.p.peer+x.T.t);
@@ -413,7 +419,8 @@ async function connect(){
   if(N&&N.role==='host')publish();
   panel()}
 function sync(){const pass=$('mode').value==='pass';document.querySelectorAll('.pn').forEach((e,i)=>e.hidden=!pass||i>=+$('n').value);document.querySelector('.cpu').hidden=$('mode').value!=='cpu';
-  const net=$('mode').value==='net';document.querySelector('.count').hidden=$('warn').hidden=net;$('tee').textContent=net?'Open the table':'Tee off'}
+  const net=$('mode').value==='net';document.querySelector('.count').hidden=$('warn').hidden=net;const few=!net&&+$('n').value>4;$('decks').options[0].disabled=few;if(few&&$('decks').value==='1')$('decks').value='2';$('dnote').hidden=!net&&!few;
+  $('tee').textContent=net?'Open the table':'Tee off'}
 
 $('table').addEventListener('click',e=>{const b=e.target.closest('button.card');if(b&&!b.disabled)pick(b.id)});
 $('tip').onclick=askTip;$('next').onclick=next;
@@ -421,11 +428,11 @@ $('rules').onclick=()=>$('help').showModal();
 $('online').onclick=openNet;$('host').onclick=()=>{named();$('net').close();setup('net')};$('deal').onclick=dealNet;$('link').onfocus=()=>$('link').select();
 $('copy').onclick=async()=>{let ok=true;try{await navigator.clipboard.writeText($('link').value)}catch{$('link').focus();$('link').select();try{ok=document.execCommand('copy')}catch{ok=false}}$('copy').textContent=ok?'Copied':'Press and hold the link to copy';setTimeout(()=>$('copy').textContent='Copy link',2000)};$('leave').onclick=()=>quit();
 $('sub').onclick=()=>{if(away(G.turn)){G.players[G.turn].cpu=true;render();publish()}};
-const setup=mode=>{const o=G.o;for(const k of['mode','n','skill','holes'])$(k).value=o[k];$('decks').value=o.decks||1;for(const k of['last','flip','jokers'])$(k).checked=o[k];for(let i=0;i<4;i++)$('p'+i).value=o.names[i]||'Player '+(i+1);if(mode)$('mode').value=mode;sync();$('setup').showModal()};
+const setup=mode=>{const o=G.o;for(const k of['mode','n','skill','holes'])$(k).value=o[k];$('decks').value=o.decks||1;for(const k of['last','flip','jokers'])$(k).checked=o[k];for(let i=0;i<MAX;i++)$('p'+i).value=o.names[i]||'Player '+(i+1);if(mode)$('mode').value=mode;sync();$('setup').showModal()};
 $('new').onclick=()=>N?openNet():setup();
 $('mode').onchange=$('n').onchange=sync;
 document.querySelectorAll('[data-close]').forEach(b=>b.onclick=()=>b.closest('dialog').close());
-$('form').onsubmit=e=>{e.preventDefault();const o={mode:$('mode').value,n:+$('n').value,skill:$('skill').value,holes:+$('holes').value,last:$('last').checked,flip:$('flip').checked,jokers:$('jokers').checked,decks:+$('decks').value,names:[0,1,2,3].map(i=>$('p'+i).value.trim())};
+$('form').onsubmit=e=>{e.preventDefault();const o={mode:$('mode').value,n:+$('n').value,skill:$('skill').value,holes:+$('holes').value,last:$('last').checked,flip:$('flip').checked,jokers:$('jokers').checked,decks:+$('decks').value,names:Array.from({length:MAX},(_,i)=>$('p'+i).value.trim())};
   if(o.mode==='net'){$('setup').close();if(room){if(!$('me').value)$('me').value=ME.name;hostTable(o)}openNet();return}
   G=newGame(o);tip=null;$('setup').close();course();render();scrollTo(0,0)};
 addEventListener('keydown',e=>{if(e.ctrlKey||e.metaKey||e.altKey||document.querySelector('dialog[open]'))return;

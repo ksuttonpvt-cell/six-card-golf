@@ -1,7 +1,7 @@
 // Six-card golf: serves the page and relays each table's messages between players.
 // No dependencies and nothing stored: the host's browser runs the game.
 const http = require('http'), fs = require('fs'), path = require('path'), crypto = require('crypto');
-const PORT = process.env.PORT || 3000, MAX_BODY = 6000, MAX_PEERS = 16, MAX_ROOMS = 1000;
+const PORT = process.env.PORT || 3000, MAX_BODY = 6000, MAX_PEERS = 24, MAX_ROOMS = 1000;
 const CODE = /^[a-z0-9]{8}$/, KEY = /^[A-Za-z0-9-]{16,64}$/;
 const page = fs.readFileSync(path.join(__dirname, 'index.html'), 'utf8').replace('<head>', '<head><script>window.GOLF_LINK=true</script>');
 const rooms = new Map(); // code -> Map(peerId -> {res, by, presence, tokens, at})
