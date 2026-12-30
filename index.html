@@ -1,0 +1,438 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Six-card golf</title>
+<meta name="claude:search" content="A playable six-card Golf card game. Swap cards to finish with the lowest score over 3, 9 or 18 holes, against one to three computer players, friends sharing the device, or invited friends on their own devices through a live online table. Shows a green golf course table with argyle card backs, a paper scorecard, a caddie hint button and house-rule options. Also known as Golf, Hara Kiri or Turtle.">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;600&family=Kalam:wght@700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--rough:light-dark(#1d6038,#0e3322);--fair:light-dark(#2a7842,#16482e);--putt:light-dark(#a5da78,#7fb45c);--tree:light-dark(#124a2b,#08251a);--sand:light-dark(#f0d9a0,#b79f6b);--water:light-dark(#3f9ccb,#1f5876);--flag:#e5322d;--ink:#10291b;--paper:light-dark(#ffffff,#e6ebe0);--bar:light-dark(#ffffff,#0a2418);--barink:light-dark(#10291b,#eef6ea)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--rough);color:#fff;font:16px/1.45 Barlow,system-ui,sans-serif;overflow-x:clip}
+h1,h2,.name,button,.btn{font-family:"Barlow Condensed","Arial Narrow",sans-serif}
+button{font-size:18px;font-weight:600;color:inherit;border:0;cursor:pointer;min-height:44px;padding:0 14px;border-radius:8px;background:none}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #ffd83d;outline-offset:2px}
+header{background:var(--bar);color:var(--barink);display:flex;flex-wrap:wrap;align-items:center;gap:0 6px;padding:4px 16px}
+h1{font-size:26px;line-height:1.05;margin:0 auto 0 0}
+#hole{font-weight:600;margin-right:6px}
+main{display:grid}
+#table{position:relative;overflow:hidden;padding:14px 16px 20px;display:grid;gap:12px;justify-items:center;align-content:space-between}
+#course{position:absolute;inset:0;width:100%;height:100%}
+#table>*:not(#course){position:relative}
+#others{display:flex;justify-content:center;gap:clamp(10px,4vw,48px);width:100%}
+.name{font-size:20px;font-weight:600;line-height:1.2;display:flex;justify-content:space-between;gap:8px;margin-bottom:5px;text-shadow:0 1px 2px #0008}
+.name span:first-child{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.seat{padding:6px 8px 8px;border-radius:10px;border:2px solid transparent}
+.seat.on{border-color:#fff;background:#0003}
+.grid{display:grid;grid-template-columns:repeat(3,auto);gap:.45em;width:max-content}
+#others .grid{font-size:clamp(9px,2.7vw,13px)}
+#others .seat{max-width:calc(12.5em + 20px)}
+#mine .grid{font-size:clamp(17px,2.4vw,20px)}
+.card{width:3.7em;height:5.1em;min-height:0;padding:0;border-radius:.4em;display:grid;place-items:center;position:relative;background:#fff;color:#14201a;box-shadow:0 .12em .3em #0007;font:700 1em/1 "Barlow Condensed","Arial Narrow",sans-serif}
+.card.red{color:#c8201f}
+.card b{font-size:2.5em;line-height:.9;display:block;text-align:center}
+.card i{font:normal 1.6em/1 Georgia,serif;display:block;text-align:center}
+.card.back{border:.22em solid #fff;background:#17407c url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='28'%3E%3Cpath d='M10 0L20 14L10 28L0 14Z' fill='%23e5322d'/%3E%3Cpath d='M0 0L20 28M20 0L0 28' stroke='%23fff' stroke-width='.8' stroke-dasharray='2 1.5'/%3E%3C/svg%3E") center/1.09em 1.5em}
+.card.gap{background:#10291b22;border:2px dashed #10291b88;box-shadow:none}
+button.card:disabled{cursor:default;opacity:1}
+.card.can{box-shadow:0 0 0 3px #ffd83d,0 3px 8px #0007}
+@media(hover:hover){.card.can:hover{transform:translateY(-3px)}}
+.card.tip{box-shadow:0 0 0 5px var(--flag),0 0 0 8px #fff}
+.card.zero::after{content:"";position:absolute;inset:0;border-radius:inherit;border:.18em solid #2c8f4a}
+.cols{display:grid;grid-template-columns:repeat(3,1fr);text-align:center;font-weight:600;font-size:15px;margin-top:5px;text-shadow:0 1px 2px #0008}
+#green{background:var(--putt);color:var(--ink);border-radius:46% 54% 50% 50%/50% 46% 54% 50%;width:min(100%,560px);padding:18px clamp(20px,9vw,76px) 20px;text-align:center;box-shadow:0 0 0 8px #ffffff1f}
+#msg{margin:0 0 10px;font-weight:600;min-height:2.9em;display:grid;place-items:center;line-height:1.3}
+#piles{display:flex;justify-content:center;gap:16px;font-size:clamp(15px,2.2vw,17px)}
+#piles div{font:600 14px/1.3 Barlow,sans-serif;display:grid;gap:5px;justify-items:center}
+#piles .card{font-size:17px}
+.btn{background:var(--ink);color:#fff;padding:0 20px;margin-top:10px}
+.ghost{background:none;color:var(--ink);text-decoration:underline;text-underline-offset:3px;margin-top:4px}
+.ghost:disabled{visibility:hidden}
+#pin{position:absolute!important;right:9%;top:-46px;width:44px;pointer-events:none}
+aside{background:var(--paper);color:var(--ink);padding:18px 16px 26px}
+aside>*{max-width:640px;margin-inline:auto}
+h2{font-size:26px;line-height:1.05;margin:0 auto 10px}
+.scroll{overflow-x:auto}
+#score table{table-layout:fixed}#score th:first-child{width:78px}#score .t{width:46px}
+table{border-collapse:collapse;width:100%;margin-bottom:12px;font-size:15px}
+th,td{border:1px solid #10291b55;padding:3px 1px;text-align:center;height:34px}
+thead th{background:#1d6038;color:#fff}
+th:first-child{text-align:left;padding-left:6px;max-width:72px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+td{font:700 16px/1 Kalam,cursive;color:#29425e}
+td.sum{background:#1d603818;color:var(--ink)}
+td em{font-style:normal;display:inline-grid;place-items:center;min-width:24px;height:24px;border:2px solid var(--flag);border-radius:12px;padding:3px 2px 0}
+.note{font-size:14px;margin:0 auto}
+#online.has{background:var(--flag);color:#fff}
+.rows{list-style:none;padding:0!important;margin:0 0 12px}.rows li{display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:52px;margin:0;border-top:1px solid #10291b2b}.rows .btn{margin:0}
+.name .off{font:600 13px Barlow,sans-serif}
+dialog{border:0;border-radius:14px;background:var(--paper);color:var(--ink);width:min(520px,calc(100vw - 32px));max-height:88vh;padding:22px;overflow:auto}
+dialog::backdrop{background:#04140dbb}
+dialog label{display:flex;justify-content:space-between;align-items:center;gap:14px;min-height:48px;border-top:1px solid #10291b2b}
+select,input[type=text]{font:16px Barlow,sans-serif;min-height:44px;padding:0 10px;border:1px solid #10291b88;border-radius:8px;background:#fff;color:var(--ink);width:190px;flex:none}
+input[type=checkbox]{width:24px;height:24px;accent-color:#1d6038;flex:none}
+dialog li{margin-bottom:6px}dialog ul{padding-left:20px}
+[hidden]{display:none!important}
+@media(max-width:520px){header{padding:2px 6px 2px 16px;gap:0}h1{font-size:21px;text-transform:capitalize}header span span,h1 span,#new span{display:none}header button{font-size:17px}#net input{width:160px}header button{padding:0 9px}#hole{font-size:14px;margin:0}
+#table{padding:8px 12px 14px}#others{gap:4px}#others .grid{font-size:clamp(7.4px,2.25vw,11px)}#others .seat{padding:4px 3px 5px}#others .name{font-size:17px}
+#green{padding:14px 40px 10px}#msg{margin-bottom:6px;padding-inline:14px}#pin{right:10px;top:-8px;width:22px}
+#score{font-size:13px}#score th:first-child{width:64px;padding-left:4px}#score .t{width:36px}#score table{font-size:13px}#score td{font-size:14px}#score em{min-width:20px;height:22px;border-width:1.5px;padding-inline:0}}
+@media(min-width:1040px){html,body{height:100%}body{display:grid;grid-template-rows:auto 1fr}main{grid-template-columns:1fr 390px}aside{padding-top:26px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style></head><body>
+<header><h1><span>Six-card </span>golf</h1><span id="hole"></span><button id="online">Online</button><button id="rules">Rules</button><button id="new">New<span> game</span></button></header>
+<main>
+<section id="table" aria-label="Card table">
+<svg id="course" viewBox="0 0 800 700" preserveAspectRatio="xMidYMid slice" aria-hidden="true"></svg>
+<div id="others"></div>
+<div id="green">
+<svg id="pin" viewBox="0 0 44 100" aria-hidden="true"><ellipse cx="14" cy="95" rx="11" ry="4" fill="#10291b"/><path d="M14 95V5" stroke="#fff" stroke-width="4"/><path d="M16 5C26 0 32 14 43 8V30C32 36 26 22 16 28Z" fill="#e5322d"/><path d="M16 20C26 14 32 28 43 22V30C32 36 26 22 16 28Z" fill="#a81f1c"/></svg>
+<p id="msg" aria-live="polite"></p><div id="piles"></div><button id="next" class="btn" hidden></button><button id="sub" class="btn" hidden>Let the computer take over</button><button id="tip" class="ghost">Ask the caddie</button></div>
+<div id="mine"></div>
+</section>
+<aside><h2>Scorecard</h2><div id="score" class="scroll"></div><p class="note">Lowest total wins. A red ring marks the best score on each hole.</p></aside>
+</main>
+<dialog id="setup" aria-labelledby="st"><form id="form"><h2 id="st">New game</h2>
+<label>Play against <select id="mode"><option value="cpu">Computer</option><option value="pass">Friends, one device</option><option value="net">Friends, their own devices</option></select></label>
+<label class="count">Players <select id="n"><option>2</option><option selected>3</option><option>4</option></select></label>
+<label class="cpu">Computer skill <select id="skill"><option value="easy">Weekend golfer</option><option value="hard" selected>Club pro</option></select></label>
+<label class="pn">Player 1 <input type="text" id="p0" maxlength="12"></label><label class="pn">Player 2 <input type="text" id="p1" maxlength="12"></label><label class="pn">Player 3 <input type="text" id="p2" maxlength="12"></label><label class="pn">Player 4 <input type="text" id="p3" maxlength="12"></label>
+<label>Holes <select id="holes"><option>3</option><option selected>9</option><option>18</option></select></label>
+<label>One last turn for everyone else after a player finishes <input type="checkbox" id="last" checked></label>
+<label>Turn up a card when you discard a drawn one <input type="checkbox" id="flip"></label>
+<label>Two jokers: jokers −2, twos +2 <input type="checkbox" id="jokers"></label>
+<p class="note" id="warn">Starting replaces the game in progress.</p>
+<button class="btn" id="tee">Tee off</button> <button type="button" class="ghost" data-close>Cancel</button></form></dialog>
+<dialog id="net" aria-labelledby="nt"><h2 id="nt">Play online</h2><p id="nmsg" aria-live="polite"></p>
+<label id="nrow">Your name <input type="text" id="me" maxlength="12" autocomplete="nickname"></label>
+<label id="lrow">Table link <input type="text" id="link" readonly></label><button class="btn" id="copy">Copy link</button>
+<ul id="nlist" class="rows"></ul>
+<p class="note" id="nhow">To play from separate devices, invite each friend by email from this page's Share menu, then have everyone open it while signed in to Claude. The public link on its own lets people play solo but not join a table.</p>
+<button class="btn" id="host">Host a table</button><button class="btn" id="deal">Start the game</button> <button class="ghost" id="leave">Leave the table</button> <button class="ghost" data-close>Back</button></dialog>
+<dialog id="help" aria-labelledby="ht"><h2 id="ht">How to play</h2>
+<p>Finish with the lowest score. You have six cards in three columns of two, and begin each hole by turning up any two.</p>
+<ul><li><strong>On your turn</strong>, take the top card of the stock or the discard pile.</li><li><strong>Swap it</strong> for any of your six cards. The old card goes on the discard pile, and you can't peek first.</li><li><strong>Or discard it</strong>, but only if it came from the stock.</li><li><strong>Make column pairs.</strong> Two cards of the same rank, one above the other, score 0. That includes a pair of twos.</li><li><strong>The hole ends</strong> once a player's six cards are all face up. Normally everyone else gets one last turn first.</li></ul>
+<table><thead><tr><th>King</th><th>Ace</th><th>Two</th><th>3–10</th><th>Jack, Queen</th></tr></thead><tbody><tr><td>0</td><td>1</td><td>−2</td><td>Face</td><td>10</td></tr></tbody></table>
+<p class="note">With jokers in play, a joker is −2 and a two is +2.</p>
+<p class="note">Keyboard: S takes from the stock, D uses the discard pile, 1 to 6 pick your cards, C asks the caddie.</p>
+<button class="btn" data-close>Back to the game</button></dialog>
+<script>
+// ---- Rules engine and computer player (no page access) ----
+const DEF={mode:'cpu',n:3,skill:'hard',holes:9,last:true,flip:false,jokers:false,names:[]};
+const val=(r,o)=>r===0?-2:r===2?(o.jokers?2:-2):r===13?0:r>10?10:r;
+const col=(a,b,o)=>a===b?0:val(a,o)+val(b,o);
+const total=p=>p.scores.reduce((a,b)=>a+b,0);
+function score(cs,o){let t=0;for(let i=0;i<3;i++)t+=col(cs[i].r,cs[i+3].r,o);return t}
+function shown(cs,o){let t=0;for(let i=0;i<3;i++){const a=cs[i],b=cs[i+3];t+=a.up&&b.up?col(a.r,b.r,o):(a.up?val(a.r,o):0)+(b.up?val(b.r,o):0)}return t}
+function shuffle(a){for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+function newGame(o){
+  const cpu=['You','Birdie','Bogey','Mulligan'];
+  const G={o,hole:0,players:Array.from({length:o.n},(_,i)=>({name:o.mode==='cpu'?cpu[i]:(o.names[i]||'Player '+(i+1)),cpu:o.mode==='cpu'&&i>0,scores:[],cards:[]}))};
+  deal(G);return G}
+function deal(G){
+  const d=[];for(let s=0;s<4;s++)for(let r=1;r<14;r++)d.push({r,s});
+  if(G.o.jokers)d.push({r:0,s:0},{r:0,s:1});
+  shuffle(d);
+  for(const p of G.players)p.cards=d.splice(0,6).map(c=>({...c,up:false}));
+  Object.assign(G,{disc:[d.pop()],stock:d,held:null,from:null,closer:-1,phase:'flip',turn:G.hole%G.o.n,turns:0})}
+const allUp=p=>p.cards.every(c=>c.up);
+function endHole(G){for(const p of G.players){p.cards.forEach(c=>c.up=true);p.scores.push(score(p.cards,G.o))}
+  G.phase=G.hole+1>=G.o.holes?'done':'over'}
+function endTurn(G){
+  const p=G.players[G.turn];G.held=G.from=null;G.turns++;
+  if(!G.stock.length){const top=G.disc.pop();G.stock=shuffle(G.disc);G.disc=[top]}
+  if(G.closer<0&&allUp(p)){if(!G.o.last)return endHole(G);G.closer=G.turn}
+  G.turn=(G.turn+1)%G.o.n;
+  if(G.turn===G.closer)return endHole(G);
+  G.phase='draw'}
+// Moves: {k:'flip',i} {k:'stock'} {k:'disc'} {k:'back'} {k:'swap',i} {k:'toss'}. Returns false if illegal.
+function play(G,m){
+  const p=G.players[G.turn],c=p.cards[m.i];
+  if(m.k==='flip'){
+    if(!c||c.up)return false;
+    if(G.phase==='flipone'){c.up=true;endTurn(G);return true}
+    if(G.phase!=='flip')return false;
+    c.up=true;
+    if(p.cards.filter(x=>x.up).length===2){G.turn=(G.turn+1)%G.o.n;if(G.players[G.turn].cards.some(x=>x.up))G.phase='draw'}
+    return true}
+  if(G.phase==='draw'&&(m.k==='stock'||m.k==='disc')){G.held=(m.k==='stock'?G.stock:G.disc).pop();G.from=m.k;G.phase='place';return true}
+  if(G.phase!=='place')return false;
+  if(m.k==='back'&&G.from==='disc'){G.disc.push(G.held);G.held=G.from=null;G.phase='draw';return true}
+  if(m.k==='swap'&&c){G.disc.push({r:c.r,s:c.s});p.cards[m.i]={...G.held,up:true};endTurn(G);return true}
+  if(m.k==='toss'&&G.from==='stock'){G.disc.push(G.held);G.held=null;
+    if(G.o.flip&&p.cards.filter(x=>!x.up).length>1)G.phase='flipone';else endTurn(G);return true}
+  return false}
+// Online: what the host sends to friends. Face-down cards and the stock are never included.
+const PH=['flip','draw','place','flipone','over','done'],MK=['flip','stock','disc','back','swap','toss'];
+function pack(G){const c=x=>[x.r,x.s];return{o:[G.o.holes,+G.o.last,+G.o.flip,+G.o.jokers],h:G.hole,a:PH.indexOf(G.phase),u:G.turn,z:G.closer,w:G.turns,k:G.stock.length,d:G.disc.flatMap(c),e:G.held?c(G.held):0,f:G.from,p:G.players.map(p=>({n:p.name,c:+p.cpu,s:p.scores,k:p.cards.map(x=>x.up?c(x):0)}))}}
+// Rebuilds a game from a friend's message, or null if anything is malformed.
+function unpack(m){try{
+  const int=(x,a,b)=>{if(!Number.isInteger(x)||x<a||x>b)throw 0;return x},c=x=>({r:int(x[0],0,13),s:int(x[1],0,3)}),n=int(m.p.length,2,4),hole=int(m.h,0,17),disc=[];
+  int(m.d.length,0,108);for(let i=0;i<m.d.length;i+=2)disc.push(c([m.d[i],m.d[i+1]]));
+  return{o:{...DEF,mode:'net',n,holes:int(m.o[0],1,18),last:!!m.o[1],flip:!!m.o[2],jokers:!!m.o[3]},hole,phase:PH[int(m.a,0,5)],turn:int(m.u,0,n-1),closer:int(m.z,-1,n-1),turns:int(m.w,0,1e6),stock:Array(int(m.k,0,54)).fill(0),disc,held:m.e?c(m.e):null,from:m.f==='stock'||m.f==='disc'?m.f:null,
+   players:m.p.map(p=>{int(p.k.length,6,6);int(p.s.length,0,18);return{name:String(p.n).slice(0,12),cpu:!!p.c,scores:p.s.map(x=>int(x,-99,99)),cards:p.k.map(x=>x?{...c(x),up:true}:{r:0,s:0,up:false})}})}
+ }catch{return null}}
+const cleanMove=m=>m&&MK.includes(m.k)&&(!['flip','swap'].includes(m.k)||Number.isInteger(m.i)&&m.i>=0&&m.i<6)?{k:m.k,i:m.i}:null;
+// Chooses using only cards everyone can see.
+function think(G,skill){
+  const o=G.o,me=G.players[G.turn],left=Array(14).fill(4);left[0]=o.jokers?2:0;
+  const see=c=>left[c.r]--;G.disc.forEach(see);if(G.held)see(G.held);G.players.forEach(p=>p.cards.forEach(c=>c.up&&see(c)));
+  const N=left.reduce((a,b)=>a+b,0)||1,avg=f=>left.reduce((t,k,r)=>k?t+k/N*f(r):t,0),ev=avg(r=>val(r,o));
+  // In a long hole, stop hoping for better cards; past 20 rounds, commit so the hole always ends.
+  const rounds=G.turns/o.n,commit=rounds>20;
+  const lastLap=G.closer>=0||rounds>12,noise=()=>skill==='easy'?(Math.random()-.5)*9:0;
+  const exact=(a,b)=>a.up&&b.up?col(a.r,b.r,o):a.up||b.up?avg(r=>col((a.up?a:b).r,r,o)):2*ev;
+  const soft=v=>v>4?4+(v-4)*.6:v;
+  const est=(a,b)=>lastLap?exact(a,b):a.up&&b.up?(a.r===b.r?0:soft(val(a.r,o))+soft(val(b.r,o))):a.up||b.up?soft(val((a.up?a:b).r,o))*.85+3.6:7.6;
+  const sum=(cs,f)=>f(cs[0],cs[3])+f(cs[1],cs[4])+f(cs[2],cs[5]);
+  const rival=Math.min(...G.players.filter(p=>p!==me).map(p=>sum(p.cards,exact)))-(o.last?1.5:0);
+  const rate=cs=>{let v=sum(cs,est);if(!lastLap&&cs.every(c=>c.up)){const s=score(cs,o);v=s<rival?s-3:v+4+(s-rival)*.6-G.turns/o.n*.25}return v};
+  const best=(r,toss)=>{let b=toss&&!commit?{k:'toss',v:rate(me.cards)}:{v:1e9};
+    for(let i=0;i<6;i++){if(commit&&me.cards[i].up)continue;const cs=me.cards.slice();cs[i]={r,up:true};const v=rate(cs);if(v<b.v)b={k:'swap',i,v}}return b};
+  const down=me.cards.map((c,i)=>c.up?-1:i).filter(i=>i>=0);
+  if(G.phase==='flip'){const free=down.filter(i=>!me.cards[(i+3)%6].up);return{k:'flip',i:free[Math.floor(Math.random()*free.length)]}}
+  if(G.phase==='flipone')return{k:'flip',i:down.find(i=>!me.cards[(i+3)%6].up)??down[0]};
+  if(G.phase==='draw')return best(G.disc[G.disc.length-1].r,false).v+noise()<=avg(r=>best(r,true).v)?{k:'disc'}:{k:'stock'};
+  if(skill==='easy'&&Math.random()<.2){const i=down[0];if(i!==undefined&&val(G.held.r,o)<6)return{k:'swap',i}}
+  return best(G.held.r,G.from==='stock')}
+</script>
+<script>
+{
+const $=i=>document.getElementById(i),esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const neg=n=>String(n).replace('-','−'),pts=n=>neg(n)+(Math.abs(n)===1?' point':' points');
+const R=r=>['JKR','A',2,3,4,5,6,7,8,9,10,'J','Q','K'][r],S=['♠','♥','♣','♦'];
+const RN=r=>['joker','ace','two','three','four','five','six','seven','eight','nine','ten','jack','queen','king'][r];
+const label=c=>c.r?RN(c.r)+' of '+['spades','hearts','clubs','diamonds'][c.s]:'joker';
+const calm=matchMedia('(prefers-reduced-motion:reduce)');
+let G,solo,timer,tip=null;
+let N=null,room=null,netErr='',tables=[]; // N: the online table this page hosts or sits at
+const playing=()=>!!(N&&N.G),guest=()=>!!N&&N.role==='guest';
+const human=()=>!G.players[G.turn].cpu&&!['over','done'].includes(G.phase)&&(!playing()||G.turn===N.seat&&!N.lost&&N.sent!==N.v);
+const viewer=()=>playing()?N.seat:G.o.mode==='cpu'?0:G.turn;
+const nm=k=>playing()&&k===N.seat?'You':G.players[k].name;
+const away=k=>playing()&&k!==N.seat&&!G.players[k].cpu&&N.on[k]===false;
+const names=a=>a.length<2?a[0]:a.slice(0,-1).join(', ')+' and '+a[a.length-1];
+
+function face(c,{id,can,extra='',tag='button',say}={}){
+  const up=c&&c.up!==false,cls=!c?'gap':up?(c.s%2?'red':''):'back';
+  return `<${tag} class="card ${cls} ${can?'can':''} ${extra}" ${id?`id="${id}"`:''} ${tag==='button'?`${can?'':'disabled'} aria-label="${say||''}${c?(up?label(c):'face-down card'):'empty'}"`:`role="img" aria-label="${c?(up?label(c):'face-down card'):'empty'}"`}>${c&&up?`<span><b ${c.r?'':'style="font-size:1.6em"'}>${R(c.r)}</b><i>${c.r?S[c.s]:'★'}</i></span>`:''}</${tag}>`}
+
+function seat(p,k,big){
+  const act=big&&human()&&k===G.turn,t=tip&&act?tip:null;
+  const cards=p.cards.map((c,i)=>{const z=c.up&&p.cards[(i+3)%6].up&&c.r===p.cards[(i+3)%6].r;
+    const can=act&&(G.phase==='place'||(['flip','flipone'].includes(G.phase)&&!c.up));
+    return face(c,{id:`c-${k}-${i}`,can,tag:big?'button':'span',say:`Card ${i+1}, `,extra:(z?'zero ':'')+(t&&t.i===i?'tip':'')})}).join('');
+  const cols=big?`<div class="cols">${[0,1,2].map(i=>{const a=p.cards[i],b=p.cards[i+3];return`<span>${a.up&&b.up?(a.r===b.r?'Pair, 0':neg(col(a.r,b.r,G.o))):'&nbsp;'}</span>`}).join('')}</div>`:'';
+  return `<div class="seat ${k===G.turn&&!['over','done'].includes(G.phase)?'on':''}"><div class="name"><span>${esc(nm(k))}${away(k)?' <span class="off">away</span>':''}</span><span title="Points showing">${neg(shown(p.cards,G.o))}</span></div><div class="grid">${cards}</div>${cols}</div>`}
+
+function message(){
+  const p=G.players[G.turn],pn=nm(G.turn),who=G.o.mode==='pass'?p.name+': ':'';
+  if(guest()&&playing()&&N.lost)return `Waiting for ${N.hn} to reconnect.`;
+  if(G.phase==='over'||G.phase==='done'){
+    const done=G.phase==='done',sc=G.players.map(q=>done?total(q):q.scores[G.hole]),m=Math.min(...sc),w=G.players.map((q,i)=>i).filter(i=>sc[i]===m).map(nm);
+    const s=names(w),verb=w.length>1?(done?' tie for the win':' share the hole'):s==='You'?(done?' win the game':' win the hole'):(done?' wins the game':' wins the hole');
+    return `${s}${verb} with ${pts(m)}.${guest()?` Waiting for ${N.hn} to ${done?'start another game':'deal the next hole'}.`:''}`}
+  const lap=G.closer>=0?nm(G.closer)+' finished. '+'Last turn. ':'';
+  if(away(G.turn))return `${pn} is away. Waiting for them to come back.`;
+  if(p.cpu||playing()&&G.turn!==N.seat)return lap+(G.phase==='flip'?pn+' turns up two cards.':G.held?pn+(G.from==='disc'?' takes the discard.':' draws from the stock.'):p.cpu?pn+' is thinking.':`Waiting for ${pn} to play.`);
+  if(tip)return tip.text;
+  const n=p.cards.filter(c=>c.up).length;
+  return who+lap+({flip:n?'Turn up one more card.':'Turn up any two of your cards.',draw:'Take a card from the stock or the discard pile.',flipone:'Now turn up one of your cards.',place:G.from==='stock'?'Swap it for one of your cards, or discard it.':'Swap it for one of your cards, or put it back.'})[G.phase]}
+
+function card(){
+  const h=G.o.holes,parts=h===18?[[0,9,'Out'],[9,18,'In']]:[[0,h,'Total']];
+  const low=i=>Math.min(...G.players.map(p=>p.scores[i]));
+  return parts.map(([a,b,t])=>{const ix=Array.from({length:b-a},(_,i)=>a+i),all=t==='In';
+    return `<table><thead><tr><th>Hole</th>${ix.map(i=>`<th>${i+1}</th>`).join('')}<th class="t">${t}</th>${all?'<th class="t">Total</th>':''}</tr></thead><tbody>${G.players.map((p,k)=>`<tr><th scope="row">${esc(nm(k))}</th>${ix.map(i=>{const s=p.scores[i];return`<td>${s===undefined?'':s===low(i)?`<em>${neg(s)}</em>`:neg(s)}</td>`}).join('')}<td class="sum">${p.scores.length>a?neg(p.scores.slice(a,b).reduce((x,y)=>x+y,0)):''}</td>${all?`<td class="sum">${p.scores.length?neg(total(p)):''}</td>`:''}</tr>`).join('')}</tbody></table>`}).join('')}
+
+const tree=([x,y,r])=>`<ellipse cx="${x+r*.35}" cy="${y+r*.45}" rx="${r}" ry="${r*.9}" fill="#0004"/><circle cx="${x}" cy="${y}" r="${r}" fill="var(--tree)"/><circle cx="${x-r*.25}" cy="${y-r*.28}" r="${r*.62}" fill="var(--fair)" opacity=".75"/>`;
+const LAY=[
+ ['M250 760C160 560 260 440 400 350S650 180 560 -60','M-40 470C60 410 190 470 170 560S60 700 -40 680Z',[[660,440,64,30],[215,290,52,24]]],
+ ['M560 760C690 600 560 470 400 350S130 200 250 -60','M840 120C740 90 640 150 670 240S790 330 840 300Z',[[150,470,60,30],[610,400,48,24]]],
+ ['M400 760C330 600 480 480 400 350S330 120 420 -60','M-40 250C70 200 190 260 150 340S30 420 -40 400Z',[[650,300,66,30],[620,560,50,26]]]];
+function course(){
+  const [f,w,b]=LAY[G.hole%3],m=G.hole%6>2?'matrix(-1 0 0 1 800 0)':'';
+  $('course').innerHTML=`<g transform="${m}"><path d="${f}" fill="none" stroke="var(--fair)" stroke-width="330" stroke-linecap="round"/><path d="${f}" fill="none" stroke="#fff" stroke-opacity=".05" stroke-width="110"/><path d="${w}" fill="#0003" transform="translate(5 9)"/><path d="${w}" fill="var(--water)" stroke="var(--sand)" stroke-width="7"/>${b.map(([x,y,r,s])=>`<ellipse cx="${x}" cy="${y-4}" rx="${r+4}" ry="${s+3}" fill="#0004"/><ellipse cx="${x}" cy="${y}" rx="${r}" ry="${s}" fill="var(--sand)"/>`).join('')}${[[40,60,44],[105,30,34],[60,130,30],[745,600,48],[690,655,36],[770,510,32],[760,40,38],[30,640,40],[95,672,28]].map(tree).join('')}</g>`}
+
+function render(){
+  const v=viewer(),act=human(),foc=document.activeElement?.id,t=act&&tip;
+  $('hole').textContent=`Hole ${G.hole+1} of ${G.o.holes}`;
+  $('others').innerHTML=G.players.map((p,k)=>k===v?'':seat(p,k)).join('');
+  $('mine').innerHTML=seat(G.players[v],v,true);
+  $('msg').textContent=message();
+  const over=['over','done'].includes(G.phase),top=G.disc[G.disc.length-1],draw=act&&G.phase==='draw',place=act&&G.phase==='place';
+  $('piles').hidden=over;
+  $('piles').innerHTML=`<div>${face({up:false},{id:'stock',can:draw,say:'Stock, ',extra:t&&t.k==='stock'?'tip':''})}Stock, ${G.stock.length}</div><div>${face(G.held,{id:'held',tag:'span'})}In hand</div><div>${face(top,{id:'disc',can:draw||place,say:'Discard pile, ',extra:t&&['disc','toss'].includes(t.k)?'tip':''})}${place?(G.from==='stock'?'Discard it':'Put back'):'Discards'}</div>`;
+  $('next').hidden=!over||guest();$('sub').hidden=over||guest()||!away(G.turn);$('next').textContent=G.phase==='done'?'Play again':'Next hole';
+  $('tip').hidden=over||!$('sub').hidden;$('tip').disabled=!act||!!tip;
+  $('score').innerHTML=card();
+  if(foc&&$(foc)&&!$(foc).disabled)$(foc).focus({preventScroll:true});
+  if(!playing())store('golfGame',solo=G);
+  clearTimeout(timer);
+  if(!over&&G.players[G.turn].cpu&&!guest())timer=setTimeout(()=>go(think(G,G.o.skill)),G.phase==='flip'?420:G.phase==='place'?950:750)}
+
+const keys=()=>new Set(G.players.flatMap((p,k)=>p.cards.map((c,i)=>c.up?`c-${k}-${i}`:'')));
+// Runs a change to the game, then animates move m by player k.
+function show(k,m,change){
+  const from=m&&{stock:'stock',disc:'disc',swap:'held',toss:'held',back:'held'}[m.k],to=m&&{stock:'held',disc:'held',swap:`c-${k}-${m.i}`,toss:'disc',back:'disc'}[m.k];
+  const a=from&&$(from)?.getBoundingClientRect(),old=m&&m.k==='swap'&&$(`c-${k}-${m.i}`)?.getBoundingClientRect(),was=keys();
+  if(change()===false)return false;
+  tip=null;render();
+  if(calm.matches)return;
+  const fly=(id,r)=>{const e=$(id);if(!e||!r||!r.width)return;const b=e.getBoundingClientRect();if(!b.width)return;
+    e.animate([{transform:`translate(${r.x+r.width/2-b.x-b.width/2}px,${r.y+r.height/2-b.y-b.height/2}px) scale(${r.width/b.width})`,zIndex:5},{transform:'none',zIndex:5}],{duration:320,easing:'ease-out'})};
+  if(to)fly(to,a);if(old)fly('disc',old);
+  for(const id of keys())if(id&&!was.has(id)&&id!==to)$(id)?.animate([{transform:'scaleX(0)'},{transform:'none'}],{duration:260})}
+function go(m){
+  if(guest()){if(!human())return;N.sent=N.v;room?.presence({mv:{t:N.t,v:N.v,m}}).catch(()=>{});tip=null;render();return}
+  const k=G.turn;show(k,m,()=>{if(!play(G,m))return false;if(playing()){N.v++;N.last={k,m}}});
+  if(playing())publish()}
+
+function askTip(){
+  if(!human()||tip)return;
+  const m=think(G,'hard'),p=G.players[G.turn];
+  m.text=m.k==='flip'?'Caddie: turn up the marked card.':m.k==='stock'?'Caddie: that discard won\'t help much. Draw from the stock.':m.k==='disc'?`Caddie: take the ${RN(G.disc[G.disc.length-1].r)} from the discard pile.`:m.k==='toss'?'Caddie: discard it.':p.cards[(m.i+3)%6].up&&p.cards[(m.i+3)%6].r===G.held.r?'Caddie: swap it here to make a pair.':'Caddie: swap it for the marked card.';
+  tip=m;render()}
+function pick(id){
+  if(!human())return;
+  if(id==='stock')go({k:'stock'});
+  else if(id==='disc')go({k:G.phase==='draw'?'disc':G.from==='stock'?'toss':'back'});
+  else{const i=+id.split('-')[2];go({k:G.phase==='place'?'swap':'flip',i})}}
+function next(){if(guest())return;if(G.phase==='done')G=newGame(G.o);else if(G.phase==='over'){G.hole++;deal(G)}
+  if(playing()){N.G=G;N.v++;N.last=null;netTick()}tip=null;course();render();if(playing())publish()}
+
+// ---- Online tables: the host's page runs the game; friends' pages send moves ----
+const store=(k,v)=>{try{v==null?localStorage.removeItem(k):localStorage[k]=JSON.stringify(v)}catch{}};
+const load=k=>{try{return JSON.parse(localStorage[k])}catch{return null}};
+const BOOT=Date.now();
+// On the game's own server, a table is a link: /t/<code>. The server passes messages between its players.
+const LINK=!!window.GOLF_LINK;let CODE='';
+const code8=()=>[...crypto.getRandomValues(new Uint8Array(8))].map(x=>'abcdefghjkmnpqrstuvwxyz23456789'[x%31]).join('');
+function linkRoom(){
+  let key=load('golfKey');if(typeof key!=='string'){key=[...crypto.getRandomValues(new Uint8Array(16))].map(x=>x.toString(16).padStart(2,'0')).join('');store('golfKey',key)}
+  let list=[],me='',mine={},busy=false,dirty=false,cb=()=>{},drop;
+  const send=async()=>{if(busy||!me||!dirty)return;busy=true;dirty=false;let ok=false;const id=me;
+    try{const q=await fetch('/api/send',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({c:CODE,id,k:key,p:mine})});ok=q.ok||q.status===413||q.status===400}catch{}
+    busy=false;if(!ok){dirty=true;setTimeout(send,600)}else if(dirty)send()};
+  let es;const open=()=>{es=new EventSource(`/api/listen?c=${CODE}&k=${key}`);
+    es.onmessage=e=>{let d;try{d=JSON.parse(e.data)}catch{return}clearTimeout(drop);drop=0;
+      if(d.me!==me){me=d.me;dirty=true;send()}
+      list=d.peers.map(p=>({...p,sameTab:p.peer===me}));cb()};
+    es.onerror=()=>{if(!drop)drop=setTimeout(()=>{list=list.filter(p=>p.sameTab);cb()},3000);
+      if(es.readyState===2)setTimeout(open,2000)}};
+  open();
+  // Free hosts sleep when nothing comes in, so a page at a table checks in every 5 minutes.
+  setInterval(()=>{if(N){dirty=true;send()}},300000);
+  return{peers:()=>list,onPeers:f=>{cb=f;f()},presence:async p=>{mine={...mine};for(const k in p)if(p[k]===null)delete mine[k];else mine[k]=p[k];dirty=true;send()}}}
+const rid=()=>Math.random().toString(36).slice(2,10);
+const txt=(x,d)=>typeof x==='string'&&x.trim()?x.trim().slice(0,12):d;
+let ME=load('golfMe');if(!ME||!ME.id){ME={id:rid(),name:''};store('golfMe',ME)}
+const saveNet=()=>store('golfNet',N);
+// The host's public state. Presence is re-sent to newcomers and after a reconnect.
+function publish(){saveNet();
+  if(room&&N&&N.role==='host')room.presence({T:{t:N.t,b:BOOT,id:ME.id,nm:N.hn,a:N.G?'play':'lobby',v:N.v,l:N.last||0,on:N.on.map(Number),seats:N.seats.map(s=>({id:s.id,n:s.name})),...(N.G?{g:pack(N.G)}:{})}}).catch(e=>{netErr=e.message;panel()})}
+function netTick(){
+  if(!room)return;
+  const ps=room.peers().filter(p=>p.kind==='viewer'&&p.presence);
+  tables=ps.filter(p=>{const T=p.presence.T;return!p.sameTab&&T&&typeof T==='object'&&typeof T.t==='string'&&typeof T.id==='string'&&Array.isArray(T.seats)}).map(p=>({p,T:p.presence.T})).sort((a,b)=>(+b.T.b||0)-(+a.T.b||0));
+  if(N&&N.role==='host')hostTick(ps);else if(N)guestTick();
+  const open=tables.filter(x=>x.T.a==='lobby'&&x.T.id!==ME.id).length;
+  $('online').textContent=!N&&open?`Online (${open})`:N&&!N.G&&N.seats.length>1?`Table (${N.seats.length})`:'Online';$('online').classList.toggle('has',!N&&!!open);panel()}
+function hostTick(ps){
+  if(tables.some(x=>x.T.id===ME.id&&x.T.t===N.t&&x.T.b>BOOT)){room.presence({T:null}).catch(()=>{});N=null;G=solo;course();render();netErr='Your table is already open in another tab.';return}
+  const here=ps.filter(p=>{const j=p.presence.j;return!p.sameTab&&j&&j.t===N.t&&typeof j.id==='string'&&j.id!==ME.id}).map(p=>({id:p.presence.j.id.slice(0,16),by:p.by,name:txt(p.presence.j.nm,'Friend'),mv:p.presence.mv}));
+  const mine=s=>here.filter(h=>h.id===s.id&&h.by===s.by);
+  const was=JSON.stringify([N.seats,N.on]);
+  if(!N.G){N.seats=N.seats.filter((s,i)=>!i||mine(s).length);
+    for(const h of here)if(N.seats.length<4&&!N.seats.some(s=>s.id===h.id))N.seats.push({id:h.id,by:h.by,name:h.name})}
+  N.on=N.seats.map((s,i)=>!i||mine(s).length>0);
+  let dirty=was!==JSON.stringify([N.seats,N.on]);
+  if(N.G){N.G.players.forEach((p,i)=>{if(p.cpu&&N.on[i]){p.cpu=false;dirty=true}});
+    if(dirty)render();
+    const s=N.seats[N.G.turn];
+    if(N.G.turn>0&&!N.G.players[N.G.turn].cpu)for(const h of mine(s)){const m=h.mv&&h.mv.t===N.t&&h.mv.v===N.v&&cleanMove(h.mv.m);if(m){go(m);return}}}
+  if(dirty)publish()}
+function guestTick(){
+  const x=tables.find(x=>x.T.t===N.t&&x.T.id===N.hid&&(N.hby==null||x.p.by===N.hby));
+  if(!x){if(!N.lost){N.lost=true;if(N.G)render()}return}
+  const T=x.T;
+  if(T.a==='end')return quit(`${N.hn} closed the table.`);
+  const seat=T.seats.findIndex(s=>s&&s.id===ME.id);
+  if(seat<1){if(N.lost){N.lost=false;if(N.G)render()}if(T.a==='play'||T.seats.length>3)quit(T.a==='play'?'That game started without you.':'That table is full.');return}
+  const on=(Array.isArray(T.on)?T.on:[]).map(Boolean),side=N.lost||JSON.stringify(on)!==JSON.stringify(N.on);
+  N.lost=false;N.on=on;N.joined=true;N.seats=T.seats.slice(0,4).map(s=>({id:'',name:txt(s&&s.n,'Friend')}));
+  if(T.a!=='play')return;
+  const raw=JSON.stringify(T.g);if(raw===N.raw&&T.v===N.v){if(side)render();return}
+  const g=unpack(T.g);if(!g||seat>=g.players.length)return;
+  const first=!N.G,step=T.v===N.v+1,m=T.l&&step?cleanMove(T.l.m):null,k=m&&Number.isInteger(T.l.k)&&g.players[T.l.k]?T.l.k:0,hole=N.G&&N.G.hole;
+  const change=()=>{N.G=G=g;N.seat=seat;N.v=T.v;N.raw=raw};
+  if(first){change();$('net').close();$('setup').close();course();render()}
+  else{show(k,m,change);if(hole!==g.hole)course()}
+  store('golfNet',{...N,G:null,raw:'',v:0,sent:-1})}
+function quit(why){
+  if(room)(N&&N.role==='host'?room.presence({T:{t:N.t,id:ME.id,seats:[],a:'end'}}):room.presence({j:null,mv:null})).catch(()=>{});
+  N=null;store('golfNet',null);G=solo;netErr=why||'';course();render();panel();if(why&&!$('net').open)$('net').showModal()}
+const named=()=>{ME.name=$('me').value.trim();store('golfMe',ME);return ME.name||'Friend'};
+function join(x){const n=named();N={role:'guest',code:CODE,t:x.T.t,hid:x.T.id,hby:x.p.by,hn:txt(x.T.nm,'the host'),v:0,sent:-1,on:[],seats:[],seat:-1,lost:false,G:null};
+  netErr='';saveNet();room.presence({T:null,mv:null,j:{t:N.t,id:ME.id,nm:n}}).catch(e=>{netErr=e.message;panel()});panel()}
+function hostTable(o){const n=named();if(LINK)history.replaceState(null,'','/t/'+CODE);N={role:'host',code:CODE,t:rid(),hn:n,o,v:1,last:null,seat:0,seats:[{id:ME.id,by:null,name:n}],on:[true],G:null};netErr='';publish();netTick();panel()}
+function dealNet(){if(!N||N.seats.length<2)return;N.G=G=newGame({...N.o,mode:'net',n:N.seats.length,names:N.seats.map(s=>s.name)});N.v++;tip=null;$('net').close();course();render();publish();scrollTo(0,0)}
+let roomState='wait';
+function panel(){
+  const up=roomState==='on',lobby=N&&!N.G,ul=$('nlist'),rows=[];
+  $('nmsg').textContent=netErr||(roomState==='wait'?'Connecting…':!up?'Online play isn\'t available in this view.':
+    !N?(tables.some(x=>x.T.a==='lobby')?(LINK?'Enter your name and join.':'Join a table, or host your own.'):LINK?(location.pathname==='/'?'Host a table, then send your friends its link.':tables.some(x=>x.T.a==='play')?'This game has already started.':'This table isn\'t open right now. It will show up here when the host opens it.'):'No one is hosting right now. Host a table and your friends will see it here.'):
+    N.role==='host'?(lobby?(N.seats.length<2?'Your table is open. '+(LINK?'Send friends the link, and keep':'Keep')+' this page open while they join.':'Start when everyone is here. Up to four can play.'):'You\'re hosting. Keep this page open, because it runs the game.'):
+    N.lost?`Waiting for ${N.hn} to reconnect.`:lobby?(N.joined?`You're at the table. Waiting for ${N.hn} to start.`:'Taking a seat…'):`You're playing at ${N.hn}'s table.`);
+  if(up&&!N)for(const x of tables){if(x.T.a==='end')continue;const mine=x.T.id===ME.id,full=x.T.seats.length>3,ok=x.T.a==='lobby'&&!mine&&!full;
+    rows.push([`${txt(x.T.nm,'Friend')}'s table, ${x.T.seats.length} of 4 seated`,ok?()=>join(x):null,mine?'Open in another tab':x.T.a==='play'?'In play':full?'Full':''])}
+  if(N)N.seats.forEach((s,i)=>rows.push([s.name,null,(N.G?i===N.seat:N.role==='host'&&!i)?'You':N.on[i]===false?'Away':i?'':'Host']));
+  // Rebuild only on change, so a Join button is never replaced mid-tap.
+  const sig=JSON.stringify(rows.map(r=>[r[0],!!r[1],r[2]]))+tables.map(x=>x.p.peer+x.T.t);
+  if(ul.dataset.sig!==sig){ul.dataset.sig=sig;ul.replaceChildren(...rows.map(([t,fn,note])=>{const li=document.createElement('li'),a=document.createElement('span');a.textContent=t;li.append(a);
+    const b=document.createElement(fn?'button':'span');b.textContent=fn?'Join':note;if(fn){b.className='btn';b.onclick=fn}li.append(b);return li}))}
+  $('nrow').hidden=!!N||!up;$('nhow').hidden=!!N&&(!!N.G||N.role==='guest');$('host').hidden=!!N||!up||LINK&&tables.some(x=>x.T.a!=='end');
+  const sl=!!(LINK&&lobby&&N.role==='host');$('lrow').hidden=$('copy').hidden=!sl;if(sl)$('link').value=location.origin+'/t/'+CODE;
+  $('deal').hidden=!(lobby&&N.role==='host');$('deal').disabled=!N||N.seats.length<2;$('deal').style.opacity=$('deal').disabled?.45:1;
+  $('leave').hidden=!N;$('leave').textContent=N&&N.role==='host'?'Close the table':'Leave the table'}
+function openNet(){if(!$('me').value)$('me').value=ME.name;netTick();panel();if(!$('net').open)$('net').showModal();netErr=''}
+async function connect(){
+  const fail=()=>{room=null;roomState='off';if(guest()&&!N.lost){N.lost=true;if(N.G)render()}panel()};
+  if(LINK)room=linkRoom();else try{room=await window.claude?.use?.('room')}catch{}
+  if(!room)return fail();
+  roomState='on';
+  if(N&&N.role==='guest')room.presence({j:{t:N.t,id:ME.id,nm:ME.name||'Friend'}}).catch(()=>{});
+  room.onPeers(netTick,fail);
+  if(N&&N.role==='host')publish();
+  panel()}
+function sync(){const pass=$('mode').value==='pass';document.querySelectorAll('.pn').forEach((e,i)=>e.hidden=!pass||i>=+$('n').value);document.querySelector('.cpu').hidden=$('mode').value!=='cpu';
+  const net=$('mode').value==='net';document.querySelector('.count').hidden=$('warn').hidden=net;$('tee').textContent=net?'Open the table':'Tee off'}
+
+$('table').addEventListener('click',e=>{const b=e.target.closest('button.card');if(b&&!b.disabled)pick(b.id)});
+$('tip').onclick=askTip;$('next').onclick=next;
+$('rules').onclick=()=>$('help').showModal();
+$('online').onclick=openNet;$('host').onclick=()=>{named();$('net').close();setup('net')};$('deal').onclick=dealNet;$('link').onfocus=()=>$('link').select();
+$('copy').onclick=async()=>{let ok=true;try{await navigator.clipboard.writeText($('link').value)}catch{$('link').focus();$('link').select();try{ok=document.execCommand('copy')}catch{ok=false}}$('copy').textContent=ok?'Copied':'Press and hold the link to copy';setTimeout(()=>$('copy').textContent='Copy link',2000)};$('leave').onclick=()=>quit();
+$('sub').onclick=()=>{if(away(G.turn)){G.players[G.turn].cpu=true;render();publish()}};
+const setup=mode=>{const o=G.o;for(const k of['mode','n','skill','holes'])$(k).value=o[k];for(const k of['last','flip','jokers'])$(k).checked=o[k];for(let i=0;i<4;i++)$('p'+i).value=o.names[i]||'Player '+(i+1);if(mode)$('mode').value=mode;sync();$('setup').showModal()};
+$('new').onclick=()=>N?openNet():setup();
+$('mode').onchange=$('n').onchange=sync;
+document.querySelectorAll('[data-close]').forEach(b=>b.onclick=()=>b.closest('dialog').close());
+$('form').onsubmit=e=>{e.preventDefault();const o={mode:$('mode').value,n:+$('n').value,skill:$('skill').value,holes:+$('holes').value,last:$('last').checked,flip:$('flip').checked,jokers:$('jokers').checked,names:[0,1,2,3].map(i=>$('p'+i).value.trim())};
+  if(o.mode==='net'){$('setup').close();if(room){if(!$('me').value)$('me').value=ME.name;hostTable(o)}openNet();return}
+  G=newGame(o);tip=null;$('setup').close();course();render();scrollTo(0,0)};
+addEventListener('keydown',e=>{if(e.ctrlKey||e.metaKey||e.altKey||document.querySelector('dialog[open]'))return;
+  const k=e.key.toLowerCase(),id=k==='s'?'stock':k==='d'?'disc':/^[1-6]$/.test(k)?`c-${viewer()}-${k-1}`:'';
+  if(k==='c')askTip();else if(id&&$(id)&&!$(id).disabled)pick(id)});
+const start=d=>{const g=d&&d.G||load('golfGame'),n=d&&d.N||load('golfNet'),at=LINK&&location.pathname.match(/^\/t\/([a-z0-9]{8})$/);
+  if(LINK){CODE=at?at[1]:n&&n.code||code8();$('nhow').textContent='Host a table and send your friends its link. They can join from any device, with no account.'}
+  G=solo=g&&g.players&&g.o?g:newGame({...DEF});
+  if(n&&n.t&&n.role&&(!LINK||n.code===CODE)){
+    if(LINK)history.replaceState(null,'','/t/'+CODE);
+    N=n;if(N.role==='host'){if(N.G)G=N.G}else Object.assign(N,{G:null,raw:'',v:0,sent:-1,lost:true})}
+  course();render();connect();
+  if(LINK&&at&&!N)openNet()};
+const hot=window.claude?.hot;
+hot?.snapshot?.(()=>({G:solo,N}));
+if(hot?.ready)hot.ready(start);else start(hot?.data);
+}
+</script></body></html>

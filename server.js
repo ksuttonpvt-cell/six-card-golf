@@ -1,0 +1,61 @@
+// Six-card golf: serves the page and relays each table's messages between players.
+// No dependencies and nothing stored: the host's browser runs the game.
+const http = require('http'), fs = require('fs'), path = require('path'), crypto = require('crypto');
+const PORT = process.env.PORT || 3000, MAX_BODY = 6000, MAX_PEERS = 16, MAX_ROOMS = 1000;
+const CODE = /^[a-z0-9]{8}$/, KEY = /^[A-Za-z0-9-]{16,64}$/;
+const page = fs.readFileSync(path.join(__dirname, 'index.html'), 'utf8').replace('<head>', '<head><script>window.GOLF_LINK=true</script>');
+const rooms = new Map(); // code -> Map(peerId -> {res, by, presence, tokens, at})
+const hash = k => crypto.createHash('sha256').update(k).digest('hex').slice(0, 16);
+
+function cast(code) {
+  const room = rooms.get(code); if (!room || room.queued) return;
+  room.queued = setTimeout(() => { // group changes that arrive together
+    room.queued = null;
+    const list = [...room].map(([peer, p]) => ({ peer, by: p.by, kind: 'viewer', presence: p.presence }));
+    for (const [me, p] of room) p.res.write(`data: ${JSON.stringify({ me, peers: list })}\n\n`);
+  }, 15);
+}
+function listen(req, res, q) {
+  const code = q.get('c') || '', key = q.get('k') || '';
+  if (!CODE.test(code) || !KEY.test(key)) return end(res, 400);
+  let room = rooms.get(code);
+  if (!room) { if (rooms.size >= MAX_ROOMS) return end(res, 503); rooms.set(code, room = new Map()); }
+  if (room.size >= MAX_PEERS) return end(res, 503);
+  const id = crypto.randomBytes(8).toString('hex');
+  res.writeHead(200, { 'Content-Type': 'text/event-stream', 'Cache-Control': 'no-store', 'X-Accel-Buffering': 'no' });
+  room.set(id, { res, by: hash(key), presence: {}, tokens: 60, at: Date.now() });
+  const ping = setInterval(() => res.write(': ping\n\n'), 20000);
+  res.on('error', () => {});
+  res.on('close', () => { clearInterval(ping); room.delete(id); if (room.size) cast(code); else if (rooms.get(code) === room) rooms.delete(code); });
+  cast(code);
+}
+function update(req, res) {
+  let body = '', over = false;
+  req.setEncoding('utf8');
+  req.on('data', d => { if (!over && (body += d).length > MAX_BODY) { over = true; end(res, 413); req.destroy(); } });
+  req.on('error', () => {});
+  req.on('end', () => {
+    if (over) return;
+    let m; try { m = JSON.parse(body); } catch { return end(res, 400); }
+    if (!m || typeof m.k !== 'string' || !m.p || typeof m.p !== 'object' || Array.isArray(m.p)) return end(res, 400);
+    const p = rooms.get(m.c)?.get(m.id);
+    if (!p || p.by !== hash(m.k)) return end(res, 404);
+    const now = Date.now(); p.tokens = Math.min(60, p.tokens + (now - p.at) / 50); p.at = now; // about 20 a second
+    if (p.tokens < 1) return end(res, 429);
+    p.tokens--; p.presence = m.p; cast(m.c); end(res, 204);
+  });
+}
+const end = (res, code, text = '') => { if (!res.headersSent) res.writeHead(code, { 'Content-Type': 'text/plain' }); res.end(text); };
+const server = http.createServer((req, res) => {
+  let u; try { u = new URL(req.url, 'http://x'); } catch { return end(res, 400); }
+  if (req.method === 'POST' && u.pathname === '/api/send') return update(req, res);
+  if (req.method !== 'GET' && req.method !== 'HEAD') return end(res, 405);
+  if (u.pathname === '/api/listen' && req.method === 'GET') return listen(req, res, u.searchParams);
+  if (u.pathname === '/health') return end(res, 200, 'ok');
+  if (u.pathname === '/' || /^\/t\/[a-z0-9]{8}$/.test(u.pathname)) {
+    res.writeHead(200, { 'Content-Type': 'text/html; charset=utf-8', 'Cache-Control': 'no-cache', 'Referrer-Policy': 'no-referrer', 'X-Content-Type-Options': 'nosniff' });
+    return res.end(page);
+  }
+  end(res, 404, 'Not found');
+});
+server.listen(PORT, () => console.log(`Six-card golf is running on port ${PORT}`));
