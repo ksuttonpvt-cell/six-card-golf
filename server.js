@@ -1,6 +1,6 @@
 // Card games: serves the page and relays each table's messages between players.
 // No dependencies and nothing stored: the host's browser runs the game.
-const http = require('http'), fs = require('fs'), path = require('path'), crypto = require('crypto');
+const http = require('http'), os = require('os'), fs = require('fs'), path = require('path'), crypto = require('crypto');
 const PORT = process.env.PORT || 3000, MAX_BODY = 6000, MAX_PEERS = 30, MAX_ROOMS = 1000, QUIET = 40000;
 const CODE = /^[a-z0-9]{8}$/, KEY = /^[A-Za-z0-9-]{16,64}$/;
 const page = fs.readFileSync(path.join(__dirname, 'index.html'), 'utf8').replace('<head>', '<head><script>window.GOLF_LINK=true</script>');
@@ -11,8 +11,12 @@ function cast(code) {
   const room = rooms.get(code); if (!room || room.queued) return;
   room.queued = setTimeout(() => { // group changes that arrive together
     room.queued = null;
-    const list = [...room].map(([peer, p]) => ({ peer, by: p.by, kind: 'viewer', presence: p.presence }));
-    for (const [me, p] of room) p.res.write(`data: ${JSON.stringify({ me, peers: list })}\n\n`);
+    // `priv` holds something different for each person: only ever send people their own.
+    const list = to => [...room].map(([peer, p]) => {
+      const { priv, ...rest } = p.presence, own = priv && typeof priv === 'object' && Object.hasOwn(priv, to) ? priv[to] : undefined;
+      return { peer, by: p.by, kind: 'viewer', presence: own === undefined ? rest : { ...rest, priv: own } };
+    });
+    for (const [me, p] of room) p.res.write(`data: ${JSON.stringify({ me, peers: list(p.by) })}\n\n`);
   }, 15);
 }
 function listen(req, res, q) {
@@ -64,4 +68,11 @@ const server = http.createServer((req, res) => {
   }
   end(res, 404, 'Not found');
 });
-server.listen(PORT, () => console.log(`Card games are running on port ${PORT}`));
+server.on('error', e => { console.log(e.code === 'EADDRINUSE' ? `Port ${PORT} is already in use. Is the game already running?` : e.message); process.exit(1); });
+server.listen(PORT, () => {
+  console.log(`Card games are running on port ${PORT}`);
+  if (process.env.RENDER) return;
+  console.log(`\n  On this computer:       http://localhost:${PORT}`);
+  for (const a of Object.values(os.networkInterfaces()).flat()) if (a.family === 'IPv4' && !a.internal) console.log(`  Others on your Wi-Fi:   http://${a.address}:${PORT}`);
+  console.log('\nKeep this window open while you play. Close it to stop the server.');
+});
