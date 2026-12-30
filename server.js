@@ -1,7 +1,7 @@
 // Card games: serves the page and relays each table's messages between players.
 // No dependencies and nothing stored: the host's browser runs the game.
 const http = require('http'), fs = require('fs'), path = require('path'), crypto = require('crypto');
-const PORT = process.env.PORT || 3000, MAX_BODY = 6000, MAX_PEERS = 30, MAX_ROOMS = 1000;
+const PORT = process.env.PORT || 3000, MAX_BODY = 6000, MAX_PEERS = 30, MAX_ROOMS = 1000, QUIET = 40000;
 const CODE = /^[a-z0-9]{8}$/, KEY = /^[A-Za-z0-9-]{16,64}$/;
 const page = fs.readFileSync(path.join(__dirname, 'index.html'), 'utf8').replace('<head>', '<head><script>window.GOLF_LINK=true</script>');
 const rooms = new Map(); // code -> Map(peerId -> {res, by, presence, tokens, at})
@@ -23,10 +23,12 @@ function listen(req, res, q) {
   if (room.size >= MAX_PEERS) return end(res, 503);
   const id = crypto.randomBytes(8).toString('hex');
   res.writeHead(200, { 'Content-Type': 'text/event-stream', 'Cache-Control': 'no-store', 'X-Accel-Buffering': 'no' });
-  room.set(id, { res, by: hash(key), presence: {}, tokens: 60, at: Date.now() });
-  const ping = setInterval(() => res.write(': ping\n\n'), 20000);
+  const drop = () => { clearInterval(ping); if (!room.delete(id)) return; res.end(); if (room.size) cast(code); else if (rooms.get(code) === room) rooms.delete(code); };
+  room.set(id, { res, drop, by: hash(key), presence: {}, tokens: 60, at: Date.now(), seen: Date.now() });
+  // Hosting services can hold a closed page's connection open, so drop pages at a table that stop checking in.
+  const ping = setInterval(() => { const p = room.get(id); if (p && Object.keys(p.presence).length && Date.now() - p.seen > QUIET) return drop(); res.write('event: still\ndata: 1\n\n'); }, QUIET * .37);
   res.on('error', () => {});
-  res.on('close', () => { clearInterval(ping); room.delete(id); if (room.size) cast(code); else if (rooms.get(code) === room) rooms.delete(code); });
+  res.on('close', drop);
   cast(code);
 }
 function update(req, res) {
@@ -37,12 +39,16 @@ function update(req, res) {
   req.on('end', () => {
     if (over) return;
     let m; try { m = JSON.parse(body); } catch { return end(res, 400); }
-    if (!m || typeof m.k !== 'string' || !m.p || typeof m.p !== 'object' || Array.isArray(m.p)) return end(res, 400);
+    if (!m || typeof m.k !== 'string') return end(res, 400);
+    if (m.bye) { const g = rooms.get(m.c)?.get(m.id); if (g && g.by === hash(m.k)) g.drop(); return end(res, 204); }
+    if (!m.p || typeof m.p !== 'object' || Array.isArray(m.p)) return end(res, 400);
     const p = rooms.get(m.c)?.get(m.id);
     if (!p || p.by !== hash(m.k)) return end(res, 404);
     const now = Date.now(); p.tokens = Math.min(60, p.tokens + (now - p.at) / 50); p.at = now; // about 20 a second
     if (p.tokens < 1) return end(res, 429);
-    p.tokens--; p.presence = m.p; cast(m.c); end(res, 204);
+    p.tokens--; p.seen = now;
+    const next = JSON.stringify(m.p); if (next !== p.raw) { p.raw = next; p.presence = m.p; cast(m.c); }
+    end(res, 204);
   });
 }
 const end = (res, code, text = '') => { if (!res.headersSent) res.writeHead(code, { 'Content-Type': 'text/plain' }); res.end(text); };

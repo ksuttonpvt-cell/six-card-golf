@@ -607,7 +607,7 @@ const LINK=!!window.GOLF_LINK;let CODE='';
 const code8=()=>[...crypto.getRandomValues(new Uint8Array(8))].map(x=>'abcdefghjkmnpqrstuvwxyz23456789'[x%31]).join('');
 function linkRoom(){
   let key=load('golfKey');if(typeof key!=='string'){key=[...crypto.getRandomValues(new Uint8Array(16))].map(x=>x.toString(16).padStart(2,'0')).join('');store('golfKey',key)}
-  let list=[],me='',mine={},busy=false,dirty=false,cb=()=>{},drop;
+  let list=[],me='',mine={},busy=false,dirty=false,cb=()=>{},drop,still;
   const send=async()=>{if(busy||!me||!dirty)return;busy=true;dirty=false;let ok=false;const id=me;
     try{const q=await fetch('/api/send',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({c:CODE,id,k:key,p:mine})});ok=q.ok||q.status===413||q.status===400}catch{}
     busy=false;if(!ok){dirty=true;setTimeout(send,600)}else if(dirty)send()};
@@ -615,11 +615,13 @@ function linkRoom(){
     es.onmessage=e=>{let d;try{d=JSON.parse(e.data)}catch{return}clearTimeout(drop);drop=0;
       if(d.me!==me){me=d.me;dirty=true;send()}
       list=d.peers.map(p=>({...p,sameTab:p.peer===me}));cb()};
+    es.addEventListener('still',()=>still());
     es.onerror=()=>{if(!drop)drop=setTimeout(()=>{list=list.filter(p=>p.sameTab);cb()},3000);
       if(es.readyState===2)setTimeout(open,2000)}};
   open();
-  // Free hosts sleep when nothing comes in, so a page at a table checks in every 5 minutes.
-  setInterval(()=>{if(N){dirty=true;send()}},300000);
+  // Pages answer the server's regular 'still there?', so it can drop ones that have gone. This also keeps a free host awake.
+  still=()=>{if(Object.keys(mine).length){dirty=true;send()}};
+  addEventListener('pagehide',()=>{if(me)navigator.sendBeacon?.('/api/send',JSON.stringify({c:CODE,id:me,k:key,bye:1}))});
   return{peers:()=>list,onPeers:f=>{cb=f;f()},presence:async p=>{mine={...mine};for(const k in p)if(p[k]===null)delete mine[k];else mine[k]=p[k];dirty=true;send()}}}
 const rid=()=>Math.random().toString(36).slice(2,10);
 const txt=(x,d)=>typeof x==='string'&&x.trim()?x.trim().slice(0,12):d;
@@ -640,7 +642,7 @@ function netTick(){
   $('online').textContent=!N&&open?`Online (${open})`:N&&!N.G&&N.seats.length>1?`Table (${N.seats.length})`:'Online';$('online').classList.toggle('has',!N&&!!open);panel()}
 function hostTick(ps){
   if(tables.some(x=>x.T.id===ME.id&&x.T.t===N.t&&x.T.b>BOOT)){room.presence({T:null}).catch(()=>{});N=null;G=solos.golf;course();home(true);netErr='Your table is already open in another tab.';return}
-  const here=ps.filter(p=>{const j=p.presence.j;return!p.sameTab&&j&&j.t===N.t&&typeof j.id==='string'&&j.id!==ME.id}).map(p=>({id:p.presence.j.id.slice(0,16),by:p.by,pk:typeof p.presence.j.pk==='string'?p.presence.j.pk.slice(0,120):'',name:txt(p.presence.j.nm,'Friend'),mv:p.presence.mv}));
+  const here=ps.filter(p=>{const j=p.presence.j;return!p.sameTab&&j&&j.t===N.t&&typeof j.id==='string'&&j.id!==ME.id}).sort((a,b)=>(+b.presence.j.b||0)-(+a.presence.j.b||0)).map(p=>({id:p.presence.j.id.slice(0,16),by:p.by,pk:typeof p.presence.j.pk==='string'?p.presence.j.pk.slice(0,120):'',name:txt(p.presence.j.nm,'Friend'),mv:p.presence.mv}));
   const mine=s=>here.filter(h=>h.id===s.id&&h.by===s.by);
   const was=JSON.stringify([N.seats,N.on]);
   if(!N.G){N.seats=N.seats.filter((s,i)=>!i||mine(s).length);
@@ -689,7 +691,7 @@ function quit(why){
   N=null;store('golfNet',null);G=solos[gameOf()]||solos.golf;netErr=why||'';tip=null;course();render();home(true);panel();if(why&&!$('net').open)$('net').showModal()}
 const named=()=>{ME.name=$('me').value.trim();store('golfMe',ME);return ME.name||'Friend'};
 function join(x){const n=named();N={role:'guest',code:CODE,t:x.T.t,hid:x.T.id,hby:x.p.by,hn:txt(x.T.nm,'the host'),v:0,sent:-1,on:[],seats:[],seat:-1,lost:false,G:null};
-  netErr='';saveNet();room.presence({T:null,mv:null,j:{t:N.t,id:ME.id,nm:n,pk:PUB}}).catch(e=>{netErr=e.message;panel()});panel()}
+  netErr='';saveNet();room.presence({T:null,mv:null,j:{t:N.t,id:ME.id,nm:n,pk:PUB,b:BOOT}}).catch(e=>{netErr=e.message;panel()});panel()}
 function hostTable(o){const n=named();if(LINK)history.replaceState(null,'','/t/'+CODE);N={role:'host',code:CODE,t:rid(),hn:n,o,v:1,last:null,seat:0,seats:[{id:ME.id,by:null,name:n}],on:[true],G:null};netErr='';publish();netTick();panel()}
 function dealNet(){if(!N||N.seats.length<2)return;N.G=G=(N.o.game==='idiot'?idNew:newGame)({...N.o,mode:'net',n:N.seats.length,names:N.seats.map(s=>s.name)});N.v++;home(false);tip=null;$('net').close();course();render();publish();scrollTo(0,0)}
 let roomState='wait';
@@ -717,7 +719,7 @@ async function connect(){
   if(LINK)room=linkRoom();else try{room=await window.claude?.use?.('room')}catch{}
   if(!room)return fail();
   roomState='on';
-  if(N&&N.role==='guest')room.presence({j:{t:N.t,id:ME.id,nm:ME.name||'Friend',pk:PUB}}).catch(()=>{});
+  if(N&&N.role==='guest')room.presence({j:{t:N.t,id:ME.id,nm:ME.name||'Friend',pk:PUB,b:BOOT}}).catch(()=>{});
   room.onPeers(netTick,fail);
   if(N&&N.role==='host')publish();
   panel()}
@@ -759,7 +761,7 @@ const start=d=>{const g=d&&d.G||load('golfGame'),gi=d&&d.I||load('idiotGame'),n=
   let view='';try{view=sessionStorage.view||''}catch{}
   if(!N&&view==='idiot'&&solos.idiot)G=solos.idiot;
   atHome=!playing()&&(!view||!!at);document.body.classList.toggle('home',atHome);course();render();if(atHome)home(true);connect();
-  if(LINK&&at&&!N)openNet()};
+  if(guest()||LINK&&at&&!N)openNet()};
 const hot=window.claude?.hot;
 hot?.snapshot?.(()=>({G:solos.golf,I:solos.idiot,N}));
 if(hot?.ready)hot.ready(start);else start(hot?.data);
