@@ -1,6 +1,6 @@
-# Card games: Six-card golf and Idiot
+# Card games: Six-card golf, Idiot and Pyramid
 
-`index.html` holds both games. `server.js` lets friends join a table with just a link.
+`index.html` holds all three games. `server.js` lets friends join a table with just a link.
 
 Run it: `npm start`, then open http://localhost:3000
 

@@ -1,8 +1,8 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Golf and Idiot cards</title>
-<meta name="claude:search" content="Two card games in one place, with a start screen to choose between them. Six-card golf: swap cards for the lowest score, for up to eight players. Idiot, a seven-card relative of Pyramid, Palace and Shithead: get rid of every card, with 2s that skip, 4s that reverse and 10s that blow up the pile, for up to twelve players. Play the computer, share one device, or join friends at a live online table. Illustrated golf course and desert pyramid tables.">
+<title>Golf, Idiot and Pyramid</title>
+<meta name="claude:search" content="Three card games with a start screen to choose between them. Six-card golf: swap cards for the lowest score, up to eight players. Idiot: a fast seven-card shedding game where 2s skip, 4s reverse, 10s blow up the pile and anyone can jump in to finish four of a kind. Pyramid: the same cards dealt three down, three up and three in hand, like Palace or Shithead. Up to twelve players. Play the computer, share one device, or join friends at a live online table.">
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;600&family=Kalam:wght@700&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:light dark;--rough:light-dark(#1d6038,#0e3322);--fair:light-dark(#2a7842,#16482e);--putt:light-dark(#a5da78,#7fb45c);--tree:light-dark(#124a2b,#08251a);--sand:light-dark(#f0d9a0,#b79f6b);--water:light-dark(#3f9ccb,#1f5876);--flag:#e5322d;--ink:#10291b;--paper:light-dark(#ffffff,#e6ebe0);--bar:light-dark(#ffffff,#0a2418);--barink:light-dark(#10291b,#eef6ea)}
@@ -70,22 +70,23 @@ td em{font-style:normal;display:inline-grid;place-items:center;min-width:24px;he
 .quiet{background:none!important;color:inherit;box-shadow:inset 0 0 0 2px currentColor}
 #home,body.home main,body.home #hole,body.home #games,body.home #rules,body.home #new{display:none}
 body.home #home{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));min-height:calc(100vh - 52px)}
-.pick{position:relative;overflow:hidden;color:#fff;display:grid;align-content:end;justify-items:start;gap:10px;padding:24px max(20px,4vw) 30px;min-height:330px}
-.pick>*{position:relative}.pick svg{position:absolute;inset:0;width:100%;height:100%}
-.pick.golf{--g2:light-dark(#2a7842,#16482e);--g3:light-dark(#a5da78,#7fb45c);background:light-dark(#1d6038,#0e3322)}.pick.idiot{background:light-dark(#0c6b74,#07353f)}
+.pick{position:relative;overflow:hidden;color:#fff;display:grid;align-content:end;justify-items:start;gap:10px;padding:24px max(20px,4vw) 30px;min-height:290px}@media(min-width:712px) and (max-width:1051px){.pick.pyramid{grid-column:1/-1}}
+.pick::before{content:"";position:absolute;inset:35% 0 0;z-index:1;background:linear-gradient(#0000,#000a)}.pick>*{position:relative;z-index:2}.pick svg{z-index:0;position:absolute;inset:0;width:100%;height:100%}.pick .hat{inset:14px 12px auto auto;width:min(44%,260px);height:auto}
+.pick.golf{--g2:light-dark(#2a7842,#16482e);--g3:light-dark(#a5da78,#7fb45c);background:light-dark(#1d6038,#0e3322)}.pick.pyramid{background:light-dark(#0c6b74,#07353f)}.pick.idiot{background:light-dark(#b52c1a,#5e150c)}
 .pick h2{font-size:clamp(36px,5vw,52px);line-height:1;margin:0;text-shadow:0 2px 8px #0009}.pick p{margin:0;max-width:34ch;font-weight:600;text-shadow:0 1px 5px #000c}.pick>div:last-child{display:flex;flex-wrap:wrap;gap:10px}.pick .btn{margin:0;background:#fff;color:#10291b}.pick .quiet{background:#0007!important;color:#fff}
 .fan{display:flex;font-size:clamp(15px,2vw,22px);margin:0 0 8px 6px}.fan .card{margin-right:-1.3em;transform-origin:50% 120%}.fan .card:nth-child(1){transform:rotate(-12deg)}.fan .card:nth-child(2){transform:rotate(-4deg)}.fan .card:nth-child(3){transform:rotate(4deg)}.fan .card:nth-child(4){transform:rotate(12deg)}
-body[data-game=idiot]{--rough:light-dark(#0c6b74,#07353f);--sun:light-dark(#ffd166,#f1ecd2);--p1:light-dark(#a95a22,#4d2c18);--p2:light-dark(#c97a33,#6b3f20);--p3:light-dark(#d98a3d,#7d4b25);--dune:light-dark(#8a4317,#40210f);--dune2:light-dark(#6d3210,#301709)}
-[data-game=idiot] #green{background:light-dark(#fbe3b0,#e2c48a);border-radius:22px;padding:14px clamp(14px,4vw,40px) 14px;width:min(100%,520px)}[data-game=idiot] #pin,[data-game=golf] #dir,[data-game=golf] #acts{display:none}
-[data-game=idiot] #piles{gap:30px}[data-game=idiot] #piles .card{font-size:15px}[data-game=idiot] #green{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:0 10px;padding-block:10px}[data-game=idiot] #green>:is(#msg,#piles,#dir){flex:0 0 100%}[data-game=idiot] #msg{margin-bottom:6px}[data-game=idiot] #piles div{font-size:14px;gap:3px}[data-game=idiot] #tip{margin:0}[data-game=idiot] #dir{margin:2px 0 4px}
-@media(min-width:680px){[data-game=idiot].classic #mine .seat{display:grid;grid-template-columns:auto 1fr;gap:4px 26px;align-items:center}[data-game=idiot] #mine .name{grid-column:1/-1;margin:0}[data-game=idiot] #mine .tbl{grid-area:3/1;flex-wrap:nowrap}.cap{margin:0}.cap.c1{display:block!important;grid-area:2/1}.cap.c2{grid-area:2/2}.hnd{grid-area:3/2}.tn{display:none}[data-game=idiot] #mine .seat>.btn{margin:0;justify-self:center}}
-[data-game=idiot] #mine .grid{font-size:17px}[data-game=idiot] #mine{width:min(100%,640px)}[data-game=idiot] #mine .seat{background:#0006;padding:8px 10px 12px}
-.btn.jump{background:#d9291c!important;font-size:21px;min-height:50px;animation:hop .5s infinite alternate}@keyframes hop{to{box-shadow:0 0 0 7px #d9291c55}}@media(prefers-reduced-motion:reduce){.btn.jump{animation:none}}.card.hot{box-shadow:0 0 0 5px #d9291c,0 0 0 8px #fff}.seat .heap{justify-content:center}.seat .heap .card+.card{margin-left:-3.05em}[data-game=idiot]:not(.classic) #others .grid{display:block;width:auto}#others.many .seat{min-width:78px}
+body[data-game=idiot]{--rough:light-dark(#b52c1a,#5e150c);--ray:light-dark(#c93a25,#701c11)}
+body[data-game=pyramid]{--rough:light-dark(#0c6b74,#07353f);--sun:light-dark(#ffd166,#f1ecd2);--p1:light-dark(#a95a22,#4d2c18);--p2:light-dark(#c97a33,#6b3f20);--p3:light-dark(#d98a3d,#7d4b25);--dune:light-dark(#8a4317,#40210f);--dune2:light-dark(#6d3210,#301709)}
+[data-fam=idiot] #green{background:light-dark(#fbe3b0,#e2c48a);border-radius:22px;padding:14px clamp(14px,4vw,40px) 14px;width:min(100%,520px)}[data-fam=idiot] #pin,[data-game=golf] #dir,[data-game=golf] #acts{display:none}
+[data-fam=idiot] #piles{gap:30px}[data-fam=idiot] #piles .card{font-size:15px}[data-fam=idiot] #green{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:0 10px;padding-block:10px}[data-fam=idiot] #green>:is(#msg,#piles,#dir){flex:0 0 100%}[data-fam=idiot] #msg{margin-bottom:6px}[data-fam=idiot] #piles div{font-size:14px;gap:3px}[data-fam=idiot] #tip{margin:0}[data-fam=idiot] #dir{margin:2px 0 4px}
+@media(min-width:680px){[data-fam=idiot].classic #mine .seat{display:grid;grid-template-columns:auto 1fr;gap:4px 26px;align-items:center}[data-fam=idiot] #mine .name{grid-column:1/-1;margin:0}[data-fam=idiot] #mine .tbl{grid-area:3/1;flex-wrap:nowrap}.cap{margin:0}.cap.c1{display:block!important;grid-area:2/1}.cap.c2{grid-area:2/2}.hnd{grid-area:3/2}.tn{display:none}[data-fam=idiot] #mine .seat>.btn{margin:0;justify-self:center}}
+[data-fam=idiot] #mine .grid{font-size:17px}[data-fam=idiot] #mine{width:min(100%,640px)}[data-fam=idiot] #mine .seat{background:#0006;padding:8px 10px 12px}
+.btn.jump{background:#d9291c!important;font-size:21px;min-height:50px;animation:hop .5s infinite alternate}@keyframes hop{to{box-shadow:0 0 0 7px #d9291c55}}@media(prefers-reduced-motion:reduce){.btn.jump{animation:none}}.card.hot{box-shadow:0 0 0 5px #d9291c,0 0 0 8px #fff}.seat .heap{justify-content:center}.seat .heap .card+.card{margin-left:-3.05em}[data-fam=idiot]:not(.classic) #others .grid{display:block;width:auto}#others.many .seat{min-width:78px}
 .heap{display:flex}.heap .card+.card{margin-left:-2.7em}#dir{margin:6px 0 0;font-size:14px;font-weight:600;min-height:1.4em}#acts{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;min-height:44px}#acts .btn{margin:0;padding:0 16px}
 #boom{position:absolute!important;z-index:9;inset:0;margin:auto;width:150px;height:150px;display:grid;place-items:center;font:700 34px/1 "Barlow Condensed",sans-serif;color:#fff;background:#d9291c;clip-path:polygon(50% 0,61% 18%,80% 7%,81% 29%,100% 34%,87% 50%,100% 66%,81% 71%,80% 93%,61% 82%,50% 100%,39% 82%,20% 93%,19% 71%,0 66%,13% 50%,0 34%,19% 29%,20% 7%,39% 18%);pointer-events:none}
 .row{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;font-size:17px}.row .card{font-size:1em}.row.lots{font-size:14px}.cap.c1{display:none}.cap{text-align:center;font-weight:600;font-size:14px;margin:8px 0 5px}
 .card em{position:absolute;right:-.35em;top:-.4em;background:#10291b;color:#fff;font:700 max(13px,.85em)/1 Barlow,sans-serif;border-radius:1em;padding:.25em .45em}.card.dim{background:#c9c3b6}.card.sel{transform:translateY(-8px);box-shadow:0 0 0 4px #ffd83d,0 8px 12px #0007}.card.over{box-shadow:.22em .22em 0 -.02em #17407c,.24em .24em 0 .05em #fff}.btn.tip{outline:4px solid var(--flag)}
-.hold{font-size:14px;font-weight:600;text-align:center;margin-top:4px;text-shadow:0 1px 2px #000a}.hold.bad{background:#d9291c;border-radius:6px}.seat.gone{opacity:.65}table.st td{font-size:16px}#h-idiot td{font:15px/1.35 Barlow,sans-serif;color:inherit;padding:6px 8px;text-align:left}#h-idiot td:first-child{font-weight:600;white-space:nowrap}
+.hold{font-size:14px;font-weight:600;text-align:center;margin-top:4px;text-shadow:0 1px 2px #000a}.hold.bad{background:#d9291c;border-radius:6px}.seat.gone{opacity:.65}table.st td{font-size:16px}#h-idiot td,#h-pyramid td{font:15px/1.35 Barlow,sans-serif;color:inherit;padding:6px 8px;text-align:left}#h-idiot td:first-child,#h-pyramid td:first-child{font-weight:600;white-space:nowrap}
 .name .off{font:600 13px Barlow,sans-serif}
 dialog{border:0;border-radius:14px;background:var(--paper);color:var(--ink);width:min(520px,calc(100vw - 32px));max-height:88vh;padding:22px;overflow:auto}
 dialog::backdrop{background:#04140dbb}
@@ -103,10 +104,12 @@ dialog li{margin-bottom:6px}dialog ul{padding-left:20px}
 </style></head><body>
 <header><h1 id="title">Card games</h1><button id="games">Games</button><span id="hole"></span><button id="online">Online</button><button id="rules">Rules</button><button id="new">New<span> game</span></button></header>
 <section id="home" aria-label="Choose a game">
-<div class="pick golf"><svg viewBox="0 0 600 420" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><path d="M-20 440C120 300 300 330 420 240S560 80 640 40V440Z" fill="var(--g2)"/><ellipse cx="300" cy="300" rx="230" ry="74" fill="var(--g3)"/><path d="M-20 60C80 20 170 70 150 150S40 230 -20 210Z" fill="#3f9ccb" stroke="#f0d9a0" stroke-width="7"/><ellipse cx="520" cy="350" rx="58" ry="24" fill="#f0d9a0"/><ellipse cx="452" cy="286" rx="13" ry="5" fill="#10291b"/><path d="M452 286V96" stroke="#fff" stroke-width="6"/><path d="M455 98C480 84 496 116 526 100V146C496 162 480 130 455 144Z" fill="#e5322d"/></svg>
+<div class="pick golf"><svg viewBox="0 0 600 420" preserveAspectRatio="xMaxYMid slice" aria-hidden="true"><path d="M-20 440C120 300 300 330 420 240S560 80 640 40V440Z" fill="var(--g2)"/><ellipse cx="300" cy="300" rx="230" ry="74" fill="var(--g3)"/><path d="M-20 60C80 20 170 70 150 150S40 230 -20 210Z" fill="#3f9ccb" stroke="#f0d9a0" stroke-width="7"/><ellipse cx="520" cy="350" rx="58" ry="24" fill="#f0d9a0"/><ellipse cx="452" cy="286" rx="13" ry="5" fill="#10291b"/><path d="M452 286V96" stroke="#fff" stroke-width="6"/><path d="M455 98C480 84 496 116 526 100V146C496 162 480 130 455 144Z" fill="#e5322d"/></svg>
 <div class="fan" id="fan-golf"></div><h2>Six-card golf</h2><p>Swap cards, make pairs and finish with the lowest score. Up to 8 players.</p><div><button class="btn" id="go-golf">Play now</button><button class="btn quiet" id="set-golf">Set up a game</button></div></div>
-<div class="pick idiot"><svg viewBox="0 0 600 420" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><circle cx="486" cy="84" r="46" fill="#ffd166"/><path d="M40 330L300 60L390 330Z" fill="#d98a3d"/><path d="M300 60L560 330H390Z" fill="#a95a22"/><path d="M-20 320C140 280 300 350 460 310S600 300 640 320V440H-20Z" fill="#8a4317"/></svg>
-<div class="fan" id="fan-idiot"></div><h2>Idiot</h2><p>Get rid of every card. 2s skip, 4s reverse, 10s blow up the pile. Don't be last! Up to 12 players.</p><div><button class="btn" id="go-idiot">Play now</button><button class="btn quiet" id="set-idiot">Set up a game</button></div></div>
+<div class="pick idiot"><svg viewBox="0 0 600 420" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><g fill="#d8482f"><path d="M300 230L-60 60L-60 -80Z"/><path d="M300 230L40 -60L170 -60Z"/><path d="M300 230L250 -60L360 -60Z"/><path d="M300 230L440 -60L590 -60Z"/><path d="M300 230L680 -40L680 90Z"/><path d="M300 230L680 170L680 270Z"/><path d="M300 230L680 360L600 480Z"/><path d="M300 230L470 480L340 480Z"/><path d="M300 230L240 480L110 480Z"/><path d="M300 230L0 480L-60 380Z"/><path d="M300 230L-60 290L-60 170Z"/></g></svg><svg class="hat" viewBox="-140 -150 280 215" aria-hidden="true"><g transform="rotate(8)"><path d="M0 0C-14 -62 -70 -86 -112 -58C-84 -48 -78 -10 -70 34H70C78 -10 84 -48 112 -58C70 -86 14 -62 0 0Z" fill="#f4b41a"/><path d="M0 0C-14 -62 -70 -86 -112 -58C-84 -48 -78 -10 -70 34H0Z" fill="#1f5fa8"/><path d="M-34 34C-40 -30 -28 -92 0 -122C28 -92 40 -30 34 34Z" fill="#2fa36b"/><rect x="-76" y="28" width="152" height="24" rx="12" fill="#fff"/><g fill="#ffe27a" stroke="#7d1a10" stroke-width="3"><circle cx="-114" cy="-54" r="13"/><circle cx="114" cy="-54" r="13"/><circle cx="0" cy="-126" r="13"/></g></g></svg>
+<div class="fan" id="fan-idiot"></div><h2>Idiot</h2><p>Seven cards each, fast and loud. 2s skip, 4s reverse, 10s blow up the pile. Don't be last! Up to 12 players.</p><div><button class="btn" id="go-idiot">Play now</button><button class="btn quiet" id="set-idiot">Set up a game</button></div></div>
+<div class="pick pyramid"><svg viewBox="0 0 600 420" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><circle cx="486" cy="84" r="46" fill="#ffd166"/><path d="M40 330L300 60L390 330Z" fill="#d98a3d"/><path d="M300 60L560 330H390Z" fill="#a95a22"/><path d="M-20 320C140 280 300 350 460 310S600 300 640 320V440H-20Z" fill="#8a4317"/></svg>
+<div class="fan" id="fan-pyramid"></div><h2>Pyramid</h2><p>The slower burn: three cards face down, three face up, three in hand. The same specials as Idiot. Up to 12 players.</p><div><button class="btn" id="go-pyramid">Play now</button><button class="btn quiet" id="set-pyramid">Set up a game</button></div></div>
 </section>
 <main>
 <section id="table" aria-label="Card table">
@@ -120,7 +123,7 @@ dialog li{margin-bottom:6px}dialog ul{padding-left:20px}
 <aside><h2 id="sc">Scorecard</h2><div id="score" class="scroll"></div><p class="note" id="scn">Lowest total wins. A red ring marks the best score on each hole.</p></aside>
 </main>
 <dialog id="setup" aria-labelledby="st"><form id="form"><h2 id="st">New game</h2>
-<label>Game <select id="game"><option value="golf">Six-card golf</option><option value="idiot">Idiot</option></select></label>
+<label>Game <select id="game"><option value="golf">Six-card golf</option><option value="idiot">Idiot</option><option value="pyramid">Pyramid</option></select></label>
 <label>Play against <select id="mode"><option value="cpu">Computer</option><option value="pass">Friends, one device</option><option value="net">Friends, their own devices</option></select></label>
 <label class="count">Players <select id="n"><option>2</option><option selected>3</option><option>4</option><option>5</option><option>6</option><option>7</option><option>8</option><option>9</option><option>10</option><option>11</option><option>12</option></select></label>
 <label class="cpu">Computer skill <select id="skill"><option value="easy">Weekend golfer</option><option value="hard" selected>Club pro</option></select></label>
@@ -130,7 +133,6 @@ dialog li{margin-bottom:6px}dialog ul{padding-left:20px}
 <p class="note" id="dnote">Five or more players use at least two decks.</p>
 <label class="gf">One last turn for everyone else after a player finishes <input type="checkbox" id="last" checked></label>
 <label class="gf">Turn up a card when you discard a drawn one <input type="checkbox" id="flip"></label>
-<label class="idf">Deal <select id="classic"><option value="">Seven in hand</option><option value="1">Classic, 3-3-3</option></select></label>
 <label class="idf">Jump in to finish four of a kind <input type="checkbox" id="jump" checked></label>
 <label class="gf">Four of a kind scores −10, six scores −20 <input type="checkbox" id="four" checked></label>
 <label class="gf">Two jokers per deck: jokers −2, twos +2 <input type="checkbox" id="jokers"></label>
@@ -149,13 +151,21 @@ dialog li{margin-bottom:6px}dialog ul{padding-left:20px}
 <p class="note">With jokers in play, a joker is −2 and a two is +2.</p>
 <p class="note">Keyboard: S takes from the stock, D uses the discard pile, 1 to 6 pick your cards, C asks the caddie.</p>
 </div><div id="h-idiot">
-<p>Get rid of all your cards. The last player left holding any is the <strong>Idiot</strong>. It's a faster take on Pyramid.</p>
+<p>Get rid of all your cards. The last player left holding any is the <strong>Idiot</strong>. It's a faster version of Pyramid.</p>
 <ul><li><strong>Seven cards each.</strong> After you play, you draw back up to seven. Once the draw pile is gone, you play out what's in your hand.</li>
 <li><strong>To start</strong>, a card is turned face up and the first player plays on it. Play then goes around the table. A different player starts each round.</li><li><strong>On your turn</strong>, play a card equal to or higher than the top of the pile. You can play several of the same rank together. 3 is the lowest and ace is the highest.</li>
 <li><strong>Can't play?</strong> Pick up the whole pile. You don't draw again until you're back below seven. You can also pick up by choice.</li>
 <li><strong>Jump in!</strong> If the pile's top cards and yours make four of a kind, you can play yours at once, even out of turn. It blows up the pile and you go next.</li></ul>
 <table><thead><tr><th>Card</th><th>What it does</th></tr></thead><tbody><tr><td>2</td><td>Skips the next player. Two 2s skip two.</td></tr><tr><td>4</td><td>Reverses direction. The next 4 sends it back again. With two players left, it skips.</td></tr><tr><td>10</td><td>Blows up the pile, and you go again.</td></tr><tr><td>4 alike</td><td>Four of a kind in a row on the pile blows it up too.</td></tr></tbody></table>
-<ul><li><strong>2s, 4s and 10s</strong> can be played on anything. A 2 or a 4 doesn't change what has to be beaten: if there's an ace under it, the next player still has to beat the ace.</li><li><strong>You can't go out on an ace, 2, 4 or 10.</strong> If one of those is all you have left, you pick up the pile instead, or pass if there isn't one.</li><li><strong>Classic deal:</strong> a setup choice. Three cards face down, three face up and three in hand. Play your hand first, then the face-up cards, then the face-down ones without looking.</li></ul></div>
+<ul><li><strong>2s, 4s and 10s</strong> can be played on anything. A 2 or a 4 doesn't change what has to be beaten: if there's an ace under it, the next player still has to beat the ace.</li><li><strong>You can't go out on an ace, 2, 4 or 10.</strong> If one of those is all you have left, you pick up the pile instead, or pass if there isn't one.</li></ul></div>
+<div id="h-pyramid">
+<p>Get rid of all your cards. The first player out wins, and the last one left holding cards loses.</p>
+<ul><li><strong>Your cards:</strong> three face down, three face up on top of them, and three in your hand. Before play starts, you can swap cards between your hand and your face-up row.</li>
+<li><strong>To start</strong>, a card is turned face up and the first player plays on it. Play then goes around the table. A different player starts each round.</li><li><strong>On your turn</strong>, play a card equal to or higher than the top of the pile. You can play several of the same rank together. 3 is the lowest and ace is the highest.</li>
+<li><strong>Can't play?</strong> Pick up the whole pile. You don't draw again until you're back below three. You can also pick up by choice.</li>
+<li><strong>Order:</strong> play from your hand, drawing back up to three while the draw pile lasts. Then play your face-up cards, and last your face-down cards without looking.</li><li><strong>Jump in!</strong> If the pile's top cards and yours make four of a kind, you can play yours at once, even out of turn. It blows up the pile and you go next.</li></ul>
+<table><thead><tr><th>Card</th><th>What it does</th></tr></thead><tbody><tr><td>2</td><td>Skips the next player. Two 2s skip two.</td></tr><tr><td>4</td><td>Reverses direction. The next 4 sends it back again. With two players left, it skips.</td></tr><tr><td>10</td><td>Blows up the pile, and you go again.</td></tr><tr><td>4 alike</td><td>Four of a kind in a row on the pile blows it up too.</td></tr></tbody></table>
+<ul><li><strong>2s, 4s and 10s</strong> can be played on anything. A 2 or a 4 doesn't change what has to be beaten: if there's an ace under it, the next player still has to beat the ace.</li><li><strong>You can't go out on an ace, 2, 4 or 10.</strong> If one of those is all you have left, you pick up the pile instead, or pass if there isn't one.</li></ul></div>
 <button class="btn" data-close>Back to the game</button></dialog>
 <script>
 // ---- Rules engine and computer player (no page access) ----
@@ -430,7 +440,7 @@ function course(){
   $('course').innerHTML=`<g transform="${m}"><path d="${f}" fill="none" stroke="var(--fair)" stroke-width="330" stroke-linecap="round"/><path d="${f}" fill="none" stroke="#fff" stroke-opacity=".05" stroke-width="110"/><path d="${w}" fill="#0003" transform="translate(5 9)"/><path d="${w}" fill="var(--water)" stroke="var(--sand)" stroke-width="7"/>${b.map(([x,y,r,s])=>`<ellipse cx="${x}" cy="${y-4}" rx="${r+4}" ry="${s+3}" fill="#0004"/><ellipse cx="${x}" cy="${y}" rx="${r}" ry="${s}" fill="var(--sand)"/>`).join('')}${[[40,60,44],[105,30,34],[60,130,30],[745,600,48],[690,655,36],[770,510,32],[760,40,38],[30,640,40],[95,672,28]].map(tree).join('')}</g>`}
 
 function render(){
-  document.body.dataset.game=gameOf();$('title').textContent=atHome?'Card games':GN[gameOf()];if(gameOf()==='idiot')return renderI();
+  document.body.dataset.game=kind();document.body.dataset.fam=gameOf();$('title').textContent=atHome?'Card games':GN[kind()];if(gameOf()==='idiot')return renderI();
   $('sc').textContent='Scorecard';$('scn').textContent='Lowest total wins. A red ring marks the best score on each hole.';$('tip').textContent='Ask the caddie';
   const v=viewer(),act=human(),foc=document.activeElement?.id,t=act&&tip;
   $('hole').textContent=`Hole ${G.hole+1} of ${G.o.holes}`;
@@ -499,7 +509,7 @@ function evText(e){
 function messageI(v){
   if(guest()&&N.lost)return `Waiting for ${N.hn} to reconnect.`;
   const last=evText(G.ev)||(G.phase==='play'&&!G.turns&&G.pile.length?`${P1(idTop(G).r).replace(/^a/,'A')} is turned up to start. `:''),p=G.players[G.turn],me=G.players[v];
-  if(G.phase==='over'){const l=nm(G.order[G.order.length-1]),f=nm(G.order[0]);return `${G.ev&&G.ev.stuck?(G.ev.stuck===2?'That round went on too long, so fewest cards wins. ':'Only aces and specials are left, so nobody can go out. '):''}${f} ${f==='You'?'win':'wins'} the round. ${l} ${l==='You'?'are':'is'} the Idiot!${guest()?` Waiting for ${N.hn} to deal again.`:''}`}
+  if(G.phase==='over'){const l=nm(G.order[G.order.length-1]),f=nm(G.order[0]);return `${G.ev&&G.ev.stuck?(G.ev.stuck===2?'That round went on too long, so fewest cards wins. ':'Only aces and specials are left, so nobody can go out. '):''}${f} ${f==='You'?'win':'wins'} the round. ${l} ${l==='You'?'are':'is'} ${G.o.classic?'last.':'the Idiot!'}${guest()?` Waiting for ${N.hn} to deal again.`:''}`}
   if(tip)return tip.text;
   if(away(G.turn))return `${last}${nm(G.turn)} is away. Waiting for them to come back.`;
   if(G.phase==='swap')return me.ready?'Waiting for everyone to get ready.':'Swap any cards between your hand and your face-up row, then tap Ready.';
@@ -513,7 +523,7 @@ function messageI(v){
 // Small public view of a player: three table slots, and how many cards they hold.
 function seatI(p,k){
   const s=G.o.classic?[0,1,2].map(i=>face(p.up[i]||(p.down[i]?{up:false}:null),{tag:'span',extra:p.up[i]&&p.down[i]?'over':''})).join(''):`<span class="heap">${p.hand.slice(0,7).map(()=>face({up:false},{tag:'span'})).join('')||face(null,{tag:'span'})}</span>`,over=G.phase==='over',bad=over&&k===G.order[G.order.length-1];
-  const note=bad?'Idiot':p.place?NTH(p.place):G.phase==='swap'?(p.ready?'Ready':'Choosing'):p.hand.length?(G.o.classic?p.hand.length+' in hand':p.hand.length+(p.hand.length>1?' cards':' card')):'Hand empty';
+  const note=bad?lastName():p.place?NTH(p.place):G.phase==='swap'?(p.ready?'Ready':'Choosing'):p.hand.length?(G.o.classic?p.hand.length+' in hand':p.hand.length+(p.hand.length>1?' cards':' card')):'Hand empty';
   return `<div class="seat ${!over&&k===G.turn&&G.phase==='play'?'on':''} ${p.place&&!bad?'gone':''}" data-seat="${k}"><div class="name"><span>${esc(nm(k))}${away(k)?' <span class="off">away</span>':''}</span></div><div class="grid">${s}</div><div class="hold ${bad?'bad':''}">${note}</div></div>`}
 function mineI(p,v,act){
   const over=G.phase==='over',hide=G.o.mode==='pass'&&!over&&UI.open!==UI.key,z=idZone(p),opts=act&&G.phase==='play'?idOpts(G,v):[],J=hide?null:jumpI(),T=tip&&act?tip:null;
@@ -526,7 +536,7 @@ function mineI(p,v,act){
     const row=cs=>{const m=new Map();for(const c of[...cs].sort((a,b)=>HI(a.r)-HI(b.r)||a.s-b.s))m.has(c.r)?m.get(c.r).n++:m.set(c.r,{c,n:1});return[...m.values()].map(({c,n})=>{const o=opts.find(x=>x.r===c.r);return btn(c,'r'+c.r,!!o||!!J&&J.r===c.r,(act&&!o&&!over?'dim ':'')+(J&&J.r===c.r?'hot ':'')+(UI.sel===c.r?'sel':''),n>1?n:'')}).join('')};
     up=!G.o.classic?'':z==='up'&&(act||J)?row(p.up):[0,1,2].map(i=>p.up[i]?face(p.up[i],{tag:'span',extra:p.down[i]?'over':''}):p.down[i]?btn({up:false},'d'+i,act&&z==='down'):z?face(null,{tag:'span'}):'').join('');
     hand=hide?'':row(p.hand)}
-  const note=over?(p.place===G.players.length?'Idiot':NTH(p.place)):p.place?`Out ${NTH(p.place)}`:G.phase==='swap'?(p.ready?'Ready':'Face up on the table'):z==='hand'&&G.o.classic?'On the table':G.o.classic||over?'':p.hand.length+(p.hand.length>1?' cards':' card');
+  const note=over?(p.place===G.players.length?lastName():NTH(p.place)):p.place?`Out ${NTH(p.place)}`:G.phase==='swap'?(p.ready?'Ready':'Face up on the table'):z==='hand'&&G.o.classic?'On the table':G.o.classic||over?'':p.hand.length+(p.hand.length>1?' cards':' card');
   const tn=/table/.test(note);
   return `<div class="seat ${act?'on':''}" data-seat="${v}"><div class="name"><span>${esc(nm(v))}</span><span class="${tn?'tn':''}">${note}</span></div>${G.o.classic?`<div class="cap c1">${tn?note:''}</div><div class="row tbl">${up}</div>`:''}${hide?`<button class="btn" id="i-show">Show ${esc(p.name)}'s cards</button>`:hand?`${G.o.classic?'<div class="cap c2">In your hand</div>':''}<div class="row hnd ${new Set(p.hand.map(c=>c.r)).size>6?'lots':''}">${hand}</div>`:''}</div>`}
 function renderI(){
@@ -553,10 +563,10 @@ function renderI(){
   $('acts').innerHTML=a;
   $('next').hidden=!over||guest();$('next').textContent='Deal again';$('sub').hidden=over||guest()||!away(G.turn);
   $('tip').hidden=over||!$('sub').hidden;$('tip').disabled=!act||hide||!!tip;$('tip').textContent='Give me a hint';
-  $('sc').textContent='Standings';$('scn').textContent='First player out wins the round. The last one holding cards is the Idiot.';
-  $('score').innerHTML=`<table class="st"><thead><tr><th>Player</th><th>This round</th><th>Wins</th><th>Idiot</th></tr></thead><tbody>${G.players.map((q,k)=>`<tr><th scope="row">${esc(nm(k))}</th><td>${over&&k===G.order[n-1]?'Idiot':q.place?NTH(q.place):''}</td><td>${q.wins||''}</td><td>${q.idiot||''}</td></tr>`).join('')}</tbody></table>`;
+  $('sc').textContent='Standings';$('scn').textContent=`First player out wins the round. The last one holding cards ${G.o.classic?'loses':'is the Idiot'}.`;
+  $('score').innerHTML=`<table class="st"><thead><tr><th>Player</th><th>This round</th><th>Wins</th><th>${lastName()}</th></tr></thead><tbody>${G.players.map((q,k)=>`<tr><th scope="row">${esc(nm(k))}</th><td>${over&&k===G.order[n-1]?lastName():q.place?NTH(q.place):''}</td><td>${q.wins||''}</td><td>${q.idiot||''}</td></tr>`).join('')}</tbody></table>`;
   if(foc&&$(foc)&&!$(foc).disabled)$(foc).focus({preventScroll:true});
-  if(!playing()){solos.idiot=G;store('idiotGame',G)}
+  if(!playing()){solos[kind()]=G;store(kind()+'Game',G)}
   clearTimeout(timer);
   if(!over&&(!atHome||playing())&&G.players[G.turn].cpu&&!guest()){const quick=!playing()&&G.players[0].place;timer=setTimeout(()=>goI(G.turn,idThink(G,G.turn,G.o.skill)),G.phase==='swap'?80:quick?260:jumpI()?2600:1000)}
   // Computers may jump in too. Each decides once per move, after a human-sized pause.
@@ -597,6 +607,7 @@ function tipI(){
   else tip=m.k==='flip'?{text:'Hint: it\'s pure luck. Turn over any one.'}:m.k==='take'?{a:'take',text:'Hint: pick up the pile.'}:{text:'Hint: you have to pass.'};
   render()}
 function sceneI(){
+  if(!G.o.classic){let h='';for(let i=0;i<14;i++){const a=i*Math.PI/7,b=a+Math.PI/14,p=t=>`${(400+900*Math.cos(t)).toFixed(0)} ${(330+900*Math.sin(t)).toFixed(0)}`;h+=`<path d="M400 330L${p(a)}L${p(b)}Z" fill="var(--ray)"/>`}$('course').innerHTML=h;return}
   const pyr=(x,y,w,h,a,b)=>`<path d="M${x-w} ${y}L${x} ${y-h}L${x+w*.35} ${y}Z" fill="${a}"/><path d="M${x} ${y-h}L${x+w} ${y}H${x+w*.35}Z" fill="${b}"/>`;
   $('course').innerHTML=`<circle cx="640" cy="120" r="62" fill="var(--sun)"/><circle cx="640" cy="120" r="92" fill="var(--sun)" opacity=".18"/>${pyr(150,430,150,190,'var(--p2)','var(--p1)')}${pyr(690,440,190,240,'var(--p2)','var(--p1)')}${pyr(400,520,390,400,'var(--p3)','var(--p2)')}<path d="M-20 440C140 400 300 470 470 440S740 420 820 450V720H-20Z" fill="var(--dune)"/><path d="M-20 560C120 510 260 590 430 550S700 520 820 570V720H-20Z" fill="var(--dune2)"/>`}
 
@@ -614,22 +625,25 @@ function idUnpack(m,seat,hand){try{
   const int=(x,a,b)=>{if(!Number.isInteger(x)||x<a||x>b)throw 0;return x},n=int(m.p.length,2,IMAX),pile=unc(m.l,8),ln=int(m.ln,pile.length,208),e=m.ev;
   const seats=a=>{if(!Array.isArray(a)||a.length>n)throw 0;return a.map(x=>int(x,0,n-1))};
   if(!['swap','play','over'].includes(m.a)||m.q!==1&&m.q!==-1)throw 0;const order=seats(m.o);if(m.a==='over'&&order.length!==n)throw 0;
-  return{game:'idiot',o:{...IDEF,mode:'net',n,decks:int(m.d,1,4),classic:!!m.y?.[0],jump:m.y?.[1]!==0},round:int(m.rd,1,1e6),phase:m.a,turn:int(m.u,0,n-1),dir:m.q,stock:Array(int(m.k,0,208)).fill(0),pile:[...Array(ln-pile.length).fill({r:int(m.g,0,13)||2,s:0}),...pile],gone:int(m.b,0,208),order,turns:int(m.w,0,1e6),passes:int(m.x,0,99),
+  return{game:'idiot',o:{...IDEF,game:m.y?.[0]?'pyramid':'idiot',mode:'net',n,decks:int(m.d,1,4),classic:!!m.y?.[0],jump:m.y?.[1]!==0},round:int(m.rd,1,1e6),phase:m.a,turn:int(m.u,0,n-1),dir:m.q,stock:Array(int(m.k,0,208)).fill(0),pile:[...Array(ln-pile.length).fill({r:int(m.g,0,13)||2,s:0}),...pile],gone:int(m.b,0,208),order,turns:int(m.w,0,1e6),passes:int(m.x,0,99),
    ev:e?{k:int(e.k,0,n-1),t:['play','take','flip','pass','jump'].includes(e.t)?e.t:'pass',r:int(e.r??1,1,13),n:int(e.n??0,0,208),boom:int(e.boom||0,0,2),skip:e.skip?seats(e.skip):0,rev:!!e.rev,out:int(e.out||0,0,n),bad:!!e.bad,stuck:int(e.stuck||0,0,2)}:null,
    players:m.p.map((p,i)=>{const h=int(p.h,0,208),mine=i===seat?unc(hand,208):null;if(mine&&mine.length!==h)throw 0;return{name:String(p.n).slice(0,12),cpu:!!p.c,hand:mine||Array(h).fill({r:0,s:0}),up:unc(p.u,3),down:Array(int(p.d,0,3)).fill({r:0,s:0}),ready:!!p.r,place:int(p.f,0,n),wins:int(p.w,0,1e5),idiot:int(p.i,0,1e5)}})}
  }catch{return null}}
 const cleanI=m=>{if(!m||typeof m!=='object')return null;const i=x=>Number.isInteger(x);return m.k==='ready'&&Array.isArray(m.u)&&m.u.length===3?{k:'ready',u:m.u}:m.k==='play'&&i(m.r)&&i(m.n)?{k:'play',r:m.r,n:m.n}:m.k==='jump'&&i(m.r)?{k:'jump',r:m.r}:m.k==='flip'&&i(m.i)&&m.i>=0&&m.i<3?{k:'flip',i:m.i}:m.k==='take'||m.k==='pass'?{k:m.k}:null};
 
 // ---- Choosing a game ----
-const gameOf=()=>G.game==='idiot'?'idiot':'golf',GN={golf:'Six-card golf',idiot:'Idiot'},seatsFor=g=>g==='idiot'?IMAX:MAX;
-const solos={golf:null,idiot:null};let atHome=false;
+const gameOf=()=>G.game==='idiot'?'idiot':'golf',GN={golf:'Six-card golf',idiot:'Idiot',pyramid:'Pyramid'},GAMES=['golf','idiot','pyramid'];
+// gameOf is the engine; kind is the game a person picked. Idiot and Pyramid share an engine and differ in the deal.
+const isI=g=>g==='idiot'||g==='pyramid',kind=()=>gameOf()==='golf'?'golf':G.o.classic?'pyramid':'idiot',seatsFor=g=>isI(g)?IMAX:MAX;
+const defs=g=>g==='golf'?DEF:g==='pyramid'?{...IDEF,game:'pyramid',classic:true}:IDEF,lastName=()=>G.o.classic?'Last':'Idiot';
+const solos={golf:null,idiot:null,pyramid:null};let atHome=false;
 function home(on){
   atHome=on;document.body.classList.toggle('home',on);
-  for(const g of['golf','idiot']){const s=solos[g],going=s&&(g==='golf'?s.phase!=='done'&&(s.hole>0||s.turns>0||s.players.some(p=>p.cards.some(c=>c.up))):s.round>1||s.turns>0);$('go-'+g).textContent=going?'Continue':'Play now'}
-  try{on?sessionStorage.removeItem('view'):sessionStorage.view=gameOf()}catch{}
+  for(const g of GAMES){const s=solos[g],going=s&&(g==='golf'?s.phase!=='done'&&(s.hole>0||s.turns>0||s.players.some(p=>p.cards.some(c=>c.up))):s.round>1||s.turns>0||s.o.classic&&s.players.some(p=>!p.cpu&&p.ready));$('go-'+g).textContent=going?'Continue':'Play now'}
+  try{on?sessionStorage.removeItem('view'):sessionStorage.view=kind()}catch{}
   if(on){$('title').textContent='Card games';if(!playing())clearTimeout(timer)}else render()}
 function enter(g){if(N&&N.G){home(false);return}
-  if(!solos[g])solos[g]=g==='idiot'?idNew({...IDEF}):newGame({...DEF});
+  if(!solos[g])solos[g]=(isI(g)?idNew:newGame)({...defs(g)});
   G=solos[g];tip=null;home(false);course();render();scrollTo(0,0)}
 
 // ---- Online tables: the host's page runs the game; friends' pages send moves ----
@@ -704,7 +718,7 @@ function guestTick(){
   const on=(Array.isArray(T.on)?T.on:[]).map(Boolean),side=N.lost||JSON.stringify(on)!==JSON.stringify(N.on);
   N.lost=false;N.on=on;N.joined=true;N.seats=T.seats.slice(0,IMAX).map(s=>({id:'',name:txt(s&&s.n,'Friend')}));
   if(T.a!=='play')return;
-  if(T.gm==='idiot')return guestI(T,seat,side);
+  if(isI(T.gm))return guestI(T,seat,side);
   const raw=JSON.stringify(T.g);if(raw===N.raw&&T.v===N.v){if(side)render();return}
   const g=unpack(T.g);if(!g||seat>=g.players.length)return;
   const first=!N.G,step=T.v===N.v+1,m=T.l&&step?cleanMove(T.l.m):null,k=m&&Number.isInteger(T.l.k)&&g.players[T.l.k]?T.l.k:0,hole=N.G&&N.G.hole;
@@ -722,21 +736,21 @@ async function guestI(T,seat,side){
   store('golfNet',{...N,G:null,raw:'',v:0,sent:-1})}
 function quit(why){
   if(room)(N&&N.role==='host'?room.presence({T:{t:N.t,id:ME.id,seats:[],a:'end'}}):room.presence({j:null,mv:null})).catch(()=>{});
-  N=null;store('golfNet',null);G=solos[gameOf()]||solos.golf;netErr=why||'';tip=null;course();render();home(true);panel();if(why&&!$('net').open)$('net').showModal()}
+  N=null;store('golfNet',null);G=solos[kind()]||solos.golf;netErr=why||'';tip=null;course();render();home(true);panel();if(why&&!$('net').open)$('net').showModal()}
 const named=()=>{ME.name=$('me').value.trim();store('golfMe',ME);return ME.name||'Friend'};
 function join(x){const n=named();N={role:'guest',code:CODE,t:x.T.t,hid:x.T.id,hby:x.p.by,hn:txt(x.T.nm,'the host'),v:0,sent:-1,on:[],seats:[],seat:-1,lost:false,G:null};
   netErr='';saveNet();room.presence({T:null,mv:null,j:{t:N.t,id:ME.id,nm:n,pk:PUB,b:BOOT}}).catch(e=>{netErr=e.message;panel()});panel()}
 function hostTable(o){const n=named();if(LINK)history.replaceState(null,'','/t/'+CODE);N={role:'host',code:CODE,t:rid(),hn:n,o,v:1,last:null,seat:0,seats:[{id:ME.id,by:null,name:n}],on:[true],G:null};netErr='';publish();netTick();panel()}
-function dealNet(){if(!N||N.seats.length<2)return;N.G=G=(N.o.game==='idiot'?idNew:newGame)({...N.o,mode:'net',n:N.seats.length,names:N.seats.map(s=>s.name)});N.v++;home(false);tip=null;$('net').close();course();render();publish();scrollTo(0,0)}
+function dealNet(){if(!N||N.seats.length<2)return;N.G=G=(isI(N.o.game)?idNew:newGame)({...N.o,mode:'net',n:N.seats.length,names:N.seats.map(s=>s.name)});N.v++;home(false);tip=null;$('net').close();course();render();publish();scrollTo(0,0)}
 let roomState='wait';
 function panel(){
   const up=roomState==='on',lobby=N&&!N.G,ul=$('nlist'),rows=[];
   $('nmsg').textContent=netErr||(roomState==='wait'?'Connecting…':!up?'Online play isn\'t available in this view.':
     !N?(tables.some(x=>x.T.a==='lobby')?(LINK?'Enter your name and join.':'Join a table, or host your own.'):LINK?(location.pathname==='/'?'Host a table, then send your friends its link.':tables.some(x=>x.T.a==='play')?'This game has already started.':'This table isn\'t open right now. It will show up here when the host opens it.'):'No one is hosting right now. Host a table and your friends will see it here.'):
-    N.role==='host'?(lobby?(N.seats.length<2?'Your table is open. '+(LINK?'Send friends the link, and keep':'Keep')+' this page open while they join.':'Start when everyone is here. Up to '+(N.o.game==='idiot'?'twelve':'eight')+' can play.'):'You\'re hosting. Keep this page open, because it runs the game.'):
+    N.role==='host'?(lobby?(N.seats.length<2?'Your table is open. '+(LINK?'Send friends the link, and keep':'Keep')+' this page open while they join.':'Start when everyone is here. Up to '+(isI(N.o.game)?'twelve':'eight')+' can play.'):'You\'re hosting. Keep this page open, because it runs the game.'):
     N.lost?`Waiting for ${N.hn} to reconnect.`:lobby?(N.joined?`You're at the table. Waiting for ${N.hn} to start.`:'Taking a seat…'):`You're playing at ${N.hn}'s table.`);
   if(up&&!N)for(const x of tables){if(x.T.a==='end')continue;const mine=x.T.id===ME.id,full=x.T.seats.length>=seatsFor(x.T.gm),ok=x.T.a==='lobby'&&!mine&&!full;
-    rows.push([`${txt(x.T.nm,'Friend')}'s ${x.T.gm==='idiot'?'Idiot':'golf'} table, ${x.T.seats.length} of ${seatsFor(x.T.gm)} seated`,ok?()=>join(x):null,mine?'Open in another tab':x.T.a==='play'?'In play':full?'Full':''])}
+    rows.push([`${txt(x.T.nm,'Friend')}'s ${x.T.gm==='pyramid'?'Pyramid':x.T.gm==='idiot'?'Idiot':'golf'} table, ${x.T.seats.length} of ${seatsFor(x.T.gm)} seated`,ok?()=>join(x):null,mine?'Open in another tab':x.T.a==='play'?'In play':full?'Full':''])}
   if(N)N.seats.forEach((s,i)=>rows.push([s.name,null,(N.G?i===N.seat:N.role==='host'&&!i)?'You':N.on[i]===false?'Away':i?'':'Host']));
   // Rebuild only on change, so a Join button is never replaced mid-tap.
   const sig=JSON.stringify(rows.map(r=>[r[0],!!r[1],r[2]]))+tables.map(x=>x.p.peer+x.T.t);
@@ -758,46 +772,47 @@ async function connect(){
   if(N&&N.role==='host')publish();
   panel()}
 function sync(){
-  const id=$('game').value==='idiot',mode=$('mode').value,net=mode==='net',max=id?IMAX:MAX,n=$('n');
+  const id=isI($('game').value),pyr=$('game').value==='pyramid',mode=$('mode').value,net=mode==='net',max=id?IMAX:MAX,n=$('n');
   [...n.options].forEach(o=>o.hidden=o.disabled=+o.value>max);if(+n.value>max)n.value=max;
   document.querySelectorAll('.pn').forEach((e,i)=>e.hidden=mode!=='pass'||i>=+n.value);document.querySelector('.cpu').hidden=mode!=='cpu';
   document.querySelectorAll('.gf').forEach(e=>e.hidden=id);document.querySelectorAll('.idf').forEach(e=>e.hidden=!id);$('skill').options[0].textContent=id?'Easygoing':'Weekend golfer';$('skill').options[1].textContent=id?'Card shark':'Club pro';
   document.querySelector('.count').hidden=$('warn').hidden=net;
-  const need=net?1:id?idDecks(+n.value,$('classic').value==='1'):minDecks(+n.value);[...$('decks').options].forEach(o=>o.disabled=+o.value<need);if(+$('decks').value<need)$('decks').value=need;
-  $('dnote').textContent=id?($('classic').value==='1'?'Five or more players use at least two decks, and nine or more use three.':'Six or more players use at least two decks, and eleven or more use three.'):'Five or more players use at least two decks.';$('dnote').hidden=!net&&need<2;
+  const need=net?1:id?idDecks(+n.value,pyr):minDecks(+n.value);[...$('decks').options].forEach(o=>o.disabled=+o.value<need);if(+$('decks').value<need)$('decks').value=need;
+  $('dnote').textContent=id?(pyr?'Five or more players use at least two decks, and nine or more use three.':'Six or more players use at least two decks, and eleven or more use three.'):'Five or more players use at least two decks.';$('dnote').hidden=!net&&need<2;
   $('tee').textContent=net?'Open the table':id?'Deal':'Tee off'}
 
 $('table').addEventListener('click',e=>{const b=e.target.closest('button.card,[id^="i-"]');if(b&&!b.disabled)pick(b.id)});
 $('tip').onclick=askTip;$('next').onclick=next;
-$('rules').onclick=()=>{for(const g of['golf','idiot'])$('h-'+g).hidden=g!==gameOf();$('ht').textContent='How to play '+(gameOf()==='idiot'?'Idiot':'golf');$('help').showModal();$('help').scrollTop=0};
+$('rules').onclick=()=>{for(const g of GAMES)$('h-'+g).hidden=g!==kind();$('ht').textContent='How to play '+(kind()==='golf'?'golf':GN[kind()]);$('help').showModal();$('help').scrollTop=0};
 $('games').onclick=()=>home(true);
-for(const g of['golf','idiot']){$('go-'+g).onclick=()=>enter(g);$('set-'+g).onclick=()=>N?openNet():setup(null,g)}
-$('fan-golf').innerHTML=[[13,3],[7,1],[7,2],[2,0]].map(([r,s])=>face({r,s},{tag:'span'})).join('');$('fan-idiot').innerHTML=[[2,1],[4,0],[10,3],[1,2]].map(([r,s])=>face({r,s},{tag:'span'})).join('');
+for(const g of GAMES){$('go-'+g).onclick=()=>enter(g);$('set-'+g).onclick=()=>N?openNet():setup(null,g)}
+$('fan-golf').innerHTML=[[13,3],[7,1],[7,2],[2,0]].map(([r,s])=>face({r,s},{tag:'span'})).join('');$('fan-idiot').innerHTML=[[7,1],[7,2],[7,3],[7,0]].map(([r,s])=>face({r,s},{tag:'span'})).join('');$('fan-pyramid').innerHTML=[[2,1],[4,0],[10,3],[1,2]].map(([r,s])=>face({r,s},{tag:'span'})).join('');
 $('online').onclick=openNet;$('host').onclick=()=>{named();$('net').close();setup('net')};$('deal').onclick=dealNet;$('link').onfocus=()=>$('link').select();
 $('copy').onclick=async()=>{let ok=true;try{await navigator.clipboard.writeText($('link').value)}catch{$('link').focus();$('link').select();try{ok=document.execCommand('copy')}catch{ok=false}}$('copy').textContent=ok?'Copied':'Press and hold the link to copy';setTimeout(()=>$('copy').textContent='Copy link',2000)};$('leave').onclick=()=>quit();
 $('sub').onclick=()=>{if(away(G.turn)){G.players[G.turn].cpu=true;render();publish()}};
-const setup=(mode,g=gameOf())=>{const o=(gameOf()===g?G:solos[g])?.o||(g==='idiot'?IDEF:DEF);$('game').value=g;for(const k of['mode','n','skill','holes'])$(k).value=o[k]??DEF[k];$('decks').value=o.decks||1;$('classic').value=o.classic?'1':'';$('jump').checked=o.jump!==false;for(const k of['last','flip','jokers','four'])$(k).checked=o[k]??DEF[k];for(let i=0;i<IMAX;i++)$('p'+i).value=o.names[i]||'Player '+(i+1);if(mode)$('mode').value=mode;sync();$('setup').showModal()};
+const setup=(mode,g=kind())=>{const o=(kind()===g?G:solos[g])?.o||defs(g);$('game').value=g;for(const k of['mode','n','skill','holes'])$(k).value=o[k]??DEF[k];$('decks').value=o.decks||1;$('jump').checked=o.jump!==false;for(const k of['last','flip','jokers','four'])$(k).checked=o[k]??DEF[k];for(let i=0;i<IMAX;i++)$('p'+i).value=o.names[i]||'Player '+(i+1);if(mode)$('mode').value=mode;sync();$('setup').showModal()};
 $('new').onclick=()=>N?openNet():setup();
-$('mode').onchange=$('n').onchange=$('game').onchange=$('classic').onchange=sync;
+$('mode').onchange=$('n').onchange=$('game').onchange=sync;
 document.querySelectorAll('[data-close]').forEach(b=>b.onclick=()=>b.closest('dialog').close());
-$('form').onsubmit=e=>{e.preventDefault();const o={game:$('game').value,classic:!!$('classic').value,jump:$('jump').checked,mode:$('mode').value,n:+$('n').value,skill:$('skill').value,holes:+$('holes').value,last:$('last').checked,flip:$('flip').checked,jokers:$('jokers').checked,four:$('four').checked,decks:+$('decks').value,names:Array.from({length:IMAX},(_,i)=>$('p'+i).value.trim())};
+$('form').onsubmit=e=>{e.preventDefault();const o={game:$('game').value,classic:$('game').value==='pyramid',jump:$('jump').checked,mode:$('mode').value,n:+$('n').value,skill:$('skill').value,holes:+$('holes').value,last:$('last').checked,flip:$('flip').checked,jokers:$('jokers').checked,four:$('four').checked,decks:+$('decks').value,names:Array.from({length:IMAX},(_,i)=>$('p'+i).value.trim())};
   if(o.mode==='net'){$('setup').close();if(room){if(!$('me').value)$('me').value=ME.name;hostTable(o)}openNet();return}
-  G=solos[o.game]=(o.game==='idiot'?idNew:newGame)(o);tip=null;UI.open='';$('setup').close();home(false);course();render();scrollTo(0,0)};
+  G=solos[o.game]=(isI(o.game)?idNew:newGame)(o);tip=null;UI.open='';$('setup').close();home(false);course();render();scrollTo(0,0)};
 addEventListener('keydown',e=>{if(e.ctrlKey||e.metaKey||e.altKey||document.querySelector('dialog[open]')||atHome||gameOf()==='idiot')return;
   const k=e.key.toLowerCase(),id=k==='s'?'stock':k==='d'?'disc':/^[1-6]$/.test(k)?`c-${viewer()}-${k-1}`:'';
   if(k==='c')askTip();else if(id&&$(id)&&!$(id).disabled)pick(id)});
-const start=d=>{const g=d&&d.G||load('golfGame'),gi=d&&d.I||load('idiotGame'),n=d&&d.N||load('golfNet'),at=LINK&&location.pathname.match(/^\/t\/([a-z0-9]{8})$/);
+const start=d=>{const g=d&&d.G||load('golfGame'),n=d&&d.N||load('golfNet'),at=LINK&&location.pathname.match(/^\/t\/([a-z0-9]{8})$/);
   if(LINK){CODE=at?at[1]:n&&n.code||code8();$('nhow').textContent='Host a table and send your friends its link. They can join from any device, with no account.'}
-  G=solos.golf=g&&g.players&&g.o?g:newGame({...DEF});solos.idiot=gi&&gi.players&&gi.o&&gi.o.classic!==undefined?gi:null; // games saved before the seven-card deal are dropped
+  G=solos.golf=g&&g.players&&g.o?g:newGame({...DEF});for(const [k,x] of [['pyramid',d&&d.P||load('pyramidGame')],['idiot',d&&d.I||load('idiotGame')]])if(x&&x.players&&x.o&&x.o.classic!==undefined){
+    if(x.o.classic)x.o.game='pyramid';const w=x.o.classic?'pyramid':'idiot';if(!solos[w])solos[w]=x} // three-up games used to be saved under Idiot
   if(n&&n.t&&n.role&&(!LINK||n.code===CODE)){
     if(LINK)history.replaceState(null,'','/t/'+CODE);
     N=n;if(N.role==='host'){if(N.G)G=N.G}else Object.assign(N,{G:null,raw:'',v:0,sent:-1,lost:true})}
   let view='';try{view=sessionStorage.view||''}catch{}
-  if(!N&&view==='idiot'&&solos.idiot)G=solos.idiot;
+  if(!N&&solos[view])G=solos[view];
   atHome=!playing()&&(!view||!!at);document.body.classList.toggle('home',atHome);course();render();if(atHome)home(true);connect();
   if(guest()||LINK&&at&&!N)openNet()};
 const hot=window.claude?.hot;
-hot?.snapshot?.(()=>({G:solos.golf,I:solos.idiot,N}));
+hot?.snapshot?.(()=>({G:solos.golf,I:solos.idiot,P:solos.pyramid,N}));
 if(hot?.ready)hot.ready(start);else start(hot?.data);
 }
 </script></body></html>
