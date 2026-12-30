@@ -2,7 +2,7 @@
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Golf, Idiot and Pyramid</title>
-<meta name="claude:search" content="Three card games with a start screen to choose between them. Six-card golf: swap cards for the lowest score, up to eight players. Idiot: a fast seven-card shedding game where 2s skip, 4s reverse, 10s blow up the pile and anyone can jump in to finish four of a kind. Pyramid: the same cards dealt three down, three up and three in hand, like Palace or Shithead. Up to twelve players. Play the computer, share one device, or join friends at a live online table.">
+<meta name="claude:search" content="Three card games with a start screen to choose between them. Six-card golf: swap cards for the lowest score, up to eight players. Idiot: a fast seven-card shedding game where 2s skip, 4s reverse, and 10s or four of a kind blow up the pile. Pyramid: the same cards dealt three down, three up and three in hand, like Palace or Shithead. Up to twelve players. Play the computer, share one device, or join friends at a live online table.">
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;600&family=Kalam:wght@700&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:light dark;--rough:light-dark(#1d6038,#0e3322);--fair:light-dark(#2a7842,#16482e);--putt:light-dark(#a5da78,#7fb45c);--tree:light-dark(#124a2b,#08251a);--sand:light-dark(#f0d9a0,#b79f6b);--water:light-dark(#3f9ccb,#1f5876);--flag:#e5322d;--ink:#10291b;--paper:light-dark(#ffffff,#e6ebe0);--bar:light-dark(#ffffff,#0a2418);--barink:light-dark(#10291b,#eef6ea)}
@@ -133,7 +133,7 @@ dialog li{margin-bottom:6px}dialog ul{padding-left:20px}
 <p class="note" id="dnote">Five or more players use at least two decks.</p>
 <label class="gf">One last turn for everyone else after a player finishes <input type="checkbox" id="last" checked></label>
 <label class="gf">Turn up a card when you discard a drawn one <input type="checkbox" id="flip"></label>
-<label class="idf">Jump in to finish four of a kind <input type="checkbox" id="jump" checked></label>
+<label class="idf">Allow jumping in out of turn to finish four of a kind <input type="checkbox" id="jump"></label>
 <label class="gf">Four of a kind scores −10, six scores −20 <input type="checkbox" id="four" checked></label>
 <label class="gf">Two jokers per deck: jokers −2, twos +2 <input type="checkbox" id="jokers"></label>
 <p class="note" id="warn">Starting replaces the game in progress.</p>
@@ -155,7 +155,7 @@ dialog li{margin-bottom:6px}dialog ul{padding-left:20px}
 <ul><li><strong>Seven cards each.</strong> After you play, you draw back up to seven. Once the draw pile is gone, you play out what's in your hand.</li>
 <li><strong>To start</strong>, a card is turned face up and the first player plays on it. Play then goes around the table. A different player starts each round.</li><li><strong>On your turn</strong>, play a card equal to or higher than the top of the pile. You can play several of the same rank together. 3 is the lowest and ace is the highest.</li>
 <li><strong>Can't play?</strong> Pick up the whole pile. You don't draw again until you're back below seven. You can also pick up by choice.</li>
-<li><strong>Jump in!</strong> If the pile's top cards and yours make four of a kind, you can play yours at once, even out of turn. It blows up the pile and you go next.</li></ul>
+<li><strong>Only on your turn.</strong> You can add to the pile to finish four of a kind, but you have to wait for your turn to do it.</li></ul>
 <table><thead><tr><th>Card</th><th>What it does</th></tr></thead><tbody><tr><td>2</td><td>Skips the next player. Two 2s skip two.</td></tr><tr><td>4</td><td>Reverses direction. The next 4 sends it back again. With two players left, it skips.</td></tr><tr><td>10</td><td>Blows up the pile, and you go again.</td></tr><tr><td>4 alike</td><td>Four of a kind in a row on the pile blows it up too.</td></tr></tbody></table>
 <ul><li><strong>2s, 4s and 10s</strong> can be played on anything. A 2 or a 4 doesn't change what has to be beaten: if there's an ace under it, the next player still has to beat the ace.</li><li><strong>You can't go out on an ace, 2, 4 or 10.</strong> If one of those is all you have left, you pick up the pile instead, or pass if there isn't one.</li></ul></div>
 <div id="h-pyramid">
@@ -163,7 +163,7 @@ dialog li{margin-bottom:6px}dialog ul{padding-left:20px}
 <ul><li><strong>Your cards:</strong> three face down, three face up on top of them, and three in your hand. Before play starts, you can swap cards between your hand and your face-up row.</li>
 <li><strong>To start</strong>, a card is turned face up and the first player plays on it. Play then goes around the table. A different player starts each round.</li><li><strong>On your turn</strong>, play a card equal to or higher than the top of the pile. You can play several of the same rank together. 3 is the lowest and ace is the highest.</li>
 <li><strong>Can't play?</strong> Pick up the whole pile. You don't draw again until you're back below three. You can also pick up by choice.</li>
-<li><strong>Order:</strong> play from your hand, drawing back up to three while the draw pile lasts. Then play your face-up cards, and last your face-down cards without looking.</li><li><strong>Jump in!</strong> If the pile's top cards and yours make four of a kind, you can play yours at once, even out of turn. It blows up the pile and you go next.</li></ul>
+<li><strong>Order:</strong> play from your hand, drawing back up to three while the draw pile lasts. Then play your face-up cards, and last your face-down cards without looking.</li><li><strong>Jumping in</strong> is a setup choice, normally off. When it's on, you can finish four of a kind even out of turn.</li></ul>
 <table><thead><tr><th>Card</th><th>What it does</th></tr></thead><tbody><tr><td>2</td><td>Skips the next player. Two 2s skip two.</td></tr><tr><td>4</td><td>Reverses direction. The next 4 sends it back again. With two players left, it skips.</td></tr><tr><td>10</td><td>Blows up the pile, and you go again.</td></tr><tr><td>4 alike</td><td>Four of a kind in a row on the pile blows it up too.</td></tr></tbody></table>
 <ul><li><strong>2s, 4s and 10s</strong> can be played on anything. A 2 or a 4 doesn't change what has to be beaten: if there's an ace under it, the next player still has to beat the ace.</li><li><strong>You can't go out on an ace, 2, 4 or 10.</strong> If one of those is all you have left, you pick up the pile instead, or pass if there isn't one.</li></ul></div>
 <button class="btn" data-close>Back to the game</button></dialog>
@@ -265,7 +265,7 @@ function think(G,skill){
 // the next ordinary card must still match or beat the last ordinary card underneath. Four of a kind in a row blows it up too.
 // Nobody can go out on an ace, 2, 4 or 10.
 // Seven cards each, drawing back up to seven until the deck is gone. The classic deal is three down, three up, three in hand.
-const IDEF={game:'idiot',mode:'cpu',n:4,skill:'hard',decks:1,jump:true,classic:false,names:[]},IMAX=12;
+const IDEF={game:'idiot',mode:'cpu',n:4,skill:'hard',decks:1,jump:false,classic:false,names:[]},IMAX=12;
 const HI=r=>r===1?14:r,SPEC=r=>r===2||r===4||r===10,NOWIN=r=>r===1||SPEC(r);
 const idDecks=(n,classic)=>classic?(n>8?3:n>4?2:1):n>10?3:n>5?2:1;
 const idTot=p=>p.hand.length+p.up.length+p.down.length;
@@ -317,9 +317,10 @@ function idLay(G,k,cards,ev){
   if(r===4&&n%2){if(o.length>1){G.dir*=-1;o=idOthers(G,k);ev.rev=1}else skip=1} // with two players left, a 4 skips
   ev.skip=skip?o.slice(0,skip):0;
   G.turn=skip>=o.length?(p.place?o[skip%o.length]:k):o[skip]}
-// Jumping in: out of turn, a player whose cards bring the run on top of the pile to four may play them. Gives the most they may play.
+// Jumping in is a Pyramid house rule, off unless chosen. In Idiot you can only play on your own turn.
+// Out of turn, a player whose cards bring the run on top of the pile to four may play them. Gives the most they may play.
 function idJump(G,k){
-  const p=G.players[k],run=idRun(G);if(G.o.jump===false||G.phase!=='play'||k===G.turn||!p||p.place||!run.r)return null;
+  const p=G.players[k],run=idRun(G);if(!G.o.classic||!G.o.jump||G.phase!=='play'||k===G.turn||!p||p.place||!run.r)return null;
   const z=idZone(p);if(z!=='hand'&&z!=='up')return null;
   let n=p[z].filter(c=>c.r===run.r).length;if(NOWIN(run.r)&&!G.stock.length&&n===idTot(p))n--;
   return n&&run.n+n>=4?{r:run.r,n}:null}
@@ -620,12 +621,12 @@ const seal=async(pk,text)=>{try{const iv=crypto.getRandomValues(new Uint8Array(1
 const unseal=async(pk,x)=>{try{const u=unb(x);return new TextDecoder().decode(await crypto.subtle.decrypt({name:'AES-GCM',iv:u.slice(0,12)},await lockFor(pk),u.slice(12)))}catch{return null}};
 const cc=c=>String.fromCharCode(48+(c.r-1)*4+c.s),ccs=a=>a.map(cc).join('');
 const unc=(s,max)=>{if(typeof s!=='string'||s.length>max)throw 0;return[...s].map(ch=>{const n=ch.charCodeAt(0)-48;if(n<0||n>51)throw 0;return{r:(n>>2)+1,s:n&3}})};
-const idPack=G=>({rd:G.round,a:G.phase,u:G.turn,q:G.dir,k:G.stock.length,l:ccs(G.pile.slice(-8)),ln:G.pile.length,g:idNeed(G),b:G.gone,o:G.order,w:G.turns,x:G.passes,d:G.o.decks,y:[+!!G.o.classic,+(G.o.jump!==false)],ev:G.ev,p:G.players.map(p=>({n:p.name,c:+p.cpu,h:p.hand.length,u:ccs(p.up),d:p.down.length,r:+p.ready,f:p.place,w:p.wins,i:p.idiot}))});
+const idPack=G=>({rd:G.round,a:G.phase,u:G.turn,q:G.dir,k:G.stock.length,l:ccs(G.pile.slice(-8)),ln:G.pile.length,g:idNeed(G),b:G.gone,o:G.order,w:G.turns,x:G.passes,d:G.o.decks,y:[+!!G.o.classic,+!!G.o.jump],ev:G.ev,p:G.players.map(p=>({n:p.name,c:+p.cpu,h:p.hand.length,u:ccs(p.up),d:p.down.length,r:+p.ready,f:p.place,w:p.wins,i:p.idiot}))});
 function idUnpack(m,seat,hand){try{
   const int=(x,a,b)=>{if(!Number.isInteger(x)||x<a||x>b)throw 0;return x},n=int(m.p.length,2,IMAX),pile=unc(m.l,8),ln=int(m.ln,pile.length,208),e=m.ev;
   const seats=a=>{if(!Array.isArray(a)||a.length>n)throw 0;return a.map(x=>int(x,0,n-1))};
   if(!['swap','play','over'].includes(m.a)||m.q!==1&&m.q!==-1)throw 0;const order=seats(m.o);if(m.a==='over'&&order.length!==n)throw 0;
-  return{game:'idiot',o:{...IDEF,game:m.y?.[0]?'pyramid':'idiot',mode:'net',n,decks:int(m.d,1,4),classic:!!m.y?.[0],jump:m.y?.[1]!==0},round:int(m.rd,1,1e6),phase:m.a,turn:int(m.u,0,n-1),dir:m.q,stock:Array(int(m.k,0,208)).fill(0),pile:[...Array(ln-pile.length).fill({r:int(m.g,0,13)||2,s:0}),...pile],gone:int(m.b,0,208),order,turns:int(m.w,0,1e6),passes:int(m.x,0,99),
+  return{game:'idiot',o:{...IDEF,game:m.y?.[0]?'pyramid':'idiot',mode:'net',n,decks:int(m.d,1,4),classic:!!m.y?.[0],jump:m.y?.[1]===1},round:int(m.rd,1,1e6),phase:m.a,turn:int(m.u,0,n-1),dir:m.q,stock:Array(int(m.k,0,208)).fill(0),pile:[...Array(ln-pile.length).fill({r:int(m.g,0,13)||2,s:0}),...pile],gone:int(m.b,0,208),order,turns:int(m.w,0,1e6),passes:int(m.x,0,99),
    ev:e?{k:int(e.k,0,n-1),t:['play','take','flip','pass','jump'].includes(e.t)?e.t:'pass',r:int(e.r??1,1,13),n:int(e.n??0,0,208),boom:int(e.boom||0,0,2),skip:e.skip?seats(e.skip):0,rev:!!e.rev,out:int(e.out||0,0,n),bad:!!e.bad,stuck:int(e.stuck||0,0,2)}:null,
    players:m.p.map((p,i)=>{const h=int(p.h,0,208),mine=i===seat?unc(hand,208):null;if(mine&&mine.length!==h)throw 0;return{name:String(p.n).slice(0,12),cpu:!!p.c,hand:mine||Array(h).fill({r:0,s:0}),up:unc(p.u,3),down:Array(int(p.d,0,3)).fill({r:0,s:0}),ready:!!p.r,place:int(p.f,0,n),wins:int(p.w,0,1e5),idiot:int(p.i,0,1e5)}})}
  }catch{return null}}
@@ -775,7 +776,7 @@ function sync(){
   const id=isI($('game').value),pyr=$('game').value==='pyramid',mode=$('mode').value,net=mode==='net',max=id?IMAX:MAX,n=$('n');
   [...n.options].forEach(o=>o.hidden=o.disabled=+o.value>max);if(+n.value>max)n.value=max;
   document.querySelectorAll('.pn').forEach((e,i)=>e.hidden=mode!=='pass'||i>=+n.value);document.querySelector('.cpu').hidden=mode!=='cpu';
-  document.querySelectorAll('.gf').forEach(e=>e.hidden=id);document.querySelectorAll('.idf').forEach(e=>e.hidden=!id);$('skill').options[0].textContent=id?'Easygoing':'Weekend golfer';$('skill').options[1].textContent=id?'Card shark':'Club pro';
+  document.querySelectorAll('.gf').forEach(e=>e.hidden=id);document.querySelectorAll('.idf').forEach(e=>e.hidden=!pyr);$('skill').options[0].textContent=id?'Easygoing':'Weekend golfer';$('skill').options[1].textContent=id?'Card shark':'Club pro';
   document.querySelector('.count').hidden=$('warn').hidden=net;
   const need=net?1:id?idDecks(+n.value,pyr):minDecks(+n.value);[...$('decks').options].forEach(o=>o.disabled=+o.value<need);if(+$('decks').value<need)$('decks').value=need;
   $('dnote').textContent=id?(pyr?'Five or more players use at least two decks, and nine or more use three.':'Six or more players use at least two decks, and eleven or more use three.'):'Five or more players use at least two decks.';$('dnote').hidden=!net&&need<2;
@@ -790,11 +791,11 @@ $('fan-golf').innerHTML=[[13,3],[7,1],[7,2],[2,0]].map(([r,s])=>face({r,s},{tag:
 $('online').onclick=openNet;$('host').onclick=()=>{named();$('net').close();setup('net')};$('deal').onclick=dealNet;$('link').onfocus=()=>$('link').select();
 $('copy').onclick=async()=>{let ok=true;try{await navigator.clipboard.writeText($('link').value)}catch{$('link').focus();$('link').select();try{ok=document.execCommand('copy')}catch{ok=false}}$('copy').textContent=ok?'Copied':'Press and hold the link to copy';setTimeout(()=>$('copy').textContent='Copy link',2000)};$('leave').onclick=()=>quit();
 $('sub').onclick=()=>{if(away(G.turn)){G.players[G.turn].cpu=true;render();publish()}};
-const setup=(mode,g=kind())=>{const o=(kind()===g?G:solos[g])?.o||defs(g);$('game').value=g;for(const k of['mode','n','skill','holes'])$(k).value=o[k]??DEF[k];$('decks').value=o.decks||1;$('jump').checked=o.jump!==false;for(const k of['last','flip','jokers','four'])$(k).checked=o[k]??DEF[k];for(let i=0;i<IMAX;i++)$('p'+i).value=o.names[i]||'Player '+(i+1);if(mode)$('mode').value=mode;sync();$('setup').showModal()};
+const setup=(mode,g=kind())=>{const o=(kind()===g?G:solos[g])?.o||defs(g);$('game').value=g;for(const k of['mode','n','skill','holes'])$(k).value=o[k]??DEF[k];$('decks').value=o.decks||1;$('jump').checked=!!o.jump;for(const k of['last','flip','jokers','four'])$(k).checked=o[k]??DEF[k];for(let i=0;i<IMAX;i++)$('p'+i).value=o.names[i]||'Player '+(i+1);if(mode)$('mode').value=mode;sync();$('setup').showModal()};
 $('new').onclick=()=>N?openNet():setup();
 $('mode').onchange=$('n').onchange=$('game').onchange=sync;
 document.querySelectorAll('[data-close]').forEach(b=>b.onclick=()=>b.closest('dialog').close());
-$('form').onsubmit=e=>{e.preventDefault();const o={game:$('game').value,classic:$('game').value==='pyramid',jump:$('jump').checked,mode:$('mode').value,n:+$('n').value,skill:$('skill').value,holes:+$('holes').value,last:$('last').checked,flip:$('flip').checked,jokers:$('jokers').checked,four:$('four').checked,decks:+$('decks').value,names:Array.from({length:IMAX},(_,i)=>$('p'+i).value.trim())};
+$('form').onsubmit=e=>{e.preventDefault();const o={game:$('game').value,classic:$('game').value==='pyramid',jump:$('game').value==='pyramid'&&$('jump').checked,mode:$('mode').value,n:+$('n').value,skill:$('skill').value,holes:+$('holes').value,last:$('last').checked,flip:$('flip').checked,jokers:$('jokers').checked,four:$('four').checked,decks:+$('decks').value,names:Array.from({length:IMAX},(_,i)=>$('p'+i).value.trim())};
   if(o.mode==='net'){$('setup').close();if(room){if(!$('me').value)$('me').value=ME.name;hostTable(o)}openNet();return}
   G=solos[o.game]=(isI(o.game)?idNew:newGame)(o);tip=null;UI.open='';$('setup').close();home(false);course();render();scrollTo(0,0)};
 addEventListener('keydown',e=>{if(e.ctrlKey||e.metaKey||e.altKey||document.querySelector('dialog[open]')||atHome||gameOf()==='idiot')return;
