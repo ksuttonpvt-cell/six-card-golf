@@ -151,11 +151,11 @@ dialog li{margin-bottom:6px}dialog ul{padding-left:20px}
 </div><div id="h-idiot">
 <p>Get rid of all your cards. The last player left holding any is the <strong>Idiot</strong>. Some people call this game Pyramid.</p>
 <ul><li><strong>Seven cards each.</strong> After you play, you draw back up to seven. Once the draw pile is gone, you play out what's in your hand.</li>
-<li><strong>On your turn</strong>, play a card equal to or higher than the top of the pile. You can play several of the same rank together. Aces are high.</li>
-<li><strong>Can't play?</strong> Pick up the whole pile. You can also choose to.</li>
+<li><strong>On your turn</strong>, play a card equal to or higher than the top of the pile. You can play several of the same rank together. 3 is the lowest and ace is the highest.</li>
+<li><strong>Can't play?</strong> Pick up the whole pile. You don't draw again until you're back below seven. You can also pick up by choice.</li>
 <li><strong>Jump in!</strong> If the pile's top cards and yours make four of a kind, you can play yours at once, even out of turn. It blows up the pile and you go next.</li></ul>
 <table><thead><tr><th>Card</th><th>What it does</th></tr></thead><tbody><tr><td>2</td><td>Skips the next player. Two 2s skip two.</td></tr><tr><td>4</td><td>Reverses direction. With two players left, it skips.</td></tr><tr><td>10</td><td>Blows up the pile, and you go again.</td></tr><tr><td>4 alike</td><td>Four of a kind in a row on the pile blows it up too.</td></tr></tbody></table>
-<ul><li><strong>2s, 4s and 10s</strong> can be played on anything.</li><li><strong>You can't go out on an ace, 2, 4 or 10.</strong> If one of those is all you have left, you pick up the pile instead, or pass if there isn't one.</li><li><strong>Classic deal:</strong> a setup choice. Three cards face down, three face up and three in hand. Play your hand first, then the face-up cards, then the face-down ones without looking.</li></ul></div>
+<ul><li><strong>2s, 4s and 10s</strong> can be played on anything, and anything can be played on a 2 or a 4.</li><li><strong>You can't go out on an ace, 2, 4 or 10.</strong> If one of those is all you have left, you pick up the pile instead, or pass if there isn't one.</li><li><strong>Classic deal:</strong> a setup choice. Three cards face down, three face up and three in hand. Play your hand first, then the face-up cards, then the face-down ones without looking.</li></ul></div>
 <button class="btn" data-close>Back to the game</button></dialog>
 <script>
 // ---- Rules engine and computer player (no page access) ----
@@ -251,7 +251,7 @@ function think(G,skill){
 </script>
 <script>
 // ---- Idiot: rules engine and computer player (no page access) ----
-// 2 skips, 4 reverses, 10 blows up the pile. Those three play on anything. Four of a kind in a row blows it up too.
+// 2 skips, 4 reverses, 10 blows up the pile. Those three play on anything, and anything plays on them. Four of a kind in a row blows it up too.
 // Nobody can go out on an ace, 2, 4 or 10.
 // Seven cards each, drawing back up to seven until the deck is gone. The classic deal is three down, three up, three in hand.
 const IDEF={game:'idiot',mode:'cpu',n:4,skill:'hard',decks:1,jump:true,classic:false,names:[]},IMAX=12;
@@ -260,7 +260,7 @@ const idDecks=(n,classic)=>classic?(n>8?3:n>4?2:1):n>10?3:n>5?2:1;
 const idTot=p=>p.hand.length+p.up.length+p.down.length;
 const idZone=p=>p.hand.length?'hand':p.up.length?'up':p.down.length?'down':'';
 const idTop=G=>G.pile[G.pile.length-1];
-const idBeats=(G,r)=>!G.pile.length||SPEC(r)||HI(r)>=HI(idTop(G).r);
+const idBeats=(G,r)=>!G.pile.length||SPEC(r)||SPEC(idTop(G).r)||HI(r)>=HI(idTop(G).r);
 // How many cards in a row at the top of the pile share a rank.
 function idRun(G){let n=0;const t=idTop(G);if(t)for(let i=G.pile.length-1;i>=0&&G.pile[i].r===t.r;i--)n++;return{r:t?t.r:0,n}}
 function idNew(o){
