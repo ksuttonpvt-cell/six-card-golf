@@ -97,9 +97,10 @@ dialog li{margin-bottom:6px}dialog ul{padding-left:20px}
 <label class="cpu">Computer skill <select id="skill"><option value="easy">Weekend golfer</option><option value="hard" selected>Club pro</option></select></label>
 <label class="pn">Player 1 <input type="text" id="p0" maxlength="12"></label><label class="pn">Player 2 <input type="text" id="p1" maxlength="12"></label><label class="pn">Player 3 <input type="text" id="p2" maxlength="12"></label><label class="pn">Player 4 <input type="text" id="p3" maxlength="12"></label>
 <label>Holes <select id="holes"><option>3</option><option selected>9</option><option>18</option></select></label>
+<label>Decks of cards <select id="decks"><option selected>1</option><option>2</option><option>3</option><option>4</option></select></label>
 <label>One last turn for everyone else after a player finishes <input type="checkbox" id="last" checked></label>
 <label>Turn up a card when you discard a drawn one <input type="checkbox" id="flip"></label>
-<label>Two jokers: jokers −2, twos +2 <input type="checkbox" id="jokers"></label>
+<label>Two jokers per deck: jokers −2, twos +2 <input type="checkbox" id="jokers"></label>
 <p class="note" id="warn">Starting replaces the game in progress.</p>
 <button class="btn" id="tee">Tee off</button> <button type="button" class="ghost" data-close>Cancel</button></form></dialog>
 <dialog id="net" aria-labelledby="nt"><h2 id="nt">Play online</h2><p id="nmsg" aria-live="polite"></p>
@@ -117,7 +118,7 @@ dialog li{margin-bottom:6px}dialog ul{padding-left:20px}
 <button class="btn" data-close>Back to the game</button></dialog>
 <script>
 // ---- Rules engine and computer player (no page access) ----
-const DEF={mode:'cpu',n:3,skill:'hard',holes:9,last:true,flip:false,jokers:false,names:[]};
+const DEF={mode:'cpu',n:3,skill:'hard',holes:9,last:true,flip:false,jokers:false,decks:1,names:[]};
 const val=(r,o)=>r===0?-2:r===2?(o.jokers?2:-2):r===13?0:r>10?10:r;
 const col=(a,b,o)=>a===b?0:val(a,o)+val(b,o);
 const total=p=>p.scores.reduce((a,b)=>a+b,0);
@@ -129,8 +130,8 @@ function newGame(o){
   const G={o,hole:0,players:Array.from({length:o.n},(_,i)=>({name:o.mode==='cpu'?cpu[i]:(o.names[i]||'Player '+(i+1)),cpu:o.mode==='cpu'&&i>0,scores:[],cards:[]}))};
   deal(G);return G}
 function deal(G){
-  const d=[];for(let s=0;s<4;s++)for(let r=1;r<14;r++)d.push({r,s});
-  if(G.o.jokers)d.push({r:0,s:0},{r:0,s:1});
+  const d=[];for(let k=0;k<(G.o.decks||1);k++){for(let s=0;s<4;s++)for(let r=1;r<14;r++)d.push({r,s});
+    if(G.o.jokers)d.push({r:0,s:0},{r:0,s:1})}
   shuffle(d);
   for(const p of G.players)p.cards=d.splice(0,6).map(c=>({...c,up:false}));
   Object.assign(G,{disc:[d.pop()],stock:d,held:null,from:null,closer:-1,turned:-1,phase:'flip',turn:G.hole%G.o.n,turns:0})}
@@ -163,18 +164,18 @@ function play(G,m){
   return false}
 // Online: what the host sends to friends. Face-down cards and the stock are never included.
 const PH=['flip','draw','place','flipone','over','done'],MK=['flip','stock','disc','back','swap','toss'];
-function pack(G){const c=x=>[x.r,x.s];return{o:[G.o.holes,+G.o.last,+G.o.flip,+G.o.jokers],h:G.hole,a:PH.indexOf(G.phase),u:G.turn,z:G.closer,q:G.turned??-1,w:G.turns,k:G.stock.length,d:G.disc.flatMap(c),e:G.held?c(G.held):0,f:G.from,p:G.players.map(p=>({n:p.name,c:+p.cpu,s:p.scores,k:p.cards.map(x=>x.up?c(x):0)}))}}
+function pack(G){const c=x=>[x.r,x.s];return{o:[G.o.holes,+G.o.last,+G.o.flip,+G.o.jokers,G.o.decks||1],h:G.hole,a:PH.indexOf(G.phase),u:G.turn,z:G.closer,q:G.turned??-1,w:G.turns,k:G.stock.length,d:G.disc.flatMap(c),e:G.held?c(G.held):0,f:G.from,p:G.players.map(p=>({n:p.name,c:+p.cpu,s:p.scores,k:p.cards.map(x=>x.up?c(x):0)}))}}
 // Rebuilds a game from a friend's message, or null if anything is malformed.
 function unpack(m){try{
   const int=(x,a,b)=>{if(!Number.isInteger(x)||x<a||x>b)throw 0;return x},c=x=>({r:int(x[0],0,13),s:int(x[1],0,3)}),n=int(m.p.length,2,4),hole=int(m.h,0,17),disc=[];
-  int(m.d.length,0,108);for(let i=0;i<m.d.length;i+=2)disc.push(c([m.d[i],m.d[i+1]]));
-  return{o:{...DEF,mode:'net',n,holes:int(m.o[0],1,18),last:!!m.o[1],flip:!!m.o[2],jokers:!!m.o[3]},hole,phase:PH[int(m.a,0,5)],turn:int(m.u,0,n-1),closer:int(m.z,-1,n-1),turned:int(m.q??-1,-1,n-1),turns:int(m.w,0,1e6),stock:Array(int(m.k,0,54)).fill(0),disc,held:m.e?c(m.e):null,from:m.f==='stock'||m.f==='disc'?m.f:null,
+  int(m.d.length,0,432);for(let i=0;i<m.d.length;i+=2)disc.push(c([m.d[i],m.d[i+1]]));
+  return{o:{...DEF,mode:'net',n,holes:int(m.o[0],1,18),last:!!m.o[1],flip:!!m.o[2],jokers:!!m.o[3],decks:int(m.o[4]??1,1,4)},hole,phase:PH[int(m.a,0,5)],turn:int(m.u,0,n-1),closer:int(m.z,-1,n-1),turned:int(m.q??-1,-1,n-1),turns:int(m.w,0,1e6),stock:Array(int(m.k,0,216)).fill(0),disc,held:m.e?c(m.e):null,from:m.f==='stock'||m.f==='disc'?m.f:null,
    players:m.p.map(p=>{int(p.k.length,6,6);int(p.s.length,0,18);return{name:String(p.n).slice(0,12),cpu:!!p.c,scores:p.s.map(x=>int(x,-99,99)),cards:p.k.map(x=>x?{...c(x),up:true}:{r:0,s:0,up:false})}})}
  }catch{return null}}
 const cleanMove=m=>m&&MK.includes(m.k)&&(!['flip','swap'].includes(m.k)||Number.isInteger(m.i)&&m.i>=0&&m.i<6)?{k:m.k,i:m.i}:null;
 // Chooses using only cards everyone can see.
 function think(G,skill){
-  const o=G.o,me=G.players[G.turn],left=Array(14).fill(4);left[0]=o.jokers?2:0;
+  const o=G.o,me=G.players[G.turn],dk=o.decks||1,left=Array(14).fill(4*dk);left[0]=o.jokers?2*dk:0;
   const see=c=>left[c.r]--;G.disc.forEach(see);if(G.held)see(G.held);G.players.forEach(p=>p.cards.forEach(c=>c.up&&see(c)));
   const N=left.reduce((a,b)=>a+b,0)||1,avg=f=>left.reduce((t,k,r)=>k?t+k/N*f(r):t,0),ev=avg(r=>val(r,o));
   // In a long hole, stop hoping for better cards; past 20 rounds, commit so the hole always ends.
@@ -420,11 +421,11 @@ $('rules').onclick=()=>$('help').showModal();
 $('online').onclick=openNet;$('host').onclick=()=>{named();$('net').close();setup('net')};$('deal').onclick=dealNet;$('link').onfocus=()=>$('link').select();
 $('copy').onclick=async()=>{let ok=true;try{await navigator.clipboard.writeText($('link').value)}catch{$('link').focus();$('link').select();try{ok=document.execCommand('copy')}catch{ok=false}}$('copy').textContent=ok?'Copied':'Press and hold the link to copy';setTimeout(()=>$('copy').textContent='Copy link',2000)};$('leave').onclick=()=>quit();
 $('sub').onclick=()=>{if(away(G.turn)){G.players[G.turn].cpu=true;render();publish()}};
-const setup=mode=>{const o=G.o;for(const k of['mode','n','skill','holes'])$(k).value=o[k];for(const k of['last','flip','jokers'])$(k).checked=o[k];for(let i=0;i<4;i++)$('p'+i).value=o.names[i]||'Player '+(i+1);if(mode)$('mode').value=mode;sync();$('setup').showModal()};
+const setup=mode=>{const o=G.o;for(const k of['mode','n','skill','holes'])$(k).value=o[k];$('decks').value=o.decks||1;for(const k of['last','flip','jokers'])$(k).checked=o[k];for(let i=0;i<4;i++)$('p'+i).value=o.names[i]||'Player '+(i+1);if(mode)$('mode').value=mode;sync();$('setup').showModal()};
 $('new').onclick=()=>N?openNet():setup();
 $('mode').onchange=$('n').onchange=sync;
 document.querySelectorAll('[data-close]').forEach(b=>b.onclick=()=>b.closest('dialog').close());
-$('form').onsubmit=e=>{e.preventDefault();const o={mode:$('mode').value,n:+$('n').value,skill:$('skill').value,holes:+$('holes').value,last:$('last').checked,flip:$('flip').checked,jokers:$('jokers').checked,names:[0,1,2,3].map(i=>$('p'+i).value.trim())};
+$('form').onsubmit=e=>{e.preventDefault();const o={mode:$('mode').value,n:+$('n').value,skill:$('skill').value,holes:+$('holes').value,last:$('last').checked,flip:$('flip').checked,jokers:$('jokers').checked,decks:+$('decks').value,names:[0,1,2,3].map(i=>$('p'+i).value.trim())};
   if(o.mode==='net'){$('setup').close();if(room){if(!$('me').value)$('me').value=ME.name;hostTable(o)}openNet();return}
   G=newGame(o);tip=null;$('setup').close();course();render();scrollTo(0,0)};
 addEventListener('keydown',e=>{if(e.ctrlKey||e.metaKey||e.altKey||document.querySelector('dialog[open]'))return;
